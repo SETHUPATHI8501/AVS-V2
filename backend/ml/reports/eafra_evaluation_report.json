@@ -1,0 +1,1452 @@
+{
+  "module": "M7/M8 \u2014 Evidence-Aware Forensic Risk Assessment (EAFRA)",
+  "model_version": "ASVRF-EAFRA-v1.0",
+  "risk_classes": [
+    "LOW",
+    "MEDIUM",
+    "HIGH",
+    "CRITICAL"
+  ],
+  "partitioning_protocol": "StratifiedGroupKFold(n_splits=5) by device_group_id with out-of-fold meta-features + sealed D5 independent test",
+  "dataset_audits": {
+    "d4_dev": {
+      "row_count": 1440,
+      "unique_groups": 360,
+      "class_balance": {
+        "LOW": 542,
+        "CRITICAL": 359,
+        "MEDIUM": 276,
+        "HIGH": 263
+      },
+      "missing_rates": {
+        "media_type": 0.0,
+        "interface": 0.0,
+        "encryption_status": 0.0,
+        "data_sensitivity": 0.0,
+        "disposition": 0.0,
+        "sanitization_method": 0.0,
+        "execution_status": 0.0,
+        "verification_outcome": 0.0,
+        "capacity_gb": 0.0,
+        "device_age_months": 0.0,
+        "policy_compatible": 0.0,
+        "verification_coverage_pct": 0.0,
+        "acquisition_scope": 0.0,
+        "recovered_artifact_count": 0.0,
+        "residual_nonzero_ratio": 0.0,
+        "signature_hit_count": 0.0,
+        "metadata_remnants_found": 0.0,
+        "unallocated_entropy": 0.0,
+        "hash_valid": 0.0,
+        "provenance_complete": 0.0,
+        "acquisition_completeness": 0.0,
+        "forensic_coverage_pct": 0.0,
+        "identity_consistent": 0.0,
+        "sanitization_verified": 0.0,
+        "contradiction_count": 0.0
+      },
+      "unknown_value_rates": {},
+      "duplicate_feature_rows": 0
+    },
+    "d5_independent": {
+      "row_count": 360,
+      "unique_groups": 120,
+      "class_balance": {
+        "LOW": 135,
+        "CRITICAL": 89,
+        "MEDIUM": 71,
+        "HIGH": 65
+      },
+      "missing_rates": {
+        "media_type": 0.0,
+        "interface": 0.0,
+        "encryption_status": 0.0,
+        "data_sensitivity": 0.0,
+        "disposition": 0.0,
+        "sanitization_method": 0.0,
+        "execution_status": 0.0,
+        "verification_outcome": 0.0,
+        "capacity_gb": 0.0,
+        "device_age_months": 0.0,
+        "policy_compatible": 0.0,
+        "verification_coverage_pct": 0.0,
+        "acquisition_scope": 0.0,
+        "recovered_artifact_count": 0.0,
+        "residual_nonzero_ratio": 0.0,
+        "signature_hit_count": 0.0,
+        "metadata_remnants_found": 0.0,
+        "unallocated_entropy": 0.0,
+        "hash_valid": 0.0,
+        "provenance_complete": 0.0,
+        "acquisition_completeness": 0.0,
+        "forensic_coverage_pct": 0.0,
+        "identity_consistent": 0.0,
+        "sanitization_verified": 0.0,
+        "contradiction_count": 0.0
+      },
+      "unknown_value_rates": {},
+      "duplicate_feature_rows": 0
+    }
+  },
+  "ablation_suite": {
+    "B0_RuleBaseline": {
+      "description": "Deterministic non-ML risk rule baseline",
+      "grouped_cv": {
+        "accuracy": 0.8333,
+        "balanced_accuracy": 0.8288,
+        "macro_precision": 0.8668,
+        "macro_recall": 0.8288,
+        "macro_f1": 0.8013,
+        "per_class": {
+          "LOW": {
+            "precision": 0.9801,
+            "recall": 1.0,
+            "f1": 0.99,
+            "support": 542
+          },
+          "MEDIUM": {
+            "precision": 1.0,
+            "recall": 0.9601,
+            "f1": 0.9797,
+            "support": 276
+          },
+          "HIGH": {
+            "precision": 0.5356,
+            "recall": 0.9734,
+            "f1": 0.691,
+            "support": 263
+          },
+          "CRITICAL": {
+            "precision": 0.9514,
+            "recall": 0.3816,
+            "f1": 0.5447,
+            "support": 359
+          }
+        },
+        "confusion_matrix": {
+          "LOW": {
+            "LOW": 542,
+            "MEDIUM": 0,
+            "HIGH": 0,
+            "CRITICAL": 0
+          },
+          "MEDIUM": {
+            "LOW": 11,
+            "MEDIUM": 265,
+            "HIGH": 0,
+            "CRITICAL": 0
+          },
+          "HIGH": {
+            "LOW": 0,
+            "MEDIUM": 0,
+            "HIGH": 256,
+            "CRITICAL": 7
+          },
+          "CRITICAL": {
+            "LOW": 0,
+            "MEDIUM": 0,
+            "HIGH": 222,
+            "CRITICAL": 137
+          }
+        }
+      },
+      "independent_test": {
+        "accuracy": 0.8111,
+        "balanced_accuracy": 0.8069,
+        "macro_precision": 0.8696,
+        "macro_recall": 0.8069,
+        "macro_f1": 0.7647,
+        "per_class": {
+          "LOW": {
+            "precision": 0.9783,
+            "recall": 1.0,
+            "f1": 0.989,
+            "support": 135
+          },
+          "MEDIUM": {
+            "precision": 1.0,
+            "recall": 0.9577,
+            "f1": 0.9784,
+            "support": 71
+          },
+          "HIGH": {
+            "precision": 0.5,
+            "recall": 1.0,
+            "f1": 0.6667,
+            "support": 65
+          },
+          "CRITICAL": {
+            "precision": 1.0,
+            "recall": 0.2697,
+            "f1": 0.4248,
+            "support": 89
+          }
+        },
+        "confusion_matrix": {
+          "LOW": {
+            "LOW": 135,
+            "MEDIUM": 0,
+            "HIGH": 0,
+            "CRITICAL": 0
+          },
+          "MEDIUM": {
+            "LOW": 3,
+            "MEDIUM": 68,
+            "HIGH": 0,
+            "CRITICAL": 0
+          },
+          "HIGH": {
+            "LOW": 0,
+            "MEDIUM": 0,
+            "HIGH": 65,
+            "CRITICAL": 0
+          },
+          "CRITICAL": {
+            "LOW": 0,
+            "MEDIUM": 0,
+            "HIGH": 65,
+            "CRITICAL": 24
+          }
+        },
+        "macro_f1_ci95": {
+          "point": 0.7647,
+          "ci_95_low": 0.7223,
+          "ci_95_high": 0.8034
+        },
+        "safety": {
+          "unsupported_low_risk_count": 34,
+          "unsupported_low_risk_rate": 0.0944,
+          "abstention_count": 0,
+          "abstention_rate": 0.0,
+          "coverage": 1.0
+        }
+      }
+    },
+    "B1_RF_OperationalOnly": {
+      "description": "Random Forest trained on operational features X only",
+      "grouped_cv": {
+        "accuracy": 0.6813,
+        "balanced_accuracy": 0.6159,
+        "macro_precision": 0.6308,
+        "macro_recall": 0.6159,
+        "macro_f1": 0.6161,
+        "per_class": {
+          "LOW": {
+            "precision": 0.7397,
+            "recall": 0.928,
+            "f1": 0.8232,
+            "support": 542
+          },
+          "MEDIUM": {
+            "precision": 0.5985,
+            "recall": 0.5616,
+            "f1": 0.5794,
+            "support": 276
+          },
+          "HIGH": {
+            "precision": 0.432,
+            "recall": 0.2776,
+            "f1": 0.338,
+            "support": 263
+          },
+          "CRITICAL": {
+            "precision": 0.753,
+            "recall": 0.6964,
+            "f1": 0.7236,
+            "support": 359
+          }
+        },
+        "confusion_matrix": {
+          "LOW": {
+            "LOW": 503,
+            "MEDIUM": 19,
+            "HIGH": 15,
+            "CRITICAL": 5
+          },
+          "MEDIUM": {
+            "LOW": 73,
+            "MEDIUM": 155,
+            "HIGH": 31,
+            "CRITICAL": 17
+          },
+          "HIGH": {
+            "LOW": 77,
+            "MEDIUM": 53,
+            "HIGH": 73,
+            "CRITICAL": 60
+          },
+          "CRITICAL": {
+            "LOW": 27,
+            "MEDIUM": 32,
+            "HIGH": 50,
+            "CRITICAL": 250
+          }
+        },
+        "calibration": {
+          "brier_score": 0.4559,
+          "log_loss": 0.865,
+          "ece": 0.0633,
+          "reliability_bins": [
+            {
+              "bin": "0.2-0.3",
+              "count": 5,
+              "avg_confidence": 0.28,
+              "empirical_accuracy": 0.2
+            },
+            {
+              "bin": "0.3-0.4",
+              "count": 169,
+              "avg_confidence": 0.364,
+              "empirical_accuracy": 0.3787
+            },
+            {
+              "bin": "0.4-0.5",
+              "count": 234,
+              "avg_confidence": 0.4499,
+              "empirical_accuracy": 0.5043
+            },
+            {
+              "bin": "0.5-0.6",
+              "count": 210,
+              "avg_confidence": 0.5492,
+              "empirical_accuracy": 0.619
+            },
+            {
+              "bin": "0.6-0.7",
+              "count": 213,
+              "avg_confidence": 0.6522,
+              "empirical_accuracy": 0.7042
+            },
+            {
+              "bin": "0.7-0.8",
+              "count": 488,
+              "avg_confidence": 0.7575,
+              "empirical_accuracy": 0.8381
+            },
+            {
+              "bin": "0.8-0.9",
+              "count": 121,
+              "avg_confidence": 0.8139,
+              "empirical_accuracy": 0.9008
+            }
+          ]
+        }
+      },
+      "independent_test": {
+        "accuracy": 0.6444,
+        "balanced_accuracy": 0.5798,
+        "macro_precision": 0.5783,
+        "macro_recall": 0.5798,
+        "macro_f1": 0.5758,
+        "per_class": {
+          "LOW": {
+            "precision": 0.7792,
+            "recall": 0.8889,
+            "f1": 0.8304,
+            "support": 135
+          },
+          "MEDIUM": {
+            "precision": 0.5,
+            "recall": 0.5211,
+            "f1": 0.5103,
+            "support": 71
+          },
+          "HIGH": {
+            "precision": 0.3478,
+            "recall": 0.2462,
+            "f1": 0.2883,
+            "support": 65
+          },
+          "CRITICAL": {
+            "precision": 0.686,
+            "recall": 0.6629,
+            "f1": 0.6743,
+            "support": 89
+          }
+        },
+        "confusion_matrix": {
+          "LOW": {
+            "LOW": 120,
+            "MEDIUM": 7,
+            "HIGH": 5,
+            "CRITICAL": 3
+          },
+          "MEDIUM": {
+            "LOW": 11,
+            "MEDIUM": 37,
+            "HIGH": 13,
+            "CRITICAL": 10
+          },
+          "HIGH": {
+            "LOW": 16,
+            "MEDIUM": 19,
+            "HIGH": 16,
+            "CRITICAL": 14
+          },
+          "CRITICAL": {
+            "LOW": 7,
+            "MEDIUM": 11,
+            "HIGH": 12,
+            "CRITICAL": 59
+          }
+        },
+        "calibration": {
+          "brier_score": 0.4688,
+          "log_loss": 0.8841,
+          "ece": 0.068,
+          "reliability_bins": [
+            {
+              "bin": "0.2-0.3",
+              "count": 3,
+              "avg_confidence": 0.2827,
+              "empirical_accuracy": 0.0
+            },
+            {
+              "bin": "0.3-0.4",
+              "count": 33,
+              "avg_confidence": 0.3671,
+              "empirical_accuracy": 0.303
+            },
+            {
+              "bin": "0.4-0.5",
+              "count": 88,
+              "avg_confidence": 0.451,
+              "empirical_accuracy": 0.4432
+            },
+            {
+              "bin": "0.5-0.6",
+              "count": 43,
+              "avg_confidence": 0.5452,
+              "empirical_accuracy": 0.5116
+            },
+            {
+              "bin": "0.6-0.7",
+              "count": 53,
+              "avg_confidence": 0.6549,
+              "empirical_accuracy": 0.6604
+            },
+            {
+              "bin": "0.7-0.8",
+              "count": 110,
+              "avg_confidence": 0.7503,
+              "empirical_accuracy": 0.8818
+            },
+            {
+              "bin": "0.8-0.9",
+              "count": 30,
+              "avg_confidence": 0.8125,
+              "empirical_accuracy": 0.9667
+            }
+          ]
+        },
+        "macro_f1_ci95": {
+          "point": 0.5758,
+          "ci_95_low": 0.533,
+          "ci_95_high": 0.6297
+        },
+        "safety": {
+          "unsupported_low_risk_count": 62,
+          "unsupported_low_risk_rate": 0.1722,
+          "abstention_count": 0,
+          "abstention_rate": 0.0,
+          "coverage": 1.0
+        }
+      }
+    },
+    "B2_XGB_OperationalOnly": {
+      "description": "XGBoost trained on operational features X only",
+      "grouped_cv": {
+        "accuracy": 0.6674,
+        "balanced_accuracy": 0.5977,
+        "macro_precision": 0.6073,
+        "macro_recall": 0.5977,
+        "macro_f1": 0.5935,
+        "per_class": {
+          "LOW": {
+            "precision": 0.7342,
+            "recall": 0.9225,
+            "f1": 0.8177,
+            "support": 542
+          },
+          "MEDIUM": {
+            "precision": 0.5787,
+            "recall": 0.5326,
+            "f1": 0.5547,
+            "support": 276
+          },
+          "HIGH": {
+            "precision": 0.4027,
+            "recall": 0.2281,
+            "f1": 0.2913,
+            "support": 263
+          },
+          "CRITICAL": {
+            "precision": 0.7135,
+            "recall": 0.7075,
+            "f1": 0.7105,
+            "support": 359
+          }
+        },
+        "confusion_matrix": {
+          "LOW": {
+            "LOW": 500,
+            "MEDIUM": 22,
+            "HIGH": 13,
+            "CRITICAL": 7
+          },
+          "MEDIUM": {
+            "LOW": 72,
+            "MEDIUM": 147,
+            "HIGH": 34,
+            "CRITICAL": 23
+          },
+          "HIGH": {
+            "LOW": 78,
+            "MEDIUM": 53,
+            "HIGH": 60,
+            "CRITICAL": 72
+          },
+          "CRITICAL": {
+            "LOW": 31,
+            "MEDIUM": 32,
+            "HIGH": 42,
+            "CRITICAL": 254
+          }
+        },
+        "calibration": {
+          "brier_score": 0.4567,
+          "log_loss": 0.8704,
+          "ece": 0.0765,
+          "reliability_bins": [
+            {
+              "bin": "0.2-0.3",
+              "count": 2,
+              "avg_confidence": 0.2825,
+              "empirical_accuracy": 0.5
+            },
+            {
+              "bin": "0.3-0.4",
+              "count": 138,
+              "avg_confidence": 0.3627,
+              "empirical_accuracy": 0.2681
+            },
+            {
+              "bin": "0.4-0.5",
+              "count": 191,
+              "avg_confidence": 0.4515,
+              "empirical_accuracy": 0.4241
+            },
+            {
+              "bin": "0.5-0.6",
+              "count": 210,
+              "avg_confidence": 0.5487,
+              "empirical_accuracy": 0.519
+            },
+            {
+              "bin": "0.6-0.7",
+              "count": 249,
+              "avg_confidence": 0.6535,
+              "empirical_accuracy": 0.7671
+            },
+            {
+              "bin": "0.7-0.8",
+              "count": 650,
+              "avg_confidence": 0.7463,
+              "empirical_accuracy": 0.8338
+            }
+          ]
+        }
+      },
+      "independent_test": {
+        "accuracy": 0.625,
+        "balanced_accuracy": 0.5542,
+        "macro_precision": 0.5513,
+        "macro_recall": 0.5542,
+        "macro_f1": 0.5489,
+        "per_class": {
+          "LOW": {
+            "precision": 0.761,
+            "recall": 0.8963,
+            "f1": 0.8231,
+            "support": 135
+          },
+          "MEDIUM": {
+            "precision": 0.4783,
+            "recall": 0.4648,
+            "f1": 0.4714,
+            "support": 71
+          },
+          "HIGH": {
+            "precision": 0.3182,
+            "recall": 0.2154,
+            "f1": 0.2569,
+            "support": 65
+          },
+          "CRITICAL": {
+            "precision": 0.6477,
+            "recall": 0.6404,
+            "f1": 0.6441,
+            "support": 89
+          }
+        },
+        "confusion_matrix": {
+          "LOW": {
+            "LOW": 121,
+            "MEDIUM": 6,
+            "HIGH": 3,
+            "CRITICAL": 5
+          },
+          "MEDIUM": {
+            "LOW": 13,
+            "MEDIUM": 33,
+            "HIGH": 14,
+            "CRITICAL": 11
+          },
+          "HIGH": {
+            "LOW": 17,
+            "MEDIUM": 19,
+            "HIGH": 14,
+            "CRITICAL": 15
+          },
+          "CRITICAL": {
+            "LOW": 8,
+            "MEDIUM": 11,
+            "HIGH": 13,
+            "CRITICAL": 57
+          }
+        },
+        "calibration": {
+          "brier_score": 0.491,
+          "log_loss": 0.9207,
+          "ece": 0.0819,
+          "reliability_bins": [
+            {
+              "bin": "0.2-0.3",
+              "count": 4,
+              "avg_confidence": 0.2768,
+              "empirical_accuracy": 0.25
+            },
+            {
+              "bin": "0.3-0.4",
+              "count": 29,
+              "avg_confidence": 0.3625,
+              "empirical_accuracy": 0.2414
+            },
+            {
+              "bin": "0.4-0.5",
+              "count": 60,
+              "avg_confidence": 0.4521,
+              "empirical_accuracy": 0.4
+            },
+            {
+              "bin": "0.5-0.6",
+              "count": 50,
+              "avg_confidence": 0.5458,
+              "empirical_accuracy": 0.44
+            },
+            {
+              "bin": "0.6-0.7",
+              "count": 65,
+              "avg_confidence": 0.6549,
+              "empirical_accuracy": 0.6308
+            },
+            {
+              "bin": "0.7-0.8",
+              "count": 152,
+              "avg_confidence": 0.7507,
+              "empirical_accuracy": 0.8553
+            }
+          ]
+        },
+        "macro_f1_ci95": {
+          "point": 0.5489,
+          "ci_95_low": 0.4975,
+          "ci_95_high": 0.5967
+        },
+        "safety": {
+          "unsupported_low_risk_count": 64,
+          "unsupported_low_risk_rate": 0.1778,
+          "abstention_count": 0,
+          "abstention_rate": 0.0,
+          "coverage": 1.0
+        }
+      }
+    },
+    "B3_ProbStackingOnly": {
+      "description": "RF + XGBoost out-of-fold probability stacking without forensic/quality features",
+      "grouped_cv": {
+        "accuracy": 0.6708,
+        "balanced_accuracy": 0.5941,
+        "macro_precision": 0.6084,
+        "macro_recall": 0.5941,
+        "macro_f1": 0.5693,
+        "per_class": {
+          "LOW": {
+            "precision": 0.7305,
+            "recall": 0.9354,
+            "f1": 0.8204,
+            "support": 542
+          },
+          "MEDIUM": {
+            "precision": 0.5536,
+            "recall": 0.5797,
+            "f1": 0.5664,
+            "support": 276
+          },
+          "HIGH": {
+            "precision": 0.4667,
+            "recall": 0.1065,
+            "f1": 0.1734,
+            "support": 263
+          },
+          "CRITICAL": {
+            "precision": 0.6826,
+            "recall": 0.7549,
+            "f1": 0.7169,
+            "support": 359
+          }
+        },
+        "confusion_matrix": {
+          "LOW": {
+            "LOW": 507,
+            "MEDIUM": 24,
+            "HIGH": 4,
+            "CRITICAL": 7
+          },
+          "MEDIUM": {
+            "LOW": 77,
+            "MEDIUM": 160,
+            "HIGH": 12,
+            "CRITICAL": 27
+          },
+          "HIGH": {
+            "LOW": 76,
+            "MEDIUM": 67,
+            "HIGH": 28,
+            "CRITICAL": 92
+          },
+          "CRITICAL": {
+            "LOW": 34,
+            "MEDIUM": 38,
+            "HIGH": 16,
+            "CRITICAL": 271
+          }
+        },
+        "calibration": {
+          "brier_score": 0.4562,
+          "log_loss": 0.8604,
+          "ece": 0.065,
+          "reliability_bins": [
+            {
+              "bin": "0.2-0.3",
+              "count": 8,
+              "avg_confidence": 0.2882,
+              "empirical_accuracy": 0.125
+            },
+            {
+              "bin": "0.3-0.4",
+              "count": 134,
+              "avg_confidence": 0.3565,
+              "empirical_accuracy": 0.3881
+            },
+            {
+              "bin": "0.4-0.5",
+              "count": 171,
+              "avg_confidence": 0.4458,
+              "empirical_accuracy": 0.3801
+            },
+            {
+              "bin": "0.5-0.6",
+              "count": 142,
+              "avg_confidence": 0.5508,
+              "empirical_accuracy": 0.4577
+            },
+            {
+              "bin": "0.6-0.7",
+              "count": 219,
+              "avg_confidence": 0.6548,
+              "empirical_accuracy": 0.6758
+            },
+            {
+              "bin": "0.7-0.8",
+              "count": 766,
+              "avg_confidence": 0.752,
+              "empirical_accuracy": 0.829
+            }
+          ]
+        }
+      },
+      "independent_test": {
+        "accuracy": 0.6361,
+        "balanced_accuracy": 0.5603,
+        "macro_precision": 0.5506,
+        "macro_recall": 0.5603,
+        "macro_f1": 0.5369,
+        "per_class": {
+          "LOW": {
+            "precision": 0.7658,
+            "recall": 0.8963,
+            "f1": 0.8259,
+            "support": 135
+          },
+          "MEDIUM": {
+            "precision": 0.4557,
+            "recall": 0.507,
+            "f1": 0.48,
+            "support": 71
+          },
+          "HIGH": {
+            "precision": 0.35,
+            "recall": 0.1077,
+            "f1": 0.1647,
+            "support": 65
+          },
+          "CRITICAL": {
+            "precision": 0.6311,
+            "recall": 0.7303,
+            "f1": 0.6771,
+            "support": 89
+          }
+        },
+        "confusion_matrix": {
+          "LOW": {
+            "LOW": 121,
+            "MEDIUM": 8,
+            "HIGH": 1,
+            "CRITICAL": 5
+          },
+          "MEDIUM": {
+            "LOW": 14,
+            "MEDIUM": 36,
+            "HIGH": 7,
+            "CRITICAL": 14
+          },
+          "HIGH": {
+            "LOW": 16,
+            "MEDIUM": 23,
+            "HIGH": 7,
+            "CRITICAL": 19
+          },
+          "CRITICAL": {
+            "LOW": 7,
+            "MEDIUM": 12,
+            "HIGH": 5,
+            "CRITICAL": 65
+          }
+        },
+        "calibration": {
+          "brier_score": 0.4728,
+          "log_loss": 0.8861,
+          "ece": 0.1314,
+          "reliability_bins": [
+            {
+              "bin": "0.2-0.3",
+              "count": 3,
+              "avg_confidence": 0.2808,
+              "empirical_accuracy": 0.0
+            },
+            {
+              "bin": "0.3-0.4",
+              "count": 30,
+              "avg_confidence": 0.3651,
+              "empirical_accuracy": 0.4
+            },
+            {
+              "bin": "0.4-0.5",
+              "count": 47,
+              "avg_confidence": 0.4422,
+              "empirical_accuracy": 0.3617
+            },
+            {
+              "bin": "0.5-0.6",
+              "count": 57,
+              "avg_confidence": 0.5522,
+              "empirical_accuracy": 0.3158
+            },
+            {
+              "bin": "0.6-0.7",
+              "count": 47,
+              "avg_confidence": 0.6558,
+              "empirical_accuracy": 0.5532
+            },
+            {
+              "bin": "0.7-0.8",
+              "count": 176,
+              "avg_confidence": 0.7539,
+              "empirical_accuracy": 0.8864
+            }
+          ]
+        },
+        "macro_f1_ci95": {
+          "point": 0.5369,
+          "ci_95_low": 0.489,
+          "ci_95_high": 0.5906
+        },
+        "safety": {
+          "unsupported_low_risk_count": 64,
+          "unsupported_low_risk_rate": 0.1778,
+          "abstention_count": 0,
+          "abstention_rate": 0.0,
+          "coverage": 1.0
+        }
+      }
+    },
+    "B4_OperationalPlusForensic": {
+      "description": "EAFRA fusion [P_RF, P_XGB, E] without evidence-quality features",
+      "grouped_cv": {
+        "accuracy": 0.9896,
+        "balanced_accuracy": 0.9901,
+        "macro_precision": 0.9878,
+        "macro_recall": 0.9901,
+        "macro_f1": 0.9889,
+        "per_class": {
+          "LOW": {
+            "precision": 0.9944,
+            "recall": 0.9889,
+            "f1": 0.9917,
+            "support": 542
+          },
+          "MEDIUM": {
+            "precision": 0.9785,
+            "recall": 0.9891,
+            "f1": 0.9838,
+            "support": 276
+          },
+          "HIGH": {
+            "precision": 0.9813,
+            "recall": 0.9962,
+            "f1": 0.9887,
+            "support": 263
+          },
+          "CRITICAL": {
+            "precision": 0.9972,
+            "recall": 0.9861,
+            "f1": 0.9916,
+            "support": 359
+          }
+        },
+        "confusion_matrix": {
+          "LOW": {
+            "LOW": 536,
+            "MEDIUM": 6,
+            "HIGH": 0,
+            "CRITICAL": 0
+          },
+          "MEDIUM": {
+            "LOW": 3,
+            "MEDIUM": 273,
+            "HIGH": 0,
+            "CRITICAL": 0
+          },
+          "HIGH": {
+            "LOW": 0,
+            "MEDIUM": 0,
+            "HIGH": 262,
+            "CRITICAL": 1
+          },
+          "CRITICAL": {
+            "LOW": 0,
+            "MEDIUM": 0,
+            "HIGH": 5,
+            "CRITICAL": 354
+          }
+        },
+        "calibration": {
+          "brier_score": 0.0158,
+          "log_loss": 0.0459,
+          "ece": 0.0157,
+          "reliability_bins": [
+            {
+              "bin": "0.4-0.5",
+              "count": 1,
+              "avg_confidence": 0.493,
+              "empirical_accuracy": 0.0
+            },
+            {
+              "bin": "0.5-0.6",
+              "count": 6,
+              "avg_confidence": 0.5502,
+              "empirical_accuracy": 0.5
+            },
+            {
+              "bin": "0.6-0.7",
+              "count": 3,
+              "avg_confidence": 0.6501,
+              "empirical_accuracy": 1.0
+            },
+            {
+              "bin": "0.7-0.8",
+              "count": 2,
+              "avg_confidence": 0.7165,
+              "empirical_accuracy": 0.0
+            },
+            {
+              "bin": "0.8-0.9",
+              "count": 4,
+              "avg_confidence": 0.8555,
+              "empirical_accuracy": 0.5
+            },
+            {
+              "bin": "0.9-1.0",
+              "count": 1424,
+              "avg_confidence": 0.9825,
+              "empirical_accuracy": 0.9951
+            }
+          ]
+        }
+      },
+      "independent_test": {
+        "accuracy": 0.9944,
+        "balanced_accuracy": 0.9963,
+        "macro_precision": 0.9932,
+        "macro_recall": 0.9963,
+        "macro_f1": 0.9947,
+        "per_class": {
+          "LOW": {
+            "precision": 1.0,
+            "recall": 0.9852,
+            "f1": 0.9925,
+            "support": 135
+          },
+          "MEDIUM": {
+            "precision": 0.9726,
+            "recall": 1.0,
+            "f1": 0.9861,
+            "support": 71
+          },
+          "HIGH": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 65
+          },
+          "CRITICAL": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 89
+          }
+        },
+        "confusion_matrix": {
+          "LOW": {
+            "LOW": 133,
+            "MEDIUM": 2,
+            "HIGH": 0,
+            "CRITICAL": 0
+          },
+          "MEDIUM": {
+            "LOW": 0,
+            "MEDIUM": 71,
+            "HIGH": 0,
+            "CRITICAL": 0
+          },
+          "HIGH": {
+            "LOW": 0,
+            "MEDIUM": 0,
+            "HIGH": 65,
+            "CRITICAL": 0
+          },
+          "CRITICAL": {
+            "LOW": 0,
+            "MEDIUM": 0,
+            "HIGH": 0,
+            "CRITICAL": 89
+          }
+        },
+        "calibration": {
+          "brier_score": 0.0126,
+          "log_loss": 0.0438,
+          "ece": 0.0116,
+          "reliability_bins": [
+            {
+              "bin": "0.5-0.6",
+              "count": 1,
+              "avg_confidence": 0.5908,
+              "empirical_accuracy": 1.0
+            },
+            {
+              "bin": "0.6-0.7",
+              "count": 1,
+              "avg_confidence": 0.6935,
+              "empirical_accuracy": 1.0
+            },
+            {
+              "bin": "0.8-0.9",
+              "count": 1,
+              "avg_confidence": 0.8459,
+              "empirical_accuracy": 1.0
+            },
+            {
+              "bin": "0.9-1.0",
+              "count": 357,
+              "avg_confidence": 0.9851,
+              "empirical_accuracy": 0.9944
+            }
+          ]
+        },
+        "macro_f1_ci95": {
+          "point": 0.9947,
+          "ci_95_low": 0.9861,
+          "ci_95_high": 1.0
+        },
+        "safety": {
+          "unsupported_low_risk_count": 31,
+          "unsupported_low_risk_rate": 0.0861,
+          "abstention_count": 0,
+          "abstention_rate": 0.0,
+          "coverage": 1.0
+        }
+      }
+    },
+    "B5_FullEAFRA_Ungated": {
+      "description": "Full EAFRA fusion [P_RF, P_XGB, E, Q] with calibrated meta-learner (ungated)",
+      "grouped_cv": {
+        "accuracy": 0.9917,
+        "balanced_accuracy": 0.9919,
+        "macro_precision": 0.9901,
+        "macro_recall": 0.9919,
+        "macro_f1": 0.991,
+        "per_class": {
+          "LOW": {
+            "precision": 0.9963,
+            "recall": 0.9926,
+            "f1": 0.9945,
+            "support": 542
+          },
+          "MEDIUM": {
+            "precision": 0.9856,
+            "recall": 0.9928,
+            "f1": 0.9892,
+            "support": 276
+          },
+          "HIGH": {
+            "precision": 0.9813,
+            "recall": 0.9962,
+            "f1": 0.9887,
+            "support": 263
+          },
+          "CRITICAL": {
+            "precision": 0.9972,
+            "recall": 0.9861,
+            "f1": 0.9916,
+            "support": 359
+          }
+        },
+        "confusion_matrix": {
+          "LOW": {
+            "LOW": 538,
+            "MEDIUM": 4,
+            "HIGH": 0,
+            "CRITICAL": 0
+          },
+          "MEDIUM": {
+            "LOW": 2,
+            "MEDIUM": 274,
+            "HIGH": 0,
+            "CRITICAL": 0
+          },
+          "HIGH": {
+            "LOW": 0,
+            "MEDIUM": 0,
+            "HIGH": 262,
+            "CRITICAL": 1
+          },
+          "CRITICAL": {
+            "LOW": 0,
+            "MEDIUM": 0,
+            "HIGH": 5,
+            "CRITICAL": 354
+          }
+        },
+        "calibration": {
+          "brier_score": 0.0133,
+          "log_loss": 0.0422,
+          "ece": 0.0137,
+          "reliability_bins": [
+            {
+              "bin": "0.5-0.6",
+              "count": 4,
+              "avg_confidence": 0.5654,
+              "empirical_accuracy": 0.5
+            },
+            {
+              "bin": "0.6-0.7",
+              "count": 5,
+              "avg_confidence": 0.6279,
+              "empirical_accuracy": 0.4
+            },
+            {
+              "bin": "0.7-0.8",
+              "count": 3,
+              "avg_confidence": 0.7675,
+              "empirical_accuracy": 1.0
+            },
+            {
+              "bin": "0.8-0.9",
+              "count": 3,
+              "avg_confidence": 0.8583,
+              "empirical_accuracy": 1.0
+            },
+            {
+              "bin": "0.9-1.0",
+              "count": 1425,
+              "avg_confidence": 0.983,
+              "empirical_accuracy": 0.9951
+            }
+          ]
+        }
+      },
+      "independent_test": {
+        "accuracy": 0.9917,
+        "balanced_accuracy": 0.9935,
+        "macro_precision": 0.9894,
+        "macro_recall": 0.9935,
+        "macro_f1": 0.9913,
+        "per_class": {
+          "LOW": {
+            "precision": 1.0,
+            "recall": 0.9852,
+            "f1": 0.9925,
+            "support": 135
+          },
+          "MEDIUM": {
+            "precision": 0.9726,
+            "recall": 1.0,
+            "f1": 0.9861,
+            "support": 71
+          },
+          "HIGH": {
+            "precision": 0.9848,
+            "recall": 1.0,
+            "f1": 0.9924,
+            "support": 65
+          },
+          "CRITICAL": {
+            "precision": 1.0,
+            "recall": 0.9888,
+            "f1": 0.9944,
+            "support": 89
+          }
+        },
+        "confusion_matrix": {
+          "LOW": {
+            "LOW": 133,
+            "MEDIUM": 2,
+            "HIGH": 0,
+            "CRITICAL": 0
+          },
+          "MEDIUM": {
+            "LOW": 0,
+            "MEDIUM": 71,
+            "HIGH": 0,
+            "CRITICAL": 0
+          },
+          "HIGH": {
+            "LOW": 0,
+            "MEDIUM": 0,
+            "HIGH": 65,
+            "CRITICAL": 0
+          },
+          "CRITICAL": {
+            "LOW": 0,
+            "MEDIUM": 0,
+            "HIGH": 1,
+            "CRITICAL": 88
+          }
+        },
+        "calibration": {
+          "brier_score": 0.0146,
+          "log_loss": 0.046,
+          "ece": 0.0112,
+          "reliability_bins": [
+            {
+              "bin": "0.7-0.8",
+              "count": 1,
+              "avg_confidence": 0.788,
+              "empirical_accuracy": 0.0
+            },
+            {
+              "bin": "0.9-1.0",
+              "count": 359,
+              "avg_confidence": 0.9854,
+              "empirical_accuracy": 0.9944
+            }
+          ]
+        },
+        "macro_f1_ci95": {
+          "point": 0.9913,
+          "ci_95_low": 0.9819,
+          "ci_95_high": 1.0
+        },
+        "safety": {
+          "unsupported_low_risk_count": 31,
+          "unsupported_low_risk_rate": 0.0861,
+          "abstention_count": 0,
+          "abstention_rate": 0.0,
+          "coverage": 1.0
+        }
+      },
+      "uncalibrated_comparison": {
+        "brier_score": 0.0132,
+        "log_loss": 0.0297,
+        "ece": 0.0033,
+        "reliability_bins": [
+          {
+            "bin": "0.5-0.6",
+            "count": 2,
+            "avg_confidence": 0.5498,
+            "empirical_accuracy": 0.5
+          },
+          {
+            "bin": "0.8-0.9",
+            "count": 2,
+            "avg_confidence": 0.8791,
+            "empirical_accuracy": 1.0
+          },
+          {
+            "bin": "0.9-1.0",
+            "count": 356,
+            "avg_confidence": 0.9968,
+            "empirical_accuracy": 0.9944
+          }
+        ]
+      }
+    },
+    "B6_FullEAFRA_Gated": {
+      "description": "Full EAFRA [P_RF, P_XGB, E, Q] + hard evidence gates & selective abstention (conf>=0.60)",
+      "independent_test": {
+        "selective_classification": {
+          "accuracy": 0.9832,
+          "balanced_accuracy": 0.9904,
+          "macro_precision": 0.4706,
+          "macro_recall": 0.4952,
+          "macro_f1": 0.4819,
+          "per_class": {
+            "LOW": {
+              "precision": 1.0,
+              "recall": 0.9808,
+              "f1": 0.9903,
+              "support": 104
+            },
+            "MEDIUM": {
+              "precision": 0.8824,
+              "recall": 1.0,
+              "f1": 0.9375,
+              "support": 15
+            },
+            "HIGH": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 0
+            },
+            "CRITICAL": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 0
+            }
+          },
+          "confusion_matrix": {
+            "LOW": {
+              "LOW": 102,
+              "MEDIUM": 2,
+              "HIGH": 0,
+              "CRITICAL": 0
+            },
+            "MEDIUM": {
+              "LOW": 0,
+              "MEDIUM": 15,
+              "HIGH": 0,
+              "CRITICAL": 0
+            },
+            "HIGH": {
+              "LOW": 0,
+              "MEDIUM": 0,
+              "HIGH": 0,
+              "CRITICAL": 0
+            },
+            "CRITICAL": {
+              "LOW": 0,
+              "MEDIUM": 0,
+              "HIGH": 0,
+              "CRITICAL": 0
+            }
+          }
+        },
+        "selective_risk": 0.0168,
+        "calibration_on_accepted": {
+          "brier_score": 0.033,
+          "log_loss": 0.0949,
+          "ece": 0.003,
+          "reliability_bins": [
+            {
+              "bin": "0.9-1.0",
+              "count": 119,
+              "avg_confidence": 0.9862,
+              "empirical_accuracy": 0.9832
+            }
+          ]
+        },
+        "safety": {
+          "unsupported_low_risk_count": 0,
+          "unsupported_low_risk_rate": 0.0,
+          "abstention_count": 241,
+          "abstention_rate": 0.6694,
+          "coverage": 0.3306
+        }
+      }
+    }
+  },
+  "statistical_tests": {
+    "B5_vs_B1_RF_OperationalOnly": {
+      "b_only_correct": 126,
+      "c_only_correct": 1,
+      "statistic": 121.0709,
+      "p_value": 0.0
+    },
+    "B5_vs_B2_XGB_OperationalOnly": {
+      "b_only_correct": 133,
+      "c_only_correct": 1,
+      "statistic": 128.0672,
+      "p_value": 0.0
+    },
+    "B5_vs_B3_ProbStackingOnly": {
+      "b_only_correct": 129,
+      "c_only_correct": 1,
+      "statistic": 124.0692,
+      "p_value": 0.0
+    },
+    "B4_vs_B3_ForensicValue": {
+      "b_only_correct": 129,
+      "c_only_correct": 0,
+      "statistic": 127.0078,
+      "p_value": 0.0
+    }
+  },
+  "hypotheses_summary": {
+    "H2_evidence_fusion": {
+      "B2_XGB_op_only_macro_f1": 0.5489,
+      "B3_prob_stack_macro_f1": 0.5369,
+      "B5_full_eafra_macro_f1": 0.9913,
+      "mcnemar_p_value_vs_B2": 0.0
+    },
+    "H3_evidence_gates": {
+      "B5_ungated_unsupported_low_risk_rate": 0.0861,
+      "B6_gated_unsupported_low_risk_rate": 0.0,
+      "B6_abstention_rate": 0.6694,
+      "B6_selective_accuracy": 0.9832
+    },
+    "H4_calibration": {
+      "raw_ece": 0.0033,
+      "calibrated_ece": 0.0112,
+      "raw_brier": 0.0132,
+      "calibrated_brier": 0.0146
+    }
+  },
+  "artifact_sha256": {
+    "eafra_bundle.joblib": "7ff8d568bf241deacd8239d658c22994892983f36acb9b4c7f687d1efb1c03a4",
+    "d4_recovery_risk_dev.csv": "fccea5d8452a1784b5d74b0895e1a7e7e922a235a069a5127a4979344bc1c14d",
+    "d5_recovery_risk_independent.csv": "63718f3c82efbd333f40a529058ca8ddb906d7ab0d19225c9e2d21c9b4291781"
+  }
+}

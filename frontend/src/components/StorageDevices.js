@@ -1,0 +1,220 @@
+import React, { useEffect, useState } from 'react';
+import deviceService from '../services/deviceService';
+import DeviceTable from './DeviceTable';
+import DeviceDetails from './DeviceDetails';
+
+const panelStyle = {
+  background: 'rgba(15, 23, 42, 0.72)',
+  border: '1px solid rgba(148, 163, 184, 0.18)',
+  borderRadius: 20,
+  padding: 24,
+  boxShadow: '0 20px 60px rgba(0, 0, 0, 0.35)',
+  backdropFilter: 'blur(12px)',
+};
+
+export default function StorageDevices() {
+  const [devices, setDevices] = useState([]);
+  const [selectedDevice, setSelectedDevice] = useState(null);
+  const [loading, setLoading] = useState(false);
+  const [initialLoading, setInitialLoading] = useState(true);
+  const [useMock, setUseMock] = useState(false);
+  const [notification, setNotification] = useState(null); // { type: 'success'|'warning'|'error', message: '' }
+
+  const loadDevices = async () => {
+    try {
+      const records = await deviceService.fetchDevices();
+      setDevices(Array.isArray(records) ? records : []);
+    } catch (err) {
+      setNotification({
+        type: 'error',
+        message: err?.response?.data?.detail || 'Failed to retrieve storage device records from database.',
+      });
+    } finally {
+      setInitialLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    loadDevices();
+  }, []);
+
+  const handleScan = async () => {
+    setLoading(true);
+    setNotification(null);
+
+    try {
+      const response = await deviceService.scanDevices({ use_mock: useMock });
+      setDevices(response.devices || []);
+
+      if (!response.platform_supported) {
+        setNotification({
+          type: 'warning',
+          message: response.message || 'Host platform does not support lsblk. Scanned using mock hardware engine.',
+        });
+      } else {
+        setNotification({
+          type: 'success',
+          message: response.message || `Scan completed successfully. Discovered ${response.count} device(s).`,
+        });
+      }
+    } catch (err) {
+      setNotification({
+        type: 'error',
+        message: err?.response?.data?.detail || 'Storage device scan command failed.',
+      });
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  // Metrics summary
+  const totalCount = devices.length;
+  const activeCount = devices.filter((d) => d.status === 'active').length;
+  const healthyCount = devices.filter((d) => d.health_info?.includes('PASSED') || d.health_info?.includes('GOOD')).length;
+  const readOnlyCount = devices.filter((d) => d.read_only).length;
+
+  return (
+    <section style={{ ...panelStyle, display: 'grid', gap: 24 }}>
+      {/* Header & Main Actions */}
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 16 }}>
+        <div>
+          <p style={{ letterSpacing: '0.15em', textTransform: 'uppercase', color: '#38bdf8', margin: 0, fontSize: '0.8rem', fontWeight: 700 }}>
+            Module 1: Hardware Identification
+          </p>
+          <h2 style={{ fontSize: '1.8rem', margin: '4px 0 0 0', color: '#f8fafc' }}>Connected Storage Devices</h2>
+        </div>
+
+        <div style={{ display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap' }}>
+          <label style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: '0.85rem', color: '#94a3b8', cursor: 'pointer' }}>
+            <input
+              type="checkbox"
+              checked={useMock}
+              onChange={(e) => setUseMock(e.target.checked)}
+              style={{ accentColor: '#38bdf8', cursor: 'pointer' }}
+            />
+            Force Mock Mode
+          </label>
+
+          <button
+            onClick={loadDevices}
+            disabled={loading}
+            style={{
+              borderRadius: 999,
+              padding: '10px 18px',
+              border: '1px solid rgba(148, 163, 184, 0.3)',
+              background: 'rgba(30, 41, 59, 0.8)',
+              color: '#e2e8f0',
+              fontWeight: 600,
+              fontSize: '0.85rem',
+              cursor: loading ? 'wait' : 'pointer',
+            }}
+          >
+            Refresh Records
+          </button>
+
+          <button
+            onClick={handleScan}
+            disabled={loading}
+            style={{
+              border: 'none',
+              borderRadius: 999,
+              padding: '10px 22px',
+              background: loading ? '#334155' : 'linear-gradient(135deg, #38bdf8 0%, #0284c7 100%)',
+              color: '#020617',
+              fontWeight: 700,
+              fontSize: '0.9rem',
+              cursor: loading ? 'wait' : 'pointer',
+              boxShadow: '0 4px 14px rgba(56, 189, 248, 0.3)',
+              display: 'flex',
+              alignItems: 'center',
+              gap: 8,
+            }}
+          >
+            {loading ? (
+              <>
+                <span className="spinner" style={{ animation: 'spin 1s linear infinite' }}>⏳</span> Scanning Devices...
+              </>
+            ) : (
+              <>🔍 Scan Devices</>
+            )}
+          </button>
+        </div>
+      </div>
+
+      {/* Notifications Banner */}
+      {notification && (
+        <div
+          style={{
+            padding: '12px 18px',
+            borderRadius: '14px',
+            fontSize: '0.9rem',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            background:
+              notification.type === 'success'
+                ? 'rgba(16, 185, 129, 0.15)'
+                : notification.type === 'warning'
+                ? 'rgba(245, 158, 11, 0.15)'
+                : 'rgba(239, 68, 68, 0.15)',
+            border:
+              notification.type === 'success'
+                ? '1px solid rgba(16, 185, 129, 0.4)'
+                : notification.type === 'warning'
+                ? '1px solid rgba(245, 158, 11, 0.4)'
+                : '1px solid rgba(239, 68, 68, 0.4)',
+            color:
+              notification.type === 'success'
+                ? '#34d399'
+                : notification.type === 'warning'
+                ? '#fbbf24'
+                : '#fca5a5',
+          }}
+        >
+          <div>
+            <strong>
+              {notification.type === 'success'
+                ? '✅ Scan Complete: '
+                : notification.type === 'warning'
+                ? '⚠️ Hardware Note: '
+                : '❌ Error: '}
+            </strong>
+            {notification.message}
+          </div>
+          <button
+            onClick={() => setNotification(null)}
+            style={{ background: 'transparent', border: 'none', color: 'inherit', cursor: 'pointer', fontSize: '1.1rem' }}
+          >
+            ×
+          </button>
+        </div>
+      )}
+
+      {/* Summary Metric Cards */}
+      <div style={{ display: 'grid', gap: 12, gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))' }}>
+        <MetricCard label="Total Devices" value={initialLoading ? '...' : totalCount} subtext="Stored in Database" />
+        <MetricCard label="Active Status" value={initialLoading ? '...' : activeCount} subtext="Connected Targets" color="#38bdf8" />
+        <MetricCard label="Healthy Status" value={initialLoading ? '...' : healthyCount} subtext="SMART Verified" color="#34d399" />
+        <MetricCard label="Read-Only Targets" value={initialLoading ? '...' : readOnlyCount} subtext="Protected Write-Block" color="#c084fc" />
+      </div>
+
+      {/* Device Table Component */}
+      <DeviceTable devices={devices} onSelectDevice={setSelectedDevice} />
+
+      {/* Device Details Modal */}
+      {selectedDevice && (
+        <DeviceDetails device={selectedDevice} onClose={() => setSelectedDevice(null)} />
+      )}
+    </section>
+  );
+}
+
+function MetricCard({ label, value, subtext, color = '#f8fafc' }) {
+  return (
+    <div style={{ padding: 18, borderRadius: 16, background: 'rgba(30, 41, 59, 0.8)', border: '1px solid rgba(148, 163, 184, 0.12)' }}>
+      <div style={{ color: '#94a3b8', fontSize: 11, textTransform: 'uppercase', letterSpacing: '0.14em', fontWeight: 600 }}>{label}</div>
+      <div style={{ fontSize: '1.8rem', fontWeight: 700, marginTop: 4, color }}>{value}</div>
+      <div style={{ fontSize: '0.75rem', color: '#64748b', marginTop: 2 }}>{subtext}</div>
+    </div>
+  );
+}

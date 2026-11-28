@@ -1,0 +1,1263 @@
+{
+  "module": "M2 \u2014 Adaptive Device Fingerprinting Intelligence (ADFI v2)",
+  "model_version": "ASVRF-ADFI-v2.1",
+  "selected_model": "ExtraTrees",
+  "calibrated": true,
+  "partitioning_protocol": "StratifiedGroupKFold(n_splits=5) by device_group_id + sealed disjoint D5 independent test",
+  "dataset_audits": {
+    "d1_dev": {
+      "row_count": 1800,
+      "unique_groups": 450,
+      "class_balance": {
+        "SATA Solid-State Drive": 360,
+        "Mechanical Hard Disk Drive": 360,
+        "NVMe Solid-State Storage": 360,
+        "USB Removable Flash Storage": 360,
+        "Legacy / Unknown Storage Device": 360
+      },
+      "missing_rates": {
+        "interface": 0.0,
+        "device_type": 0.0,
+        "filesystem": 0.0,
+        "manufacturer_vendor": 0.0,
+        "health_status": 0.0,
+        "capacity_gb": 0.0,
+        "read_only": 0.0,
+        "rota": 0.0,
+        "power_on_hours": 0.0,
+        "wear_level_pct": 0.0,
+        "smart_supported": 0.0,
+        "removable_flag": 0.0
+      },
+      "unknown_value_rates": {},
+      "duplicate_feature_rows": 11
+    },
+    "d5_independent": {
+      "row_count": 525,
+      "unique_groups": 175,
+      "class_balance": {
+        "USB Removable Flash Storage": 105,
+        "SATA Solid-State Drive": 105,
+        "NVMe Solid-State Storage": 105,
+        "Mechanical Hard Disk Drive": 105,
+        "Legacy / Unknown Storage Device": 105
+      },
+      "missing_rates": {
+        "interface": 0.0,
+        "device_type": 0.0,
+        "filesystem": 0.0,
+        "manufacturer_vendor": 0.0,
+        "health_status": 0.0,
+        "capacity_gb": 0.0,
+        "read_only": 0.0,
+        "rota": 0.0,
+        "power_on_hours": 0.0,
+        "wear_level_pct": 0.0,
+        "smart_supported": 0.0,
+        "removable_flag": 0.0
+      },
+      "unknown_value_rates": {},
+      "duplicate_feature_rows": 3
+    }
+  },
+  "grouped_cv_comparison": {
+    "RuleBaseline": {
+      "accuracy": 0.7356,
+      "balanced_accuracy": 0.7356,
+      "macro_precision": 0.8195,
+      "macro_recall": 0.7356,
+      "macro_f1": 0.7012,
+      "per_class": {
+        "Legacy / Unknown Storage Device": {
+          "precision": 0.9828,
+          "recall": 0.1583,
+          "f1": 0.2727,
+          "support": 360
+        },
+        "Mechanical Hard Disk Drive": {
+          "precision": 0.7934,
+          "recall": 0.8639,
+          "f1": 0.8271,
+          "support": 360
+        },
+        "NVMe Solid-State Storage": {
+          "precision": 0.9582,
+          "recall": 0.9556,
+          "f1": 0.9569,
+          "support": 360
+        },
+        "SATA Solid-State Drive": {
+          "precision": 0.8428,
+          "recall": 0.7,
+          "f1": 0.7648,
+          "support": 360
+        },
+        "USB Removable Flash Storage": {
+          "precision": 0.5202,
+          "recall": 1.0,
+          "f1": 0.6844,
+          "support": 360
+        }
+      },
+      "confusion_matrix": {
+        "Legacy / Unknown Storage Device": {
+          "Legacy / Unknown Storage Device": 57,
+          "Mechanical Hard Disk Drive": 58,
+          "NVMe Solid-State Storage": 15,
+          "SATA Solid-State Drive": 31,
+          "USB Removable Flash Storage": 199
+        },
+        "Mechanical Hard Disk Drive": {
+          "Legacy / Unknown Storage Device": 1,
+          "Mechanical Hard Disk Drive": 311,
+          "NVMe Solid-State Storage": 0,
+          "SATA Solid-State Drive": 7,
+          "USB Removable Flash Storage": 41
+        },
+        "NVMe Solid-State Storage": {
+          "Legacy / Unknown Storage Device": 0,
+          "Mechanical Hard Disk Drive": 0,
+          "NVMe Solid-State Storage": 344,
+          "SATA Solid-State Drive": 9,
+          "USB Removable Flash Storage": 7
+        },
+        "SATA Solid-State Drive": {
+          "Legacy / Unknown Storage Device": 0,
+          "Mechanical Hard Disk Drive": 23,
+          "NVMe Solid-State Storage": 0,
+          "SATA Solid-State Drive": 252,
+          "USB Removable Flash Storage": 85
+        },
+        "USB Removable Flash Storage": {
+          "Legacy / Unknown Storage Device": 0,
+          "Mechanical Hard Disk Drive": 0,
+          "NVMe Solid-State Storage": 0,
+          "SATA Solid-State Drive": 0,
+          "USB Removable Flash Storage": 360
+        }
+      }
+    },
+    "RandomForest": {
+      "accuracy": 0.9811,
+      "balanced_accuracy": 0.9811,
+      "macro_precision": 0.9813,
+      "macro_recall": 0.9811,
+      "macro_f1": 0.9811,
+      "per_class": {
+        "Legacy / Unknown Storage Device": {
+          "precision": 0.9887,
+          "recall": 0.9722,
+          "f1": 0.9804,
+          "support": 360
+        },
+        "Mechanical Hard Disk Drive": {
+          "precision": 0.9889,
+          "recall": 0.9917,
+          "f1": 0.9903,
+          "support": 360
+        },
+        "NVMe Solid-State Storage": {
+          "precision": 0.9914,
+          "recall": 0.9639,
+          "f1": 0.9775,
+          "support": 360
+        },
+        "SATA Solid-State Drive": {
+          "precision": 0.9673,
+          "recall": 0.9861,
+          "f1": 0.9766,
+          "support": 360
+        },
+        "USB Removable Flash Storage": {
+          "precision": 0.9701,
+          "recall": 0.9917,
+          "f1": 0.9808,
+          "support": 360
+        }
+      },
+      "confusion_matrix": {
+        "Legacy / Unknown Storage Device": {
+          "Legacy / Unknown Storage Device": 350,
+          "Mechanical Hard Disk Drive": 0,
+          "NVMe Solid-State Storage": 0,
+          "SATA Solid-State Drive": 0,
+          "USB Removable Flash Storage": 10
+        },
+        "Mechanical Hard Disk Drive": {
+          "Legacy / Unknown Storage Device": 1,
+          "Mechanical Hard Disk Drive": 357,
+          "NVMe Solid-State Storage": 1,
+          "SATA Solid-State Drive": 1,
+          "USB Removable Flash Storage": 0
+        },
+        "NVMe Solid-State Storage": {
+          "Legacy / Unknown Storage Device": 0,
+          "Mechanical Hard Disk Drive": 1,
+          "NVMe Solid-State Storage": 347,
+          "SATA Solid-State Drive": 11,
+          "USB Removable Flash Storage": 1
+        },
+        "SATA Solid-State Drive": {
+          "Legacy / Unknown Storage Device": 0,
+          "Mechanical Hard Disk Drive": 3,
+          "NVMe Solid-State Storage": 2,
+          "SATA Solid-State Drive": 355,
+          "USB Removable Flash Storage": 0
+        },
+        "USB Removable Flash Storage": {
+          "Legacy / Unknown Storage Device": 3,
+          "Mechanical Hard Disk Drive": 0,
+          "NVMe Solid-State Storage": 0,
+          "SATA Solid-State Drive": 0,
+          "USB Removable Flash Storage": 357
+        }
+      },
+      "calibration": {
+        "brier_score": 0.0279,
+        "log_loss": 0.0684,
+        "ece": 0.0164,
+        "reliability_bins": [
+          {
+            "bin": "0.2-0.3",
+            "count": 1,
+            "avg_confidence": 0.2954,
+            "empirical_accuracy": 0.0
+          },
+          {
+            "bin": "0.3-0.4",
+            "count": 1,
+            "avg_confidence": 0.3198,
+            "empirical_accuracy": 0.0
+          },
+          {
+            "bin": "0.4-0.5",
+            "count": 4,
+            "avg_confidence": 0.4503,
+            "empirical_accuracy": 0.5
+          },
+          {
+            "bin": "0.5-0.6",
+            "count": 7,
+            "avg_confidence": 0.5619,
+            "empirical_accuracy": 0.1429
+          },
+          {
+            "bin": "0.6-0.7",
+            "count": 16,
+            "avg_confidence": 0.6527,
+            "empirical_accuracy": 0.625
+          },
+          {
+            "bin": "0.7-0.8",
+            "count": 15,
+            "avg_confidence": 0.7368,
+            "empirical_accuracy": 0.7333
+          },
+          {
+            "bin": "0.8-0.9",
+            "count": 25,
+            "avg_confidence": 0.8494,
+            "empirical_accuracy": 0.84
+          },
+          {
+            "bin": "0.9-1.0",
+            "count": 1731,
+            "avg_confidence": 0.9798,
+            "empirical_accuracy": 0.9942
+          }
+        ]
+      }
+    },
+    "ExtraTrees": {
+      "accuracy": 0.9833,
+      "balanced_accuracy": 0.9833,
+      "macro_precision": 0.9835,
+      "macro_recall": 0.9833,
+      "macro_f1": 0.9833,
+      "per_class": {
+        "Legacy / Unknown Storage Device": {
+          "precision": 0.9915,
+          "recall": 0.9722,
+          "f1": 0.9818,
+          "support": 360
+        },
+        "Mechanical Hard Disk Drive": {
+          "precision": 0.9862,
+          "recall": 0.9917,
+          "f1": 0.9889,
+          "support": 360
+        },
+        "NVMe Solid-State Storage": {
+          "precision": 0.9915,
+          "recall": 0.9722,
+          "f1": 0.9818,
+          "support": 360
+        },
+        "SATA Solid-State Drive": {
+          "precision": 0.9699,
+          "recall": 0.9861,
+          "f1": 0.978,
+          "support": 360
+        },
+        "USB Removable Flash Storage": {
+          "precision": 0.9781,
+          "recall": 0.9944,
+          "f1": 0.9862,
+          "support": 360
+        }
+      },
+      "confusion_matrix": {
+        "Legacy / Unknown Storage Device": {
+          "Legacy / Unknown Storage Device": 350,
+          "Mechanical Hard Disk Drive": 1,
+          "NVMe Solid-State Storage": 1,
+          "SATA Solid-State Drive": 0,
+          "USB Removable Flash Storage": 8
+        },
+        "Mechanical Hard Disk Drive": {
+          "Legacy / Unknown Storage Device": 0,
+          "Mechanical Hard Disk Drive": 357,
+          "NVMe Solid-State Storage": 1,
+          "SATA Solid-State Drive": 2,
+          "USB Removable Flash Storage": 0
+        },
+        "NVMe Solid-State Storage": {
+          "Legacy / Unknown Storage Device": 0,
+          "Mechanical Hard Disk Drive": 1,
+          "NVMe Solid-State Storage": 350,
+          "SATA Solid-State Drive": 9,
+          "USB Removable Flash Storage": 0
+        },
+        "SATA Solid-State Drive": {
+          "Legacy / Unknown Storage Device": 1,
+          "Mechanical Hard Disk Drive": 3,
+          "NVMe Solid-State Storage": 1,
+          "SATA Solid-State Drive": 355,
+          "USB Removable Flash Storage": 0
+        },
+        "USB Removable Flash Storage": {
+          "Legacy / Unknown Storage Device": 2,
+          "Mechanical Hard Disk Drive": 0,
+          "NVMe Solid-State Storage": 0,
+          "SATA Solid-State Drive": 0,
+          "USB Removable Flash Storage": 358
+        }
+      },
+      "calibration": {
+        "brier_score": 0.0279,
+        "log_loss": 0.071,
+        "ece": 0.0163,
+        "reliability_bins": [
+          {
+            "bin": "0.4-0.5",
+            "count": 6,
+            "avg_confidence": 0.4763,
+            "empirical_accuracy": 0.6667
+          },
+          {
+            "bin": "0.5-0.6",
+            "count": 11,
+            "avg_confidence": 0.5637,
+            "empirical_accuracy": 0.5455
+          },
+          {
+            "bin": "0.6-0.7",
+            "count": 15,
+            "avg_confidence": 0.6602,
+            "empirical_accuracy": 0.5333
+          },
+          {
+            "bin": "0.7-0.8",
+            "count": 18,
+            "avg_confidence": 0.7486,
+            "empirical_accuracy": 0.8333
+          },
+          {
+            "bin": "0.8-0.9",
+            "count": 23,
+            "avg_confidence": 0.858,
+            "empirical_accuracy": 1.0
+          },
+          {
+            "bin": "0.9-1.0",
+            "count": 1727,
+            "avg_confidence": 0.9802,
+            "empirical_accuracy": 0.9925
+          }
+        ]
+      }
+    },
+    "XGBoost": {
+      "accuracy": 0.9767,
+      "balanced_accuracy": 0.9767,
+      "macro_precision": 0.9769,
+      "macro_recall": 0.9767,
+      "macro_f1": 0.9767,
+      "per_class": {
+        "Legacy / Unknown Storage Device": {
+          "precision": 0.9856,
+          "recall": 0.95,
+          "f1": 0.9675,
+          "support": 360
+        },
+        "Mechanical Hard Disk Drive": {
+          "precision": 0.9834,
+          "recall": 0.9861,
+          "f1": 0.9847,
+          "support": 360
+        },
+        "NVMe Solid-State Storage": {
+          "precision": 0.9888,
+          "recall": 0.9778,
+          "f1": 0.9832,
+          "support": 360
+        },
+        "SATA Solid-State Drive": {
+          "precision": 0.9725,
+          "recall": 0.9806,
+          "f1": 0.9765,
+          "support": 360
+        },
+        "USB Removable Flash Storage": {
+          "precision": 0.9544,
+          "recall": 0.9889,
+          "f1": 0.9714,
+          "support": 360
+        }
+      },
+      "confusion_matrix": {
+        "Legacy / Unknown Storage Device": {
+          "Legacy / Unknown Storage Device": 342,
+          "Mechanical Hard Disk Drive": 0,
+          "NVMe Solid-State Storage": 1,
+          "SATA Solid-State Drive": 0,
+          "USB Removable Flash Storage": 17
+        },
+        "Mechanical Hard Disk Drive": {
+          "Legacy / Unknown Storage Device": 0,
+          "Mechanical Hard Disk Drive": 355,
+          "NVMe Solid-State Storage": 2,
+          "SATA Solid-State Drive": 3,
+          "USB Removable Flash Storage": 0
+        },
+        "NVMe Solid-State Storage": {
+          "Legacy / Unknown Storage Device": 1,
+          "Mechanical Hard Disk Drive": 0,
+          "NVMe Solid-State Storage": 352,
+          "SATA Solid-State Drive": 7,
+          "USB Removable Flash Storage": 0
+        },
+        "SATA Solid-State Drive": {
+          "Legacy / Unknown Storage Device": 0,
+          "Mechanical Hard Disk Drive": 6,
+          "NVMe Solid-State Storage": 1,
+          "SATA Solid-State Drive": 353,
+          "USB Removable Flash Storage": 0
+        },
+        "USB Removable Flash Storage": {
+          "Legacy / Unknown Storage Device": 4,
+          "Mechanical Hard Disk Drive": 0,
+          "NVMe Solid-State Storage": 0,
+          "SATA Solid-State Drive": 0,
+          "USB Removable Flash Storage": 356
+        }
+      },
+      "calibration": {
+        "brier_score": 0.0409,
+        "log_loss": 0.1115,
+        "ece": 0.0136,
+        "reliability_bins": [
+          {
+            "bin": "0.4-0.5",
+            "count": 4,
+            "avg_confidence": 0.444,
+            "empirical_accuracy": 0.5
+          },
+          {
+            "bin": "0.5-0.6",
+            "count": 8,
+            "avg_confidence": 0.5443,
+            "empirical_accuracy": 0.625
+          },
+          {
+            "bin": "0.6-0.7",
+            "count": 19,
+            "avg_confidence": 0.6537,
+            "empirical_accuracy": 0.5789
+          },
+          {
+            "bin": "0.7-0.8",
+            "count": 10,
+            "avg_confidence": 0.7468,
+            "empirical_accuracy": 0.9
+          },
+          {
+            "bin": "0.8-0.9",
+            "count": 17,
+            "avg_confidence": 0.8552,
+            "empirical_accuracy": 0.7647
+          },
+          {
+            "bin": "0.9-1.0",
+            "count": 1742,
+            "avg_confidence": 0.9752,
+            "empirical_accuracy": 0.9862
+          }
+        ]
+      }
+    },
+    "CalibratedEnsemble": {
+      "accuracy": 0.9772,
+      "balanced_accuracy": 0.9772,
+      "macro_precision": 0.9775,
+      "macro_recall": 0.9772,
+      "macro_f1": 0.9772,
+      "per_class": {
+        "Legacy / Unknown Storage Device": {
+          "precision": 0.9857,
+          "recall": 0.9583,
+          "f1": 0.9718,
+          "support": 360
+        },
+        "Mechanical Hard Disk Drive": {
+          "precision": 0.9861,
+          "recall": 0.9861,
+          "f1": 0.9861,
+          "support": 360
+        },
+        "NVMe Solid-State Storage": {
+          "precision": 0.9915,
+          "recall": 0.9694,
+          "f1": 0.9803,
+          "support": 360
+        },
+        "SATA Solid-State Drive": {
+          "precision": 0.9646,
+          "recall": 0.9833,
+          "f1": 0.9739,
+          "support": 360
+        },
+        "USB Removable Flash Storage": {
+          "precision": 0.9596,
+          "recall": 0.9889,
+          "f1": 0.974,
+          "support": 360
+        }
+      },
+      "confusion_matrix": {
+        "Legacy / Unknown Storage Device": {
+          "Legacy / Unknown Storage Device": 345,
+          "Mechanical Hard Disk Drive": 0,
+          "NVMe Solid-State Storage": 0,
+          "SATA Solid-State Drive": 0,
+          "USB Removable Flash Storage": 15
+        },
+        "Mechanical Hard Disk Drive": {
+          "Legacy / Unknown Storage Device": 0,
+          "Mechanical Hard Disk Drive": 355,
+          "NVMe Solid-State Storage": 1,
+          "SATA Solid-State Drive": 4,
+          "USB Removable Flash Storage": 0
+        },
+        "NVMe Solid-State Storage": {
+          "Legacy / Unknown Storage Device": 1,
+          "Mechanical Hard Disk Drive": 1,
+          "NVMe Solid-State Storage": 349,
+          "SATA Solid-State Drive": 9,
+          "USB Removable Flash Storage": 0
+        },
+        "SATA Solid-State Drive": {
+          "Legacy / Unknown Storage Device": 0,
+          "Mechanical Hard Disk Drive": 4,
+          "NVMe Solid-State Storage": 2,
+          "SATA Solid-State Drive": 354,
+          "USB Removable Flash Storage": 0
+        },
+        "USB Removable Flash Storage": {
+          "Legacy / Unknown Storage Device": 4,
+          "Mechanical Hard Disk Drive": 0,
+          "NVMe Solid-State Storage": 0,
+          "SATA Solid-State Drive": 0,
+          "USB Removable Flash Storage": 356
+        }
+      },
+      "calibration": {
+        "brier_score": 0.0329,
+        "log_loss": 0.0806,
+        "ece": 0.0189,
+        "reliability_bins": [
+          {
+            "bin": "0.2-0.3",
+            "count": 1,
+            "avg_confidence": 0.2635,
+            "empirical_accuracy": 0.0
+          },
+          {
+            "bin": "0.4-0.5",
+            "count": 2,
+            "avg_confidence": 0.4806,
+            "empirical_accuracy": 0.5
+          },
+          {
+            "bin": "0.5-0.6",
+            "count": 12,
+            "avg_confidence": 0.5496,
+            "empirical_accuracy": 0.1667
+          },
+          {
+            "bin": "0.6-0.7",
+            "count": 8,
+            "avg_confidence": 0.6326,
+            "empirical_accuracy": 0.375
+          },
+          {
+            "bin": "0.7-0.8",
+            "count": 14,
+            "avg_confidence": 0.7548,
+            "empirical_accuracy": 0.7143
+          },
+          {
+            "bin": "0.8-0.9",
+            "count": 23,
+            "avg_confidence": 0.8615,
+            "empirical_accuracy": 0.6957
+          },
+          {
+            "bin": "0.9-1.0",
+            "count": 1740,
+            "avg_confidence": 0.9795,
+            "empirical_accuracy": 0.9925
+          }
+        ]
+      }
+    }
+  },
+  "independent_test_comparison": {
+    "RuleBaseline": {
+      "accuracy": 0.7619,
+      "balanced_accuracy": 0.7619,
+      "macro_precision": 0.8422,
+      "macro_recall": 0.7619,
+      "macro_f1": 0.7393,
+      "per_class": {
+        "Legacy / Unknown Storage Device": {
+          "precision": 0.96,
+          "recall": 0.2286,
+          "f1": 0.3692,
+          "support": 105
+        },
+        "Mechanical Hard Disk Drive": {
+          "precision": 0.8679,
+          "recall": 0.8762,
+          "f1": 0.872,
+          "support": 105
+        },
+        "NVMe Solid-State Storage": {
+          "precision": 0.9364,
+          "recall": 0.981,
+          "f1": 0.9581,
+          "support": 105
+        },
+        "SATA Solid-State Drive": {
+          "precision": 0.9268,
+          "recall": 0.7238,
+          "f1": 0.8128,
+          "support": 105
+        },
+        "USB Removable Flash Storage": {
+          "precision": 0.5198,
+          "recall": 1.0,
+          "f1": 0.684,
+          "support": 105
+        }
+      },
+      "confusion_matrix": {
+        "Legacy / Unknown Storage Device": {
+          "Legacy / Unknown Storage Device": 24,
+          "Mechanical Hard Disk Drive": 9,
+          "NVMe Solid-State Storage": 7,
+          "SATA Solid-State Drive": 3,
+          "USB Removable Flash Storage": 62
+        },
+        "Mechanical Hard Disk Drive": {
+          "Legacy / Unknown Storage Device": 1,
+          "Mechanical Hard Disk Drive": 92,
+          "NVMe Solid-State Storage": 0,
+          "SATA Solid-State Drive": 3,
+          "USB Removable Flash Storage": 9
+        },
+        "NVMe Solid-State Storage": {
+          "Legacy / Unknown Storage Device": 0,
+          "Mechanical Hard Disk Drive": 0,
+          "NVMe Solid-State Storage": 103,
+          "SATA Solid-State Drive": 0,
+          "USB Removable Flash Storage": 2
+        },
+        "SATA Solid-State Drive": {
+          "Legacy / Unknown Storage Device": 0,
+          "Mechanical Hard Disk Drive": 5,
+          "NVMe Solid-State Storage": 0,
+          "SATA Solid-State Drive": 76,
+          "USB Removable Flash Storage": 24
+        },
+        "USB Removable Flash Storage": {
+          "Legacy / Unknown Storage Device": 0,
+          "Mechanical Hard Disk Drive": 0,
+          "NVMe Solid-State Storage": 0,
+          "SATA Solid-State Drive": 0,
+          "USB Removable Flash Storage": 105
+        }
+      },
+      "macro_f1_ci95": {
+        "point": 0.7393,
+        "ci_95_low": 0.6846,
+        "ci_95_high": 0.7918
+      }
+    },
+    "RandomForest": {
+      "accuracy": 0.9905,
+      "balanced_accuracy": 0.9905,
+      "macro_precision": 0.9905,
+      "macro_recall": 0.9905,
+      "macro_f1": 0.9905,
+      "per_class": {
+        "Legacy / Unknown Storage Device": {
+          "precision": 0.9811,
+          "recall": 0.9905,
+          "f1": 0.9858,
+          "support": 105
+        },
+        "Mechanical Hard Disk Drive": {
+          "precision": 0.9906,
+          "recall": 1.0,
+          "f1": 0.9953,
+          "support": 105
+        },
+        "NVMe Solid-State Storage": {
+          "precision": 0.9906,
+          "recall": 1.0,
+          "f1": 0.9953,
+          "support": 105
+        },
+        "SATA Solid-State Drive": {
+          "precision": 1.0,
+          "recall": 0.9714,
+          "f1": 0.9855,
+          "support": 105
+        },
+        "USB Removable Flash Storage": {
+          "precision": 0.9905,
+          "recall": 0.9905,
+          "f1": 0.9905,
+          "support": 105
+        }
+      },
+      "confusion_matrix": {
+        "Legacy / Unknown Storage Device": {
+          "Legacy / Unknown Storage Device": 104,
+          "Mechanical Hard Disk Drive": 0,
+          "NVMe Solid-State Storage": 0,
+          "SATA Solid-State Drive": 0,
+          "USB Removable Flash Storage": 1
+        },
+        "Mechanical Hard Disk Drive": {
+          "Legacy / Unknown Storage Device": 0,
+          "Mechanical Hard Disk Drive": 105,
+          "NVMe Solid-State Storage": 0,
+          "SATA Solid-State Drive": 0,
+          "USB Removable Flash Storage": 0
+        },
+        "NVMe Solid-State Storage": {
+          "Legacy / Unknown Storage Device": 0,
+          "Mechanical Hard Disk Drive": 0,
+          "NVMe Solid-State Storage": 105,
+          "SATA Solid-State Drive": 0,
+          "USB Removable Flash Storage": 0
+        },
+        "SATA Solid-State Drive": {
+          "Legacy / Unknown Storage Device": 1,
+          "Mechanical Hard Disk Drive": 1,
+          "NVMe Solid-State Storage": 1,
+          "SATA Solid-State Drive": 102,
+          "USB Removable Flash Storage": 0
+        },
+        "USB Removable Flash Storage": {
+          "Legacy / Unknown Storage Device": 1,
+          "Mechanical Hard Disk Drive": 0,
+          "NVMe Solid-State Storage": 0,
+          "SATA Solid-State Drive": 0,
+          "USB Removable Flash Storage": 104
+        }
+      },
+      "calibration": {
+        "brier_score": 0.0159,
+        "log_loss": 0.0447,
+        "ece": 0.0219,
+        "reliability_bins": [
+          {
+            "bin": "0.3-0.4",
+            "count": 1,
+            "avg_confidence": 0.3498,
+            "empirical_accuracy": 0.0
+          },
+          {
+            "bin": "0.4-0.5",
+            "count": 1,
+            "avg_confidence": 0.4029,
+            "empirical_accuracy": 0.0
+          },
+          {
+            "bin": "0.5-0.6",
+            "count": 2,
+            "avg_confidence": 0.5437,
+            "empirical_accuracy": 0.5
+          },
+          {
+            "bin": "0.6-0.7",
+            "count": 6,
+            "avg_confidence": 0.642,
+            "empirical_accuracy": 1.0
+          },
+          {
+            "bin": "0.7-0.8",
+            "count": 6,
+            "avg_confidence": 0.7646,
+            "empirical_accuracy": 0.8333
+          },
+          {
+            "bin": "0.8-0.9",
+            "count": 6,
+            "avg_confidence": 0.8558,
+            "empirical_accuracy": 1.0
+          },
+          {
+            "bin": "0.9-1.0",
+            "count": 503,
+            "avg_confidence": 0.9836,
+            "empirical_accuracy": 0.998
+          }
+        ]
+      },
+      "macro_f1_ci95": {
+        "point": 0.9905,
+        "ci_95_low": 0.9791,
+        "ci_95_high": 0.9982
+      },
+      "unknown_device_detection_recall": 0.9905
+    },
+    "ExtraTrees": {
+      "accuracy": 0.9867,
+      "balanced_accuracy": 0.9867,
+      "macro_precision": 0.9868,
+      "macro_recall": 0.9867,
+      "macro_f1": 0.9867,
+      "per_class": {
+        "Legacy / Unknown Storage Device": {
+          "precision": 0.9712,
+          "recall": 0.9619,
+          "f1": 0.9665,
+          "support": 105
+        },
+        "Mechanical Hard Disk Drive": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 105
+        },
+        "NVMe Solid-State Storage": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 105
+        },
+        "SATA Solid-State Drive": {
+          "precision": 1.0,
+          "recall": 0.981,
+          "f1": 0.9904,
+          "support": 105
+        },
+        "USB Removable Flash Storage": {
+          "precision": 0.963,
+          "recall": 0.9905,
+          "f1": 0.9765,
+          "support": 105
+        }
+      },
+      "confusion_matrix": {
+        "Legacy / Unknown Storage Device": {
+          "Legacy / Unknown Storage Device": 101,
+          "Mechanical Hard Disk Drive": 0,
+          "NVMe Solid-State Storage": 0,
+          "SATA Solid-State Drive": 0,
+          "USB Removable Flash Storage": 4
+        },
+        "Mechanical Hard Disk Drive": {
+          "Legacy / Unknown Storage Device": 0,
+          "Mechanical Hard Disk Drive": 105,
+          "NVMe Solid-State Storage": 0,
+          "SATA Solid-State Drive": 0,
+          "USB Removable Flash Storage": 0
+        },
+        "NVMe Solid-State Storage": {
+          "Legacy / Unknown Storage Device": 0,
+          "Mechanical Hard Disk Drive": 0,
+          "NVMe Solid-State Storage": 105,
+          "SATA Solid-State Drive": 0,
+          "USB Removable Flash Storage": 0
+        },
+        "SATA Solid-State Drive": {
+          "Legacy / Unknown Storage Device": 2,
+          "Mechanical Hard Disk Drive": 0,
+          "NVMe Solid-State Storage": 0,
+          "SATA Solid-State Drive": 103,
+          "USB Removable Flash Storage": 0
+        },
+        "USB Removable Flash Storage": {
+          "Legacy / Unknown Storage Device": 1,
+          "Mechanical Hard Disk Drive": 0,
+          "NVMe Solid-State Storage": 0,
+          "SATA Solid-State Drive": 0,
+          "USB Removable Flash Storage": 104
+        }
+      },
+      "calibration": {
+        "brier_score": 0.0227,
+        "log_loss": 0.052,
+        "ece": 0.021,
+        "reliability_bins": [
+          {
+            "bin": "0.3-0.4",
+            "count": 2,
+            "avg_confidence": 0.3559,
+            "empirical_accuracy": 0.5
+          },
+          {
+            "bin": "0.4-0.5",
+            "count": 1,
+            "avg_confidence": 0.4732,
+            "empirical_accuracy": 1.0
+          },
+          {
+            "bin": "0.5-0.6",
+            "count": 2,
+            "avg_confidence": 0.5954,
+            "empirical_accuracy": 1.0
+          },
+          {
+            "bin": "0.6-0.7",
+            "count": 4,
+            "avg_confidence": 0.6441,
+            "empirical_accuracy": 0.75
+          },
+          {
+            "bin": "0.7-0.8",
+            "count": 8,
+            "avg_confidence": 0.7321,
+            "empirical_accuracy": 0.625
+          },
+          {
+            "bin": "0.8-0.9",
+            "count": 3,
+            "avg_confidence": 0.8786,
+            "empirical_accuracy": 0.6667
+          },
+          {
+            "bin": "0.9-1.0",
+            "count": 505,
+            "avg_confidence": 0.9832,
+            "empirical_accuracy": 0.998
+          }
+        ]
+      },
+      "macro_f1_ci95": {
+        "point": 0.9867,
+        "ci_95_low": 0.9715,
+        "ci_95_high": 0.9977
+      },
+      "unknown_device_detection_recall": 0.9619
+    },
+    "XGBoost": {
+      "accuracy": 0.9829,
+      "balanced_accuracy": 0.9829,
+      "macro_precision": 0.983,
+      "macro_recall": 0.9829,
+      "macro_f1": 0.9828,
+      "per_class": {
+        "Legacy / Unknown Storage Device": {
+          "precision": 0.9902,
+          "recall": 0.9619,
+          "f1": 0.9758,
+          "support": 105
+        },
+        "Mechanical Hard Disk Drive": {
+          "precision": 0.9906,
+          "recall": 1.0,
+          "f1": 0.9953,
+          "support": 105
+        },
+        "NVMe Solid-State Storage": {
+          "precision": 0.9811,
+          "recall": 0.9905,
+          "f1": 0.9858,
+          "support": 105
+        },
+        "SATA Solid-State Drive": {
+          "precision": 0.9903,
+          "recall": 0.9714,
+          "f1": 0.9808,
+          "support": 105
+        },
+        "USB Removable Flash Storage": {
+          "precision": 0.963,
+          "recall": 0.9905,
+          "f1": 0.9765,
+          "support": 105
+        }
+      },
+      "confusion_matrix": {
+        "Legacy / Unknown Storage Device": {
+          "Legacy / Unknown Storage Device": 101,
+          "Mechanical Hard Disk Drive": 0,
+          "NVMe Solid-State Storage": 0,
+          "SATA Solid-State Drive": 0,
+          "USB Removable Flash Storage": 4
+        },
+        "Mechanical Hard Disk Drive": {
+          "Legacy / Unknown Storage Device": 0,
+          "Mechanical Hard Disk Drive": 105,
+          "NVMe Solid-State Storage": 0,
+          "SATA Solid-State Drive": 0,
+          "USB Removable Flash Storage": 0
+        },
+        "NVMe Solid-State Storage": {
+          "Legacy / Unknown Storage Device": 0,
+          "Mechanical Hard Disk Drive": 0,
+          "NVMe Solid-State Storage": 104,
+          "SATA Solid-State Drive": 1,
+          "USB Removable Flash Storage": 0
+        },
+        "SATA Solid-State Drive": {
+          "Legacy / Unknown Storage Device": 0,
+          "Mechanical Hard Disk Drive": 1,
+          "NVMe Solid-State Storage": 2,
+          "SATA Solid-State Drive": 102,
+          "USB Removable Flash Storage": 0
+        },
+        "USB Removable Flash Storage": {
+          "Legacy / Unknown Storage Device": 1,
+          "Mechanical Hard Disk Drive": 0,
+          "NVMe Solid-State Storage": 0,
+          "SATA Solid-State Drive": 0,
+          "USB Removable Flash Storage": 104
+        }
+      },
+      "calibration": {
+        "brier_score": 0.0288,
+        "log_loss": 0.0725,
+        "ece": 0.0223,
+        "reliability_bins": [
+          {
+            "bin": "0.3-0.4",
+            "count": 1,
+            "avg_confidence": 0.3832,
+            "empirical_accuracy": 0.0
+          },
+          {
+            "bin": "0.4-0.5",
+            "count": 1,
+            "avg_confidence": 0.4094,
+            "empirical_accuracy": 1.0
+          },
+          {
+            "bin": "0.5-0.6",
+            "count": 4,
+            "avg_confidence": 0.5622,
+            "empirical_accuracy": 0.5
+          },
+          {
+            "bin": "0.6-0.7",
+            "count": 7,
+            "avg_confidence": 0.6408,
+            "empirical_accuracy": 0.8571
+          },
+          {
+            "bin": "0.7-0.8",
+            "count": 6,
+            "avg_confidence": 0.7408,
+            "empirical_accuracy": 0.6667
+          },
+          {
+            "bin": "0.8-0.9",
+            "count": 7,
+            "avg_confidence": 0.8433,
+            "empirical_accuracy": 0.8571
+          },
+          {
+            "bin": "0.9-1.0",
+            "count": 499,
+            "avg_confidence": 0.979,
+            "empirical_accuracy": 0.996
+          }
+        ]
+      },
+      "macro_f1_ci95": {
+        "point": 0.9828,
+        "ci_95_low": 0.9671,
+        "ci_95_high": 0.9947
+      },
+      "unknown_device_detection_recall": 0.9619
+    },
+    "CalibratedEnsemble": {
+      "accuracy": 0.9848,
+      "balanced_accuracy": 0.9848,
+      "macro_precision": 0.9848,
+      "macro_recall": 0.9848,
+      "macro_f1": 0.9847,
+      "per_class": {
+        "Legacy / Unknown Storage Device": {
+          "precision": 0.9808,
+          "recall": 0.9714,
+          "f1": 0.9761,
+          "support": 105
+        },
+        "Mechanical Hard Disk Drive": {
+          "precision": 0.9906,
+          "recall": 1.0,
+          "f1": 0.9953,
+          "support": 105
+        },
+        "NVMe Solid-State Storage": {
+          "precision": 0.9905,
+          "recall": 0.9905,
+          "f1": 0.9905,
+          "support": 105
+        },
+        "SATA Solid-State Drive": {
+          "precision": 0.9903,
+          "recall": 0.9714,
+          "f1": 0.9808,
+          "support": 105
+        },
+        "USB Removable Flash Storage": {
+          "precision": 0.972,
+          "recall": 0.9905,
+          "f1": 0.9811,
+          "support": 105
+        }
+      },
+      "confusion_matrix": {
+        "Legacy / Unknown Storage Device": {
+          "Legacy / Unknown Storage Device": 102,
+          "Mechanical Hard Disk Drive": 0,
+          "NVMe Solid-State Storage": 0,
+          "SATA Solid-State Drive": 0,
+          "USB Removable Flash Storage": 3
+        },
+        "Mechanical Hard Disk Drive": {
+          "Legacy / Unknown Storage Device": 0,
+          "Mechanical Hard Disk Drive": 105,
+          "NVMe Solid-State Storage": 0,
+          "SATA Solid-State Drive": 0,
+          "USB Removable Flash Storage": 0
+        },
+        "NVMe Solid-State Storage": {
+          "Legacy / Unknown Storage Device": 0,
+          "Mechanical Hard Disk Drive": 0,
+          "NVMe Solid-State Storage": 104,
+          "SATA Solid-State Drive": 1,
+          "USB Removable Flash Storage": 0
+        },
+        "SATA Solid-State Drive": {
+          "Legacy / Unknown Storage Device": 1,
+          "Mechanical Hard Disk Drive": 1,
+          "NVMe Solid-State Storage": 1,
+          "SATA Solid-State Drive": 102,
+          "USB Removable Flash Storage": 0
+        },
+        "USB Removable Flash Storage": {
+          "Legacy / Unknown Storage Device": 1,
+          "Mechanical Hard Disk Drive": 0,
+          "NVMe Solid-State Storage": 0,
+          "SATA Solid-State Drive": 0,
+          "USB Removable Flash Storage": 104
+        }
+      },
+      "calibration": {
+        "brier_score": 0.0209,
+        "log_loss": 0.0529,
+        "ece": 0.0261,
+        "reliability_bins": [
+          {
+            "bin": "0.4-0.5",
+            "count": 2,
+            "avg_confidence": 0.4458,
+            "empirical_accuracy": 0.0
+          },
+          {
+            "bin": "0.5-0.6",
+            "count": 5,
+            "avg_confidence": 0.5443,
+            "empirical_accuracy": 0.4
+          },
+          {
+            "bin": "0.6-0.7",
+            "count": 3,
+            "avg_confidence": 0.6546,
+            "empirical_accuracy": 1.0
+          },
+          {
+            "bin": "0.7-0.8",
+            "count": 4,
+            "avg_confidence": 0.7691,
+            "empirical_accuracy": 1.0
+          },
+          {
+            "bin": "0.8-0.9",
+            "count": 10,
+            "avg_confidence": 0.8581,
+            "empirical_accuracy": 0.7
+          },
+          {
+            "bin": "0.9-1.0",
+            "count": 501,
+            "avg_confidence": 0.9829,
+            "empirical_accuracy": 1.0
+          }
+        ]
+      },
+      "macro_f1_ci95": {
+        "point": 0.9847,
+        "ci_95_low": 0.972,
+        "ci_95_high": 0.9943
+      },
+      "unknown_device_detection_recall": 0.9714
+    }
+  },
+  "statistical_tests": {
+    "ExtraTrees_vs_RuleBaseline_mcnemar": {
+      "b_only_correct": 119,
+      "c_only_correct": 1,
+      "statistic": 114.075,
+      "p_value": 0.0
+    }
+  },
+  "feature_importance": {
+    "device_type": 0.3675,
+    "interface": 0.2118,
+    "health_status": 0.0796,
+    "filesystem": 0.056,
+    "smart_supported": 0.0523,
+    "removable_flag": 0.052,
+    "manufacturer_vendor": 0.0431,
+    "rota": 0.0393,
+    "wear_level_pct": 0.0393,
+    "power_on_hours": 0.0304,
+    "capacity_gb": 0.0247,
+    "read_only": 0.004
+  },
+  "artifact_sha256": {
+    "adfi_v2_model.joblib": "f9897addb307537bad29580024e26737a478f2a9d0439bf5d5ae3f226f29e34f",
+    "d1_adfi_dev.csv": "50b75caf96bcbf8e2ddd8d203d05f98599ab24c0eb241ed349a59a7c93d5c853",
+    "d5_adfi_independent.csv": "7415e2de674a6bf2afc937b15f775003e4624c34a212166c315398a110184243"
+  }
+}

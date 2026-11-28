@@ -1,0 +1,1501 @@
+sample_id,capacity_gb,interface,device_type,filesystem,read_only,manufacturer_vendor,rota,health_status,target_category,is_simulated
+SIM-SAT-0054,237.3,SATA,SATA SSD,exfat,0,Crucial,0,PASSED,SATA Solid-State Drive,True
+SIM-MEC-0272,1992.7,SCSI,HDD,ext4,0,HGST,1,GOOD,Mechanical Hard Disk Drive,True
+SIM-SAT-0226,498.0,SATA,SATA SSD,ext3,0,ADATA,0,PASSED,SATA Solid-State Drive,True
+SIM-LEG-0064,0.0,unknown,unknown,raw,0,LegacyDevice,0,Unknown,Legacy / Unknown Storage Device,True
+SIM-MEC-0119,999.5,SATA,HDD,exfat,0,Seagate,1,GOOD,Mechanical Hard Disk Drive,True
+SIM-NVM-0139,249.3,NVMe,NVMe SSD,ntfs,0,Intel,0,PASSED (Health: 95%),NVMe Solid-State Storage,True
+SIM-SAT-0245,1000.6,SATA,SATA SSD,ext4,0,SanDisk,0,PASSED,SATA Solid-State Drive,True
+SIM-USB-0164,64.0,USB,USB flash drive,fat32,0,PNY,0,Unknown,USB Removable Flash Storage,True
+SIM-SAT-0263,999.2,SATA,SATA SSD,ntfs,0,ADATA,0,GOOD (Health: 92%),SATA Solid-State Drive,True
+SIM-MEC-0076,8002.3,SCSI,HDD,exfat,0,HGST,1,GOOD,Mechanical Hard Disk Drive,True
+SIM-LEG-0131,0.0,unknown,unknown,unknown,0,LegacyDevice,0,Unknown,Legacy / Unknown Storage Device,True
+SIM-USB-0027,64.0,USB,USB flash drive,vfat,1,SanDisk,0,Unknown,USB Removable Flash Storage,True
+SIM-SAT-0060,1998.6,SATA,SATA SSD,ext4,0,SanDisk,0,PASSED,SATA Solid-State Drive,True
+SIM-LEG-0070,0.0,unknown,unknown,unknown,0,Generic,1,Unknown,Legacy / Unknown Storage Device,True
+SIM-LEG-0158,40.0,unknown,unknown,unknown,0,Unknown,0,Unknown,Legacy / Unknown Storage Device,True
+SIM-MEC-0064,3995.3,SATA,HDD,exfat,0,Western Digital,1,PASSED,Mechanical Hard Disk Drive,True
+SIM-USB-0271,256.0,USB,USB flash drive,vfat,0,Kingston,0,Unknown,USB Removable Flash Storage,True
+SIM-NVM-0082,996.6,NVMe,NVMe SSD,xfs,0,Samsung,0,GOOD,NVMe Solid-State Storage,True
+SIM-LEG-0157,40.0,unknown,unknown,raw,0,LegacyDevice,0,Unknown,Legacy / Unknown Storage Device,True
+SIM-LEG-0116,10.0,unknown,unknown,swap,0,Generic,0,Unknown,Legacy / Unknown Storage Device,True
+SIM-MEC-0003,11995.4,SCSI,HDD,ntfs,0,HGST,1,GOOD,Mechanical Hard Disk Drive,True
+SIM-SAT-0251,501.9,SATA,SATA SSD,ext4,0,Samsung,0,GOOD (Health: 92%),SATA Solid-State Drive,True
+SIM-NVM-0018,999.0,NVMe,NVMe SSD,btrfs,0,Western Digital,0,PASSED (Health: 99%),NVMe Solid-State Storage,True
+SIM-SAT-0237,118.1,SATA,SATA SSD,ext3,0,ADATA,0,GOOD (Health: 92%),SATA Solid-State Drive,True
+SIM-USB-0139,32.0,USB,USB flash drive,vfat,1,SanDisk,0,Unknown,USB Removable Flash Storage,True
+SIM-NVM-0064,4005.0,NVMe,NVMe SSD,btrfs,0,Samsung,0,PASSED (Health: 99%),NVMe Solid-State Storage,True
+SIM-MEC-0085,504.1,SCSI,HDD,exfat,0,Western Digital,1,WARNING (Reallocated Sectors),Mechanical Hard Disk Drive,True
+SIM-NVM-0176,1002.0,NVMe,NVMe SSD,btrfs,0,Seagate,0,PASSED (Health: 95%),NVMe Solid-State Storage,True
+SIM-LEG-0098,40.0,unknown,unknown,swap,0,LegacyDevice,1,Unknown,Legacy / Unknown Storage Device,True
+SIM-NVM-0272,248.5,NVMe,NVMe SSD,ext4,0,Crucial,0,GOOD,NVMe Solid-State Storage,True
+SIM-NVM-0142,998.2,NVMe,NVMe SSD,apfs,0,Samsung,0,PASSED (Health: 99%),NVMe Solid-State Storage,True
+SIM-SAT-0178,117.6,SATA,SATA SSD,ext4,0,SanDisk,0,PASSED,SATA Solid-State Drive,True
+SIM-SAT-0085,242.3,SATA,SATA SSD,ntfs,0,ADATA,0,PASSED (Health: 98%),SATA Solid-State Drive,True
+SIM-NVM-0001,245.3,NVMe,NVMe SSD,ntfs,0,Western Digital,0,PASSED (Health: 95%),NVMe Solid-State Storage,True
+SIM-SAT-0075,998.2,SATA,SATA SSD,ext3,0,Crucial,0,PASSED,SATA Solid-State Drive,True
+SIM-LEG-0284,10.0,unknown,unknown,raw,0,Generic,1,Unknown,Legacy / Unknown Storage Device,True
+SIM-USB-0002,8.0,USB,USB flash drive,fat32,0,Lexar,0,Unknown,USB Removable Flash Storage,True
+SIM-LEG-0061,40.0,unknown,unknown,unknown,0,LegacyDevice,1,Unknown,Legacy / Unknown Storage Device,True
+SIM-SAT-0191,1002.1,SATA,SATA SSD,ntfs,0,ADATA,0,PASSED,SATA Solid-State Drive,True
+SIM-LEG-0018,40.0,unknown,unknown,raw,0,Unknown,0,Unknown,Legacy / Unknown Storage Device,True
+SIM-SAT-0185,1000.3,SATA,SATA SSD,ext3,0,Samsung,0,PASSED,SATA Solid-State Drive,True
+SIM-MEC-0067,1995.2,SATA,HDD,ext4,0,HGST,1,PASSED,Mechanical Hard Disk Drive,True
+SIM-NVM-0167,4001.2,NVMe,NVMe SSD,ntfs,0,Samsung,0,GOOD,NVMe Solid-State Storage,True
+SIM-LEG-0146,80.0,unknown,unknown,raw,0,Generic,0,Unknown,Legacy / Unknown Storage Device,True
+SIM-MEC-0136,2004.2,SCSI,HDD,ntfs,0,Seagate,1,PASSED,Mechanical Hard Disk Drive,True
+SIM-SAT-0286,238.2,SATA,SATA SSD,ext3,0,ADATA,0,GOOD (Health: 92%),SATA Solid-State Drive,True
+SIM-NVM-0277,246.4,NVMe,NVMe SSD,ext4,0,Samsung,0,GOOD,NVMe Solid-State Storage,True
+SIM-SAT-0115,1000.1,SATA,SATA SSD,ntfs,0,ADATA,0,PASSED,SATA Solid-State Drive,True
+SIM-USB-0257,8.0,USB,USB flash drive,vfat,0,Lexar,0,Unknown,USB Removable Flash Storage,True
+SIM-MEC-0105,1993.4,SCSI,HDD,exfat,0,Seagate,1,PASSED,Mechanical Hard Disk Drive,True
+SIM-LEG-0212,0.0,unknown,unknown,swap,0,Generic,1,Unknown,Legacy / Unknown Storage Device,True
+SIM-NVM-0016,1997.7,NVMe,NVMe SSD,ntfs,0,Seagate,0,GOOD,NVMe Solid-State Storage,True
+SIM-NVM-0072,2003.3,NVMe,NVMe SSD,apfs,0,Samsung,0,PASSED (Health: 99%),NVMe Solid-State Storage,True
+SIM-MEC-0034,500.2,SATA,HDD,ext4,0,Toshiba,1,PASSED,Mechanical Hard Disk Drive,True
+SIM-MEC-0169,490.8,SATA,HDD,ntfs,0,Toshiba,1,WARNING (Reallocated Sectors),Mechanical Hard Disk Drive,True
+SIM-SAT-0218,238.8,SATA,SATA SSD,ext4,0,Crucial,0,PASSED,SATA Solid-State Drive,True
+SIM-MEC-0211,11997.3,SCSI,HDD,exfat,0,Seagate,1,PASSED,Mechanical Hard Disk Drive,True
+SIM-LEG-0216,80.0,unknown,unknown,raw,0,LegacyDevice,0,Unknown,Legacy / Unknown Storage Device,True
+SIM-USB-0215,128.0,USB,USB flash drive,fat32,0,Transcend,0,Unknown,USB Removable Flash Storage,True
+SIM-NVM-0102,496.5,NVMe,NVMe SSD,xfs,0,Western Digital,0,PASSED (Health: 99%),NVMe Solid-State Storage,True
+SIM-MEC-0185,11998.2,SATA,HDD,ntfs,0,HGST,1,PASSED,Mechanical Hard Disk Drive,True
+SIM-NVM-0163,496.5,NVMe,NVMe SSD,ext4,0,Crucial,0,GOOD,NVMe Solid-State Storage,True
+SIM-SAT-0158,997.9,SATA,SATA SSD,exfat,0,ADATA,0,PASSED (Health: 98%),SATA Solid-State Drive,True
+SIM-LEG-0056,0.0,unknown,unknown,unknown,0,Generic,0,Unknown,Legacy / Unknown Storage Device,True
+SIM-LEG-0270,80.0,unknown,unknown,swap,0,Generic,0,Unknown,Legacy / Unknown Storage Device,True
+SIM-MEC-0242,11996.4,SATA,HDD,exfat,0,Seagate,1,PASSED,Mechanical Hard Disk Drive,True
+SIM-LEG-0039,80.0,unknown,unknown,raw,0,Generic,1,Unknown,Legacy / Unknown Storage Device,True
+SIM-SAT-0159,1001.2,SATA,SATA SSD,ntfs,0,ADATA,0,GOOD (Health: 92%),SATA Solid-State Drive,True
+SIM-LEG-0090,80.0,unknown,unknown,unknown,0,LegacyDevice,1,Unknown,Legacy / Unknown Storage Device,True
+SIM-MEC-0005,1999.1,SCSI,HDD,exfat,0,Seagate,1,GOOD,Mechanical Hard Disk Drive,True
+SIM-NVM-0170,2001.9,NVMe,NVMe SSD,ext4,0,Crucial,0,PASSED (Health: 95%),NVMe Solid-State Storage,True
+SIM-NVM-0191,498.1,NVMe,NVMe SSD,xfs,0,Seagate,0,PASSED (Health: 99%),NVMe Solid-State Storage,True
+SIM-SAT-0064,499.7,SATA,SATA SSD,ext3,0,Samsung,0,PASSED (Health: 98%),SATA Solid-State Drive,True
+SIM-USB-0151,64.0,USB,USB flash drive,vfat,0,SanDisk,0,Unknown,USB Removable Flash Storage,True
+SIM-SAT-0184,998.8,SATA,SATA SSD,ntfs,0,ADATA,0,PASSED,SATA Solid-State Drive,True
+SIM-MEC-0125,12002.5,SCSI,HDD,ntfs,0,HGST,1,PASSED,Mechanical Hard Disk Drive,True
+SIM-NVM-0101,253.2,NVMe,NVMe SSD,ntfs,0,Crucial,0,PASSED (Health: 99%),NVMe Solid-State Storage,True
+SIM-NVM-0193,500.0,NVMe,NVMe SSD,btrfs,0,Crucial,0,GOOD,NVMe Solid-State Storage,True
+SIM-MEC-0233,8005.7,SCSI,HDD,ext4,0,Seagate,1,WARNING (Reallocated Sectors),Mechanical Hard Disk Drive,True
+SIM-LEG-0089,0.0,unknown,unknown,swap,0,Unknown,1,Unknown,Legacy / Unknown Storage Device,True
+SIM-LEG-0127,40.0,unknown,unknown,unknown,0,Unknown,1,Unknown,Legacy / Unknown Storage Device,True
+SIM-MEC-0177,7993.4,SCSI,HDD,ext4,0,Seagate,1,WARNING (Reallocated Sectors),Mechanical Hard Disk Drive,True
+SIM-NVM-0141,4002.7,NVMe,NVMe SSD,btrfs,0,Intel,0,PASSED (Health: 95%),NVMe Solid-State Storage,True
+SIM-USB-0016,128.0,USB,USB flash drive,fat32,0,Transcend,0,Unknown,USB Removable Flash Storage,True
+SIM-LEG-0051,0.0,unknown,unknown,unknown,0,LegacyDevice,1,Unknown,Legacy / Unknown Storage Device,True
+SIM-USB-0174,128.0,USB,USB flash drive,vfat,0,SanDisk,0,Unknown,USB Removable Flash Storage,True
+SIM-LEG-0150,40.0,unknown,unknown,raw,0,Generic,1,Unknown,Legacy / Unknown Storage Device,True
+SIM-MEC-0126,1001.3,SATA,HDD,ext4,0,Seagate,1,PASSED,Mechanical Hard Disk Drive,True
+SIM-LEG-0128,40.0,unknown,unknown,swap,0,Unknown,1,Unknown,Legacy / Unknown Storage Device,True
+SIM-SAT-0128,1999.1,SATA,SATA SSD,ext3,0,Samsung,0,GOOD (Health: 92%),SATA Solid-State Drive,True
+SIM-USB-0275,16.0,USB,USB flash drive,vfat,0,Transcend,0,Unknown,USB Removable Flash Storage,True
+SIM-USB-0018,256.0,USB,USB flash drive,exfat,1,Kingston,0,Unknown,USB Removable Flash Storage,True
+SIM-MEC-0131,2006.3,SCSI,HDD,ext4,0,Toshiba,1,GOOD,Mechanical Hard Disk Drive,True
+SIM-NVM-0071,1000.1,NVMe,NVMe SSD,ext4,0,Samsung,0,PASSED (Health: 95%),NVMe Solid-State Storage,True
+SIM-NVM-0090,3996.9,NVMe,NVMe SSD,ext4,0,Intel,0,PASSED (Health: 99%),NVMe Solid-State Storage,True
+SIM-NVM-0266,501.9,NVMe,NVMe SSD,ext4,0,Samsung,0,PASSED (Health: 95%),NVMe Solid-State Storage,True
+SIM-SAT-0254,121.9,SATA,SATA SSD,ntfs,0,SanDisk,0,GOOD (Health: 92%),SATA Solid-State Drive,True
+SIM-LEG-0111,0.0,unknown,unknown,raw,0,LegacyDevice,0,Unknown,Legacy / Unknown Storage Device,True
+SIM-USB-0004,8.0,USB,USB flash drive,fat32,0,Lexar,0,Unknown,USB Removable Flash Storage,True
+SIM-SAT-0026,997.3,SATA,SATA SSD,ext3,0,Kingston,0,GOOD (Health: 92%),SATA Solid-State Drive,True
+SIM-LEG-0217,40.0,unknown,unknown,swap,0,Unknown,1,Unknown,Legacy / Unknown Storage Device,True
+SIM-SAT-0195,242.6,SATA,SATA SSD,ext3,0,Crucial,0,PASSED (Health: 98%),SATA Solid-State Drive,True
+SIM-NVM-0081,502.4,NVMe,NVMe SSD,ntfs,0,Intel,0,PASSED (Health: 95%),NVMe Solid-State Storage,True
+SIM-NVM-0112,2001.3,NVMe,NVMe SSD,ext4,0,Intel,0,PASSED (Health: 95%),NVMe Solid-State Storage,True
+SIM-NVM-0147,4004.5,NVMe,NVMe SSD,xfs,0,Western Digital,0,PASSED (Health: 99%),NVMe Solid-State Storage,True
+SIM-USB-0080,16.0,USB,USB flash drive,vfat,1,SanDisk,0,Unknown,USB Removable Flash Storage,True
+SIM-MEC-0196,11991.2,SATA,HDD,exfat,0,HGST,1,PASSED,Mechanical Hard Disk Drive,True
+SIM-MEC-0129,3992.9,SCSI,HDD,ext4,0,HGST,1,PASSED,Mechanical Hard Disk Drive,True
+SIM-NVM-0248,253.3,NVMe,NVMe SSD,btrfs,0,Western Digital,0,GOOD,NVMe Solid-State Storage,True
+SIM-LEG-0054,10.0,unknown,unknown,unknown,0,LegacyDevice,0,Unknown,Legacy / Unknown Storage Device,True
+SIM-MEC-0199,3998.8,SATA,HDD,ntfs,0,Toshiba,1,GOOD,Mechanical Hard Disk Drive,True
+SIM-LEG-0213,80.0,unknown,unknown,unknown,0,Unknown,0,Unknown,Legacy / Unknown Storage Device,True
+SIM-SAT-0102,1999.5,SATA,SATA SSD,exfat,0,Samsung,0,PASSED,SATA Solid-State Drive,True
+SIM-LEG-0126,80.0,unknown,unknown,raw,0,Generic,1,Unknown,Legacy / Unknown Storage Device,True
+SIM-SAT-0200,502.5,SATA,SATA SSD,ext3,0,Samsung,0,GOOD (Health: 92%),SATA Solid-State Drive,True
+SIM-SAT-0223,497.3,SATA,SATA SSD,ext4,0,Samsung,0,PASSED,SATA Solid-State Drive,True
+SIM-MEC-0203,12008.7,SCSI,HDD,ntfs,0,Western Digital,1,GOOD,Mechanical Hard Disk Drive,True
+SIM-MEC-0254,1008.2,SCSI,HDD,exfat,0,HGST,1,GOOD,Mechanical Hard Disk Drive,True
+SIM-USB-0059,128.0,USB,USB flash drive,vfat,0,Kingston,0,Unknown,USB Removable Flash Storage,True
+SIM-USB-0051,64.0,USB,USB flash drive,fat32,0,PNY,0,Unknown,USB Removable Flash Storage,True
+SIM-NVM-0195,2000.5,NVMe,NVMe SSD,btrfs,0,Western Digital,0,PASSED (Health: 95%),NVMe Solid-State Storage,True
+SIM-USB-0255,256.0,USB,USB flash drive,fat32,0,Transcend,0,Unknown,USB Removable Flash Storage,True
+SIM-NVM-0211,249.3,NVMe,NVMe SSD,xfs,0,Samsung,0,PASSED (Health: 99%),NVMe Solid-State Storage,True
+SIM-LEG-0269,0.0,unknown,unknown,raw,0,Generic,1,Unknown,Legacy / Unknown Storage Device,True
+SIM-USB-0283,256.0,USB,USB flash drive,vfat,0,Lexar,0,Unknown,USB Removable Flash Storage,True
+SIM-USB-0262,128.0,USB,USB flash drive,exfat,0,Lexar,0,Unknown,USB Removable Flash Storage,True
+SIM-USB-0076,32.0,USB,USB flash drive,fat32,1,Kingston,0,Unknown,USB Removable Flash Storage,True
+SIM-SAT-0215,122.5,SATA,SATA SSD,ntfs,0,Kingston,0,PASSED (Health: 98%),SATA Solid-State Drive,True
+SIM-MEC-0137,1007.5,SATA,HDD,ntfs,0,Western Digital,1,PASSED,Mechanical Hard Disk Drive,True
+SIM-MEC-0234,3998.3,SCSI,HDD,ntfs,0,Seagate,1,WARNING (Reallocated Sectors),Mechanical Hard Disk Drive,True
+SIM-NVM-0105,1997.4,NVMe,NVMe SSD,ext4,0,Samsung,0,GOOD,NVMe Solid-State Storage,True
+SIM-NVM-0106,1997.2,NVMe,NVMe SSD,xfs,0,Seagate,0,GOOD,NVMe Solid-State Storage,True
+SIM-LEG-0295,40.0,unknown,unknown,swap,0,Unknown,0,Unknown,Legacy / Unknown Storage Device,True
+SIM-LEG-0291,10.0,unknown,unknown,raw,0,LegacyDevice,0,Unknown,Legacy / Unknown Storage Device,True
+SIM-LEG-0241,40.0,unknown,unknown,swap,0,Generic,0,Unknown,Legacy / Unknown Storage Device,True
+SIM-USB-0038,128.0,USB,USB flash drive,vfat,0,SanDisk,0,Unknown,USB Removable Flash Storage,True
+SIM-USB-0240,256.0,USB,USB flash drive,fat32,0,Kingston,0,Unknown,USB Removable Flash Storage,True
+SIM-MEC-0139,2006.5,SCSI,HDD,exfat,0,Seagate,1,WARNING (Reallocated Sectors),Mechanical Hard Disk Drive,True
+SIM-MEC-0053,508.6,SATA,HDD,exfat,0,Toshiba,1,PASSED,Mechanical Hard Disk Drive,True
+SIM-USB-0168,128.0,USB,USB flash drive,vfat,1,Kingston,0,Unknown,USB Removable Flash Storage,True
+SIM-MEC-0149,8010.0,SCSI,HDD,ext4,0,Toshiba,1,WARNING (Reallocated Sectors),Mechanical Hard Disk Drive,True
+SIM-SAT-0065,500.8,SATA,SATA SSD,ext3,0,Crucial,0,PASSED,SATA Solid-State Drive,True
+SIM-NVM-0190,1996.2,NVMe,NVMe SSD,ntfs,0,Seagate,0,GOOD,NVMe Solid-State Storage,True
+SIM-LEG-0260,40.0,unknown,unknown,swap,0,Generic,1,Unknown,Legacy / Unknown Storage Device,True
+SIM-MEC-0289,7990.1,SATA,HDD,ntfs,0,Western Digital,1,GOOD,Mechanical Hard Disk Drive,True
+SIM-USB-0056,16.0,USB,USB flash drive,fat32,0,Lexar,0,Unknown,USB Removable Flash Storage,True
+SIM-USB-0210,128.0,USB,USB flash drive,fat32,0,SanDisk,0,Unknown,USB Removable Flash Storage,True
+SIM-MEC-0011,3994.0,SATA,HDD,ntfs,0,Toshiba,1,WARNING (Reallocated Sectors),Mechanical Hard Disk Drive,True
+SIM-MEC-0071,509.9,SATA,HDD,ntfs,0,HGST,1,WARNING (Reallocated Sectors),Mechanical Hard Disk Drive,True
+SIM-NVM-0063,1004.3,NVMe,NVMe SSD,xfs,0,Samsung,0,PASSED (Health: 99%),NVMe Solid-State Storage,True
+SIM-NVM-0002,502.4,NVMe,NVMe SSD,ext4,0,Seagate,0,GOOD,NVMe Solid-State Storage,True
+SIM-MEC-0059,3991.5,SATA,HDD,ntfs,0,Western Digital,1,GOOD,Mechanical Hard Disk Drive,True
+SIM-USB-0298,32.0,USB,USB flash drive,fat32,0,Kingston,0,Unknown,USB Removable Flash Storage,True
+SIM-MEC-0288,1000.3,SCSI,HDD,ext4,0,HGST,1,GOOD,Mechanical Hard Disk Drive,True
+SIM-MEC-0232,3992.0,SATA,HDD,ntfs,0,HGST,1,WARNING (Reallocated Sectors),Mechanical Hard Disk Drive,True
+SIM-MEC-0214,1006.4,SCSI,HDD,exfat,0,Toshiba,1,PASSED,Mechanical Hard Disk Drive,True
+SIM-SAT-0011,118.5,SATA,SATA SSD,ntfs,0,SanDisk,0,GOOD (Health: 92%),SATA Solid-State Drive,True
+SIM-SAT-0255,498.5,SATA,SATA SSD,ext3,0,Kingston,0,PASSED (Health: 98%),SATA Solid-State Drive,True
+SIM-USB-0136,64.0,USB,USB flash drive,vfat,0,Transcend,0,Unknown,USB Removable Flash Storage,True
+SIM-SAT-0057,122.2,SATA,SATA SSD,ext4,0,Samsung,0,GOOD (Health: 92%),SATA Solid-State Drive,True
+SIM-USB-0090,256.0,USB,USB flash drive,exfat,0,Transcend,0,Unknown,USB Removable Flash Storage,True
+SIM-USB-0098,32.0,USB,USB flash drive,vfat,1,Lexar,0,Unknown,USB Removable Flash Storage,True
+SIM-MEC-0128,4001.4,SCSI,HDD,ext4,0,Western Digital,1,PASSED,Mechanical Hard Disk Drive,True
+SIM-MEC-0245,8000.6,SATA,HDD,ext4,0,Toshiba,1,PASSED,Mechanical Hard Disk Drive,True
+SIM-SAT-0249,498.1,SATA,SATA SSD,exfat,0,Samsung,0,GOOD (Health: 92%),SATA Solid-State Drive,True
+SIM-USB-0198,64.0,USB,USB flash drive,fat32,1,SanDisk,0,Unknown,USB Removable Flash Storage,True
+SIM-MEC-0066,504.2,SCSI,HDD,exfat,0,Seagate,1,GOOD,Mechanical Hard Disk Drive,True
+SIM-LEG-0095,0.0,unknown,unknown,unknown,0,LegacyDevice,0,Unknown,Legacy / Unknown Storage Device,True
+SIM-LEG-0168,10.0,unknown,unknown,raw,0,Unknown,1,Unknown,Legacy / Unknown Storage Device,True
+SIM-SAT-0078,502.1,SATA,SATA SSD,exfat,0,Kingston,0,PASSED (Health: 98%),SATA Solid-State Drive,True
+SIM-MEC-0152,1000.3,SATA,HDD,exfat,0,HGST,1,PASSED,Mechanical Hard Disk Drive,True
+SIM-MEC-0035,8002.7,SATA,HDD,exfat,0,HGST,1,GOOD,Mechanical Hard Disk Drive,True
+SIM-USB-0064,32.0,USB,USB flash drive,fat32,1,Kingston,0,Unknown,USB Removable Flash Storage,True
+SIM-USB-0296,32.0,USB,USB flash drive,vfat,1,SanDisk,0,Unknown,USB Removable Flash Storage,True
+SIM-SAT-0166,1997.3,SATA,SATA SSD,ext4,0,Samsung,0,GOOD (Health: 92%),SATA Solid-State Drive,True
+SIM-LEG-0055,80.0,unknown,unknown,swap,0,LegacyDevice,1,Unknown,Legacy / Unknown Storage Device,True
+SIM-USB-0234,64.0,USB,USB flash drive,vfat,0,Kingston,0,Unknown,USB Removable Flash Storage,True
+SIM-NVM-0028,4002.6,NVMe,NVMe SSD,apfs,0,Samsung,0,GOOD,NVMe Solid-State Storage,True
+SIM-SAT-0206,241.4,SATA,SATA SSD,ntfs,0,Kingston,0,GOOD (Health: 92%),SATA Solid-State Drive,True
+SIM-NVM-0118,1995.1,NVMe,NVMe SSD,xfs,0,Crucial,0,PASSED (Health: 95%),NVMe Solid-State Storage,True
+SIM-NVM-0259,254.0,NVMe,NVMe SSD,ntfs,0,Seagate,0,PASSED (Health: 95%),NVMe Solid-State Storage,True
+SIM-USB-0106,16.0,USB,USB flash drive,fat32,0,Lexar,0,Unknown,USB Removable Flash Storage,True
+SIM-MEC-0292,2004.4,SCSI,HDD,ext4,0,HGST,1,WARNING (Reallocated Sectors),Mechanical Hard Disk Drive,True
+SIM-LEG-0279,0.0,unknown,unknown,swap,0,Unknown,0,Unknown,Legacy / Unknown Storage Device,True
+SIM-LEG-0289,0.0,unknown,unknown,unknown,0,LegacyDevice,1,Unknown,Legacy / Unknown Storage Device,True
+SIM-USB-0011,32.0,USB,USB flash drive,vfat,1,Transcend,0,Unknown,USB Removable Flash Storage,True
+SIM-NVM-0132,501.1,NVMe,NVMe SSD,ntfs,0,Samsung,0,GOOD,NVMe Solid-State Storage,True
+SIM-LEG-0115,80.0,unknown,unknown,raw,0,Generic,1,Unknown,Legacy / Unknown Storage Device,True
+SIM-LEG-0083,0.0,unknown,unknown,raw,0,LegacyDevice,1,Unknown,Legacy / Unknown Storage Device,True
+SIM-LEG-0062,40.0,unknown,unknown,raw,0,Unknown,0,Unknown,Legacy / Unknown Storage Device,True
+SIM-MEC-0176,12009.7,SATA,HDD,exfat,0,Seagate,1,WARNING (Reallocated Sectors),Mechanical Hard Disk Drive,True
+SIM-USB-0173,256.0,USB,USB flash drive,vfat,0,SanDisk,0,Unknown,USB Removable Flash Storage,True
+SIM-NVM-0091,4004.3,NVMe,NVMe SSD,apfs,0,Western Digital,0,GOOD,NVMe Solid-State Storage,True
+SIM-SAT-0050,241.4,SATA,SATA SSD,exfat,0,Crucial,0,PASSED (Health: 98%),SATA Solid-State Drive,True
+SIM-LEG-0281,40.0,unknown,unknown,swap,0,LegacyDevice,1,Unknown,Legacy / Unknown Storage Device,True
+SIM-LEG-0271,40.0,unknown,unknown,raw,0,LegacyDevice,1,Unknown,Legacy / Unknown Storage Device,True
+SIM-SAT-0031,497.3,SATA,SATA SSD,ext4,0,Samsung,0,GOOD (Health: 92%),SATA Solid-State Drive,True
+SIM-MEC-0268,11994.7,SCSI,HDD,ntfs,0,Seagate,1,WARNING (Reallocated Sectors),Mechanical Hard Disk Drive,True
+SIM-NVM-0031,999.9,NVMe,NVMe SSD,apfs,0,Crucial,0,PASSED (Health: 99%),NVMe Solid-State Storage,True
+SIM-USB-0088,64.0,USB,USB flash drive,fat32,0,Transcend,0,Unknown,USB Removable Flash Storage,True
+SIM-SAT-0171,999.7,SATA,SATA SSD,ext4,0,SanDisk,0,GOOD (Health: 92%),SATA Solid-State Drive,True
+SIM-SAT-0225,1997.9,SATA,SATA SSD,ext4,0,SanDisk,0,PASSED (Health: 98%),SATA Solid-State Drive,True
+SIM-NVM-0111,1002.5,NVMe,NVMe SSD,btrfs,0,Crucial,0,GOOD,NVMe Solid-State Storage,True
+SIM-USB-0147,32.0,USB,USB flash drive,vfat,0,Transcend,0,Unknown,USB Removable Flash Storage,True
+SIM-NVM-0017,1003.4,NVMe,NVMe SSD,ext4,0,Western Digital,0,PASSED (Health: 99%),NVMe Solid-State Storage,True
+SIM-SAT-0210,237.1,SATA,SATA SSD,exfat,0,SanDisk,0,PASSED (Health: 98%),SATA Solid-State Drive,True
+SIM-NVM-0129,252.5,NVMe,NVMe SSD,ext4,0,Western Digital,0,PASSED (Health: 99%),NVMe Solid-State Storage,True
+SIM-SAT-0288,237.5,SATA,SATA SSD,exfat,0,Kingston,0,PASSED,SATA Solid-State Drive,True
+SIM-LEG-0014,0.0,unknown,unknown,swap,0,Unknown,0,Unknown,Legacy / Unknown Storage Device,True
+SIM-SAT-0149,237.1,SATA,SATA SSD,ntfs,0,Samsung,0,GOOD (Health: 92%),SATA Solid-State Drive,True
+SIM-NVM-0293,249.1,NVMe,NVMe SSD,btrfs,0,Western Digital,0,PASSED (Health: 95%),NVMe Solid-State Storage,True
+SIM-NVM-0067,1001.1,NVMe,NVMe SSD,ext4,0,Seagate,0,GOOD,NVMe Solid-State Storage,True
+SIM-SAT-0082,118.9,SATA,SATA SSD,ext3,0,SanDisk,0,PASSED (Health: 98%),SATA Solid-State Drive,True
+SIM-NVM-0296,249.0,NVMe,NVMe SSD,ntfs,0,Crucial,0,PASSED (Health: 95%),NVMe Solid-State Storage,True
+SIM-NVM-0013,999.5,NVMe,NVMe SSD,apfs,0,Western Digital,0,PASSED (Health: 95%),NVMe Solid-State Storage,True
+SIM-LEG-0286,80.0,unknown,unknown,unknown,0,LegacyDevice,0,Unknown,Legacy / Unknown Storage Device,True
+SIM-SAT-0135,501.5,SATA,SATA SSD,exfat,0,Kingston,0,PASSED,SATA Solid-State Drive,True
+SIM-MEC-0028,1000.0,SATA,HDD,ext4,0,Seagate,1,WARNING (Reallocated Sectors),Mechanical Hard Disk Drive,True
+SIM-NVM-0078,997.1,NVMe,NVMe SSD,apfs,0,Samsung,0,PASSED (Health: 99%),NVMe Solid-State Storage,True
+SIM-SAT-0252,1998.2,SATA,SATA SSD,ext4,0,Kingston,0,PASSED (Health: 98%),SATA Solid-State Drive,True
+SIM-LEG-0249,80.0,unknown,unknown,swap,0,Generic,0,Unknown,Legacy / Unknown Storage Device,True
+SIM-SAT-0007,1000.5,SATA,SATA SSD,ext3,0,Crucial,0,PASSED (Health: 98%),SATA Solid-State Drive,True
+SIM-NVM-0026,4002.5,NVMe,NVMe SSD,ext4,0,Crucial,0,GOOD,NVMe Solid-State Storage,True
+SIM-MEC-0250,494.2,SATA,HDD,ntfs,0,HGST,1,WARNING (Reallocated Sectors),Mechanical Hard Disk Drive,True
+SIM-USB-0137,16.0,USB,USB flash drive,exfat,0,Transcend,0,Unknown,USB Removable Flash Storage,True
+SIM-SAT-0062,497.6,SATA,SATA SSD,exfat,0,Samsung,0,GOOD (Health: 92%),SATA Solid-State Drive,True
+SIM-NVM-0052,1997.7,NVMe,NVMe SSD,xfs,0,Crucial,0,PASSED (Health: 95%),NVMe Solid-State Storage,True
+SIM-SAT-0019,501.9,SATA,SATA SSD,ext4,0,ADATA,0,PASSED (Health: 98%),SATA Solid-State Drive,True
+SIM-NVM-0034,2004.5,NVMe,NVMe SSD,btrfs,0,Crucial,0,PASSED (Health: 99%),NVMe Solid-State Storage,True
+SIM-SAT-0279,502.5,SATA,SATA SSD,ntfs,0,Crucial,0,PASSED (Health: 98%),SATA Solid-State Drive,True
+SIM-NVM-0297,1002.8,NVMe,NVMe SSD,ext4,0,Seagate,0,PASSED (Health: 99%),NVMe Solid-State Storage,True
+SIM-NVM-0023,252.6,NVMe,NVMe SSD,ntfs,0,Western Digital,0,PASSED (Health: 99%),NVMe Solid-State Storage,True
+SIM-USB-0196,128.0,USB,USB flash drive,fat32,0,Lexar,0,Unknown,USB Removable Flash Storage,True
+SIM-USB-0104,8.0,USB,USB flash drive,vfat,0,PNY,0,Unknown,USB Removable Flash Storage,True
+SIM-NVM-0073,501.4,NVMe,NVMe SSD,xfs,0,Western Digital,0,PASSED (Health: 95%),NVMe Solid-State Storage,True
+SIM-USB-0194,32.0,USB,USB flash drive,fat32,0,Lexar,0,Unknown,USB Removable Flash Storage,True
+SIM-LEG-0084,80.0,unknown,unknown,swap,0,Unknown,1,Unknown,Legacy / Unknown Storage Device,True
+SIM-SAT-0089,1998.6,SATA,SATA SSD,ext4,0,Samsung,0,PASSED (Health: 98%),SATA Solid-State Drive,True
+SIM-LEG-0012,40.0,unknown,unknown,unknown,0,Unknown,0,Unknown,Legacy / Unknown Storage Device,True
+SIM-NVM-0287,502.6,NVMe,NVMe SSD,ext4,0,Crucial,0,PASSED (Health: 95%),NVMe Solid-State Storage,True
+SIM-USB-0071,128.0,USB,USB flash drive,fat32,0,Kingston,0,Unknown,USB Removable Flash Storage,True
+SIM-MEC-0091,2004.1,SCSI,HDD,ext4,0,Seagate,1,WARNING (Reallocated Sectors),Mechanical Hard Disk Drive,True
+SIM-LEG-0118,40.0,unknown,unknown,swap,0,LegacyDevice,1,Unknown,Legacy / Unknown Storage Device,True
+SIM-USB-0065,16.0,USB,USB flash drive,exfat,0,PNY,0,Unknown,USB Removable Flash Storage,True
+SIM-SAT-0265,1002.5,SATA,SATA SSD,ntfs,0,Crucial,0,PASSED,SATA Solid-State Drive,True
+SIM-USB-0197,256.0,USB,USB flash drive,exfat,0,Transcend,0,Unknown,USB Removable Flash Storage,True
+SIM-LEG-0094,0.0,unknown,unknown,unknown,0,Unknown,0,Unknown,Legacy / Unknown Storage Device,True
+SIM-USB-0066,64.0,USB,USB flash drive,exfat,0,PNY,0,Unknown,USB Removable Flash Storage,True
+SIM-LEG-0195,10.0,unknown,unknown,swap,0,LegacyDevice,1,Unknown,Legacy / Unknown Storage Device,True
+SIM-MEC-0198,7990.6,SATA,HDD,ntfs,0,HGST,1,GOOD,Mechanical Hard Disk Drive,True
+SIM-LEG-0159,0.0,unknown,unknown,swap,0,LegacyDevice,0,Unknown,Legacy / Unknown Storage Device,True
+SIM-NVM-0183,998.2,NVMe,NVMe SSD,apfs,0,Western Digital,0,PASSED (Health: 99%),NVMe Solid-State Storage,True
+SIM-LEG-0119,40.0,unknown,unknown,swap,0,Unknown,0,Unknown,Legacy / Unknown Storage Device,True
+SIM-SAT-0040,242.0,SATA,SATA SSD,ext3,0,ADATA,0,PASSED (Health: 98%),SATA Solid-State Drive,True
+SIM-NVM-0227,1995.3,NVMe,NVMe SSD,ext4,0,Western Digital,0,PASSED (Health: 95%),NVMe Solid-State Storage,True
+SIM-LEG-0020,80.0,unknown,unknown,raw,0,Generic,0,Unknown,Legacy / Unknown Storage Device,True
+SIM-USB-0142,256.0,USB,USB flash drive,fat32,0,PNY,0,Unknown,USB Removable Flash Storage,True
+SIM-MEC-0006,504.6,SCSI,HDD,ntfs,0,Toshiba,1,WARNING (Reallocated Sectors),Mechanical Hard Disk Drive,True
+SIM-LEG-0299,0.0,unknown,unknown,raw,0,Unknown,1,Unknown,Legacy / Unknown Storage Device,True
+SIM-LEG-0068,0.0,unknown,unknown,raw,0,Unknown,0,Unknown,Legacy / Unknown Storage Device,True
+SIM-SAT-0106,117.3,SATA,SATA SSD,ext3,0,ADATA,0,GOOD (Health: 92%),SATA Solid-State Drive,True
+SIM-USB-0199,8.0,USB,USB flash drive,vfat,0,PNY,0,Unknown,USB Removable Flash Storage,True
+SIM-LEG-0246,80.0,unknown,unknown,raw,0,Unknown,0,Unknown,Legacy / Unknown Storage Device,True
+SIM-USB-0163,16.0,USB,USB flash drive,fat32,0,Transcend,0,Unknown,USB Removable Flash Storage,True
+SIM-NVM-0099,2002.9,NVMe,NVMe SSD,ext4,0,Western Digital,0,GOOD,NVMe Solid-State Storage,True
+SIM-MEC-0236,8004.8,SATA,HDD,ext4,0,Western Digital,1,WARNING (Reallocated Sectors),Mechanical Hard Disk Drive,True
+SIM-MEC-0241,505.5,SCSI,HDD,ntfs,0,Toshiba,1,GOOD,Mechanical Hard Disk Drive,True
+SIM-MEC-0279,7991.8,SCSI,HDD,exfat,0,Seagate,1,WARNING (Reallocated Sectors),Mechanical Hard Disk Drive,True
+SIM-USB-0079,64.0,USB,USB flash drive,fat32,0,Kingston,0,Unknown,USB Removable Flash Storage,True
+SIM-USB-0238,32.0,USB,USB flash drive,exfat,0,Transcend,0,Unknown,USB Removable Flash Storage,True
+SIM-LEG-0107,10.0,unknown,unknown,unknown,0,Generic,0,Unknown,Legacy / Unknown Storage Device,True
+SIM-SAT-0004,500.5,SATA,SATA SSD,ext4,0,ADATA,0,GOOD (Health: 92%),SATA Solid-State Drive,True
+SIM-SAT-0012,499.2,SATA,SATA SSD,ext3,0,SanDisk,0,GOOD (Health: 92%),SATA Solid-State Drive,True
+SIM-USB-0057,16.0,USB,USB flash drive,exfat,0,Kingston,0,Unknown,USB Removable Flash Storage,True
+SIM-USB-0248,8.0,USB,USB flash drive,vfat,0,Lexar,0,Unknown,USB Removable Flash Storage,True
+SIM-SAT-0157,499.2,SATA,SATA SSD,ntfs,0,Kingston,0,PASSED,SATA Solid-State Drive,True
+SIM-NVM-0033,2003.2,NVMe,NVMe SSD,ntfs,0,Western Digital,0,GOOD,NVMe Solid-State Storage,True
+SIM-LEG-0247,80.0,unknown,unknown,unknown,0,LegacyDevice,0,Unknown,Legacy / Unknown Storage Device,True
+SIM-SAT-0014,497.6,SATA,SATA SSD,exfat,0,SanDisk,0,PASSED (Health: 98%),SATA Solid-State Drive,True
+SIM-SAT-0055,500.1,SATA,SATA SSD,exfat,0,SanDisk,0,PASSED (Health: 98%),SATA Solid-State Drive,True
+SIM-SAT-0284,998.7,SATA,SATA SSD,ext3,0,Samsung,0,PASSED,SATA Solid-State Drive,True
+SIM-NVM-0032,495.6,NVMe,NVMe SSD,ext4,0,Samsung,0,GOOD,NVMe Solid-State Storage,True
+SIM-SAT-0262,2001.5,SATA,SATA SSD,ntfs,0,ADATA,0,PASSED (Health: 98%),SATA Solid-State Drive,True
+SIM-USB-0129,32.0,USB,USB flash drive,exfat,1,Kingston,0,Unknown,USB Removable Flash Storage,True
+SIM-LEG-0053,40.0,unknown,unknown,unknown,0,Unknown,1,Unknown,Legacy / Unknown Storage Device,True
+SIM-SAT-0152,239.9,SATA,SATA SSD,exfat,0,Crucial,0,PASSED,SATA Solid-State Drive,True
+SIM-SAT-0222,238.3,SATA,SATA SSD,ext3,0,ADATA,0,PASSED (Health: 98%),SATA Solid-State Drive,True
+SIM-LEG-0147,80.0,unknown,unknown,swap,0,LegacyDevice,1,Unknown,Legacy / Unknown Storage Device,True
+SIM-NVM-0019,997.1,NVMe,NVMe SSD,xfs,0,Intel,0,PASSED (Health: 95%),NVMe Solid-State Storage,True
+SIM-MEC-0163,507.4,SATA,HDD,ext4,0,Western Digital,1,PASSED,Mechanical Hard Disk Drive,True
+SIM-NVM-0284,247.8,NVMe,NVMe SSD,xfs,0,Seagate,0,GOOD,NVMe Solid-State Storage,True
+SIM-MEC-0056,4009.2,SATA,HDD,ntfs,0,Toshiba,1,WARNING (Reallocated Sectors),Mechanical Hard Disk Drive,True
+SIM-NVM-0213,247.9,NVMe,NVMe SSD,ntfs,0,Intel,0,PASSED (Health: 95%),NVMe Solid-State Storage,True
+SIM-USB-0161,64.0,USB,USB flash drive,exfat,1,PNY,0,Unknown,USB Removable Flash Storage,True
+SIM-NVM-0053,4001.6,NVMe,NVMe SSD,ntfs,0,Western Digital,0,PASSED (Health: 95%),NVMe Solid-State Storage,True
+SIM-SAT-0242,238.6,SATA,SATA SSD,ntfs,0,SanDisk,0,GOOD (Health: 92%),SATA Solid-State Drive,True
+SIM-NVM-0171,497.9,NVMe,NVMe SSD,ext4,0,Intel,0,PASSED (Health: 95%),NVMe Solid-State Storage,True
+SIM-SAT-0233,241.3,SATA,SATA SSD,ntfs,0,Samsung,0,PASSED,SATA Solid-State Drive,True
+SIM-USB-0145,256.0,USB,USB flash drive,fat32,0,PNY,0,Unknown,USB Removable Flash Storage,True
+SIM-MEC-0195,4006.0,SATA,HDD,exfat,0,Western Digital,1,PASSED,Mechanical Hard Disk Drive,True
+SIM-NVM-0151,2000.5,NVMe,NVMe SSD,btrfs,0,Intel,0,PASSED (Health: 95%),NVMe Solid-State Storage,True
+SIM-NVM-0104,3996.9,NVMe,NVMe SSD,xfs,0,Intel,0,GOOD,NVMe Solid-State Storage,True
+SIM-SAT-0231,239.1,SATA,SATA SSD,ntfs,0,SanDisk,0,GOOD (Health: 92%),SATA Solid-State Drive,True
+SIM-SAT-0090,2000.8,SATA,SATA SSD,ntfs,0,ADATA,0,PASSED (Health: 98%),SATA Solid-State Drive,True
+SIM-SAT-0194,998.3,SATA,SATA SSD,ext4,0,Samsung,0,GOOD (Health: 92%),SATA Solid-State Drive,True
+SIM-MEC-0296,8002.8,SCSI,HDD,ext4,0,Western Digital,1,PASSED,Mechanical Hard Disk Drive,True
+SIM-LEG-0283,10.0,unknown,unknown,raw,0,Unknown,1,Unknown,Legacy / Unknown Storage Device,True
+SIM-NVM-0249,503.1,NVMe,NVMe SSD,ntfs,0,Crucial,0,PASSED (Health: 99%),NVMe Solid-State Storage,True
+SIM-NVM-0228,998.3,NVMe,NVMe SSD,ntfs,0,Western Digital,0,PASSED (Health: 95%),NVMe Solid-State Storage,True
+SIM-USB-0226,256.0,USB,USB flash drive,fat32,0,PNY,0,Unknown,USB Removable Flash Storage,True
+SIM-USB-0218,256.0,USB,USB flash drive,fat32,1,Lexar,0,Unknown,USB Removable Flash Storage,True
+SIM-SAT-0132,497.7,SATA,SATA SSD,ext3,0,ADATA,0,PASSED (Health: 98%),SATA Solid-State Drive,True
+SIM-NVM-0012,1004.9,NVMe,NVMe SSD,xfs,0,Samsung,0,PASSED (Health: 99%),NVMe Solid-State Storage,True
+SIM-SAT-0148,119.0,SATA,SATA SSD,exfat,0,SanDisk,0,PASSED (Health: 98%),SATA Solid-State Drive,True
+SIM-MEC-0187,11991.8,SATA,HDD,ntfs,0,HGST,1,WARNING (Reallocated Sectors),Mechanical Hard Disk Drive,True
+SIM-NVM-0076,253.3,NVMe,NVMe SSD,ntfs,0,Seagate,0,GOOD,NVMe Solid-State Storage,True
+SIM-LEG-0152,80.0,unknown,unknown,swap,0,LegacyDevice,1,Unknown,Legacy / Unknown Storage Device,True
+SIM-LEG-0230,40.0,unknown,unknown,raw,0,Unknown,0,Unknown,Legacy / Unknown Storage Device,True
+SIM-SAT-0049,501.5,SATA,SATA SSD,exfat,0,Crucial,0,GOOD (Health: 92%),SATA Solid-State Drive,True
+SIM-LEG-0244,80.0,unknown,unknown,raw,0,LegacyDevice,0,Unknown,Legacy / Unknown Storage Device,True
+SIM-SAT-0220,121.2,SATA,SATA SSD,ext3,0,SanDisk,0,PASSED,SATA Solid-State Drive,True
+SIM-SAT-0282,1997.8,SATA,SATA SSD,ntfs,0,SanDisk,0,GOOD (Health: 92%),SATA Solid-State Drive,True
+SIM-USB-0282,16.0,USB,USB flash drive,exfat,1,PNY,0,Unknown,USB Removable Flash Storage,True
+SIM-MEC-0262,8001.9,SATA,HDD,exfat,0,Western Digital,1,GOOD,Mechanical Hard Disk Drive,True
+SIM-LEG-0261,10.0,unknown,unknown,raw,0,LegacyDevice,0,Unknown,Legacy / Unknown Storage Device,True
+SIM-LEG-0228,80.0,unknown,unknown,unknown,0,Unknown,0,Unknown,Legacy / Unknown Storage Device,True
+SIM-NVM-0108,2001.7,NVMe,NVMe SSD,apfs,0,Seagate,0,GOOD,NVMe Solid-State Storage,True
+SIM-LEG-0235,80.0,unknown,unknown,raw,0,Generic,0,Unknown,Legacy / Unknown Storage Device,True
+SIM-MEC-0261,8007.5,SATA,HDD,ntfs,0,Seagate,1,PASSED,Mechanical Hard Disk Drive,True
+SIM-USB-0078,32.0,USB,USB flash drive,exfat,0,PNY,0,Unknown,USB Removable Flash Storage,True
+SIM-USB-0012,8.0,USB,USB flash drive,fat32,0,PNY,0,Unknown,USB Removable Flash Storage,True
+SIM-LEG-0204,80.0,unknown,unknown,swap,0,Unknown,1,Unknown,Legacy / Unknown Storage Device,True
+SIM-NVM-0008,1996.0,NVMe,NVMe SSD,apfs,0,Seagate,0,PASSED (Health: 95%),NVMe Solid-State Storage,True
+SIM-NVM-0070,997.8,NVMe,NVMe SSD,ntfs,0,Crucial,0,PASSED (Health: 99%),NVMe Solid-State Storage,True
+SIM-USB-0219,128.0,USB,USB flash drive,exfat,0,Kingston,0,Unknown,USB Removable Flash Storage,True
+SIM-USB-0181,256.0,USB,USB flash drive,fat32,0,Transcend,0,Unknown,USB Removable Flash Storage,True
+SIM-LEG-0132,40.0,unknown,unknown,swap,0,Unknown,1,Unknown,Legacy / Unknown Storage Device,True
+SIM-LEG-0099,40.0,unknown,unknown,raw,0,LegacyDevice,1,Unknown,Legacy / Unknown Storage Device,True
+SIM-USB-0191,16.0,USB,USB flash drive,exfat,1,PNY,0,Unknown,USB Removable Flash Storage,True
+SIM-LEG-0282,80.0,unknown,unknown,swap,0,Generic,1,Unknown,Legacy / Unknown Storage Device,True
+SIM-MEC-0257,497.2,SATA,HDD,exfat,0,Toshiba,1,GOOD,Mechanical Hard Disk Drive,True
+SIM-NVM-0156,3997.8,NVMe,NVMe SSD,apfs,0,Western Digital,0,PASSED (Health: 99%),NVMe Solid-State Storage,True
+SIM-NVM-0250,3995.0,NVMe,NVMe SSD,btrfs,0,Western Digital,0,PASSED (Health: 99%),NVMe Solid-State Storage,True
+SIM-SAT-0168,119.5,SATA,SATA SSD,ext4,0,Crucial,0,PASSED (Health: 98%),SATA Solid-State Drive,True
+SIM-SAT-0234,1001.3,SATA,SATA SSD,ext3,0,Kingston,0,PASSED (Health: 98%),SATA Solid-State Drive,True
+SIM-NVM-0208,2001.5,NVMe,NVMe SSD,xfs,0,Seagate,0,PASSED (Health: 95%),NVMe Solid-State Storage,True
+SIM-SAT-0276,118.6,SATA,SATA SSD,exfat,0,ADATA,0,GOOD (Health: 92%),SATA Solid-State Drive,True
+SIM-SAT-0118,2002.0,SATA,SATA SSD,exfat,0,SanDisk,0,PASSED (Health: 98%),SATA Solid-State Drive,True
+SIM-MEC-0111,3991.8,SCSI,HDD,ntfs,0,Seagate,1,PASSED,Mechanical Hard Disk Drive,True
+SIM-MEC-0095,11995.9,SATA,HDD,exfat,0,Seagate,1,WARNING (Reallocated Sectors),Mechanical Hard Disk Drive,True
+SIM-NVM-0007,996.6,NVMe,NVMe SSD,ext4,0,Samsung,0,PASSED (Health: 95%),NVMe Solid-State Storage,True
+SIM-LEG-0058,0.0,unknown,unknown,swap,0,Unknown,1,Unknown,Legacy / Unknown Storage Device,True
+SIM-LEG-0035,40.0,unknown,unknown,swap,0,Generic,1,Unknown,Legacy / Unknown Storage Device,True
+SIM-NVM-0003,3999.2,NVMe,NVMe SSD,ntfs,0,Samsung,0,PASSED (Health: 99%),NVMe Solid-State Storage,True
+SIM-NVM-0010,250.5,NVMe,NVMe SSD,apfs,0,Seagate,0,GOOD,NVMe Solid-State Storage,True
+SIM-USB-0058,16.0,USB,USB flash drive,vfat,0,Kingston,0,Unknown,USB Removable Flash Storage,True
+SIM-SAT-0143,242.6,SATA,SATA SSD,ext3,0,SanDisk,0,PASSED,SATA Solid-State Drive,True
+SIM-USB-0008,64.0,USB,USB flash drive,fat32,0,PNY,0,Unknown,USB Removable Flash Storage,True
+SIM-LEG-0117,0.0,unknown,unknown,unknown,0,LegacyDevice,1,Unknown,Legacy / Unknown Storage Device,True
+SIM-USB-0251,128.0,USB,USB flash drive,fat32,1,PNY,0,Unknown,USB Removable Flash Storage,True
+SIM-USB-0213,8.0,USB,USB flash drive,vfat,0,PNY,0,Unknown,USB Removable Flash Storage,True
+SIM-SAT-0120,1000.5,SATA,SATA SSD,ext3,0,Crucial,0,PASSED (Health: 98%),SATA Solid-State Drive,True
+SIM-USB-0228,32.0,USB,USB flash drive,fat32,1,Transcend,0,Unknown,USB Removable Flash Storage,True
+SIM-USB-0087,32.0,USB,USB flash drive,vfat,0,Transcend,0,Unknown,USB Removable Flash Storage,True
+SIM-SAT-0193,118.1,SATA,SATA SSD,ntfs,0,ADATA,0,PASSED (Health: 98%),SATA Solid-State Drive,True
+SIM-SAT-0189,120.4,SATA,SATA SSD,ntfs,0,ADATA,0,GOOD (Health: 92%),SATA Solid-State Drive,True
+SIM-MEC-0001,11992.5,SATA,HDD,exfat,0,Western Digital,1,PASSED,Mechanical Hard Disk Drive,True
+SIM-SAT-0020,1000.1,SATA,SATA SSD,exfat,0,Samsung,0,PASSED,SATA Solid-State Drive,True
+SIM-NVM-0231,1003.0,NVMe,NVMe SSD,ntfs,0,Samsung,0,PASSED (Health: 95%),NVMe Solid-State Storage,True
+SIM-SAT-0044,2000.5,SATA,SATA SSD,exfat,0,Kingston,0,PASSED (Health: 98%),SATA Solid-State Drive,True
+SIM-NVM-0233,995.9,NVMe,NVMe SSD,apfs,0,Samsung,0,PASSED (Health: 95%),NVMe Solid-State Storage,True
+SIM-LEG-0026,40.0,unknown,unknown,swap,0,Unknown,1,Unknown,Legacy / Unknown Storage Device,True
+SIM-SAT-0001,999.8,SATA,SATA SSD,ext3,0,ADATA,0,PASSED (Health: 98%),SATA Solid-State Drive,True
+SIM-LEG-0151,0.0,unknown,unknown,swap,0,LegacyDevice,1,Unknown,Legacy / Unknown Storage Device,True
+SIM-USB-0267,256.0,USB,USB flash drive,vfat,0,Transcend,0,Unknown,USB Removable Flash Storage,True
+SIM-MEC-0264,7992.8,SATA,HDD,ntfs,0,Toshiba,1,PASSED,Mechanical Hard Disk Drive,True
+SIM-NVM-0214,500.3,NVMe,NVMe SSD,ntfs,0,Western Digital,0,GOOD,NVMe Solid-State Storage,True
+SIM-SAT-0124,237.1,SATA,SATA SSD,ntfs,0,SanDisk,0,GOOD (Health: 92%),SATA Solid-State Drive,True
+SIM-USB-0187,128.0,USB,USB flash drive,fat32,0,PNY,0,Unknown,USB Removable Flash Storage,True
+SIM-NVM-0202,503.6,NVMe,NVMe SSD,apfs,0,Samsung,0,PASSED (Health: 95%),NVMe Solid-State Storage,True
+SIM-NVM-0094,1001.7,NVMe,NVMe SSD,apfs,0,Intel,0,PASSED (Health: 95%),NVMe Solid-State Storage,True
+SIM-LEG-0049,10.0,unknown,unknown,unknown,0,Generic,0,Unknown,Legacy / Unknown Storage Device,True
+SIM-LEG-0248,0.0,unknown,unknown,unknown,0,Unknown,1,Unknown,Legacy / Unknown Storage Device,True
+SIM-SAT-0096,997.4,SATA,SATA SSD,ext3,0,Kingston,0,PASSED,SATA Solid-State Drive,True
+SIM-LEG-0243,10.0,unknown,unknown,swap,0,Generic,0,Unknown,Legacy / Unknown Storage Device,True
+SIM-LEG-0097,80.0,unknown,unknown,swap,0,Unknown,0,Unknown,Legacy / Unknown Storage Device,True
+SIM-USB-0043,64.0,USB,USB flash drive,vfat,0,PNY,0,Unknown,USB Removable Flash Storage,True
+SIM-LEG-0297,10.0,unknown,unknown,swap,0,Generic,1,Unknown,Legacy / Unknown Storage Device,True
+SIM-USB-0263,128.0,USB,USB flash drive,fat32,0,Lexar,0,Unknown,USB Removable Flash Storage,True
+SIM-LEG-0171,80.0,unknown,unknown,swap,0,LegacyDevice,0,Unknown,Legacy / Unknown Storage Device,True
+SIM-SAT-0257,2000.0,SATA,SATA SSD,ext4,0,SanDisk,0,PASSED (Health: 98%),SATA Solid-State Drive,True
+SIM-LEG-0236,10.0,unknown,unknown,unknown,0,LegacyDevice,1,Unknown,Legacy / Unknown Storage Device,True
+SIM-NVM-0130,3996.5,NVMe,NVMe SSD,ext4,0,Intel,0,PASSED (Health: 99%),NVMe Solid-State Storage,True
+SIM-MEC-0037,8002.2,SCSI,HDD,ntfs,0,Western Digital,1,WARNING (Reallocated Sectors),Mechanical Hard Disk Drive,True
+SIM-SAT-0069,1002.7,SATA,SATA SSD,ntfs,0,ADATA,0,PASSED,SATA Solid-State Drive,True
+SIM-SAT-0039,1000.7,SATA,SATA SSD,exfat,0,Crucial,0,PASSED,SATA Solid-State Drive,True
+SIM-SAT-0136,2001.2,SATA,SATA SSD,ntfs,0,Crucial,0,PASSED,SATA Solid-State Drive,True
+SIM-NVM-0049,245.5,NVMe,NVMe SSD,ext4,0,Samsung,0,GOOD,NVMe Solid-State Storage,True
+SIM-MEC-0206,3998.9,SCSI,HDD,ext4,0,HGST,1,PASSED,Mechanical Hard Disk Drive,True
+SIM-SAT-0243,118.0,SATA,SATA SSD,exfat,0,SanDisk,0,GOOD (Health: 92%),SATA Solid-State Drive,True
+SIM-USB-0084,256.0,USB,USB flash drive,vfat,0,SanDisk,0,Unknown,USB Removable Flash Storage,True
+SIM-MEC-0029,1992.6,SCSI,HDD,ext4,0,Western Digital,1,GOOD,Mechanical Hard Disk Drive,True
+SIM-USB-0205,32.0,USB,USB flash drive,vfat,0,PNY,0,Unknown,USB Removable Flash Storage,True
+SIM-USB-0178,128.0,USB,USB flash drive,exfat,0,SanDisk,0,Unknown,USB Removable Flash Storage,True
+SIM-NVM-0040,254.1,NVMe,NVMe SSD,btrfs,0,Samsung,0,PASSED (Health: 95%),NVMe Solid-State Storage,True
+SIM-NVM-0283,502.5,NVMe,NVMe SSD,xfs,0,Crucial,0,PASSED (Health: 99%),NVMe Solid-State Storage,True
+SIM-LEG-0265,0.0,unknown,unknown,raw,0,Unknown,0,Unknown,Legacy / Unknown Storage Device,True
+SIM-LEG-0175,10.0,unknown,unknown,swap,0,Unknown,0,Unknown,Legacy / Unknown Storage Device,True
+SIM-LEG-0130,40.0,unknown,unknown,raw,0,Generic,0,Unknown,Legacy / Unknown Storage Device,True
+SIM-SAT-0287,1001.1,SATA,SATA SSD,ext3,0,SanDisk,0,GOOD (Health: 92%),SATA Solid-State Drive,True
+SIM-MEC-0156,8002.8,SCSI,HDD,exfat,0,Toshiba,1,WARNING (Reallocated Sectors),Mechanical Hard Disk Drive,True
+SIM-NVM-0128,255.0,NVMe,NVMe SSD,ext4,0,Western Digital,0,PASSED (Health: 95%),NVMe Solid-State Storage,True
+SIM-LEG-0237,40.0,unknown,unknown,raw,0,Unknown,1,Unknown,Legacy / Unknown Storage Device,True
+SIM-LEG-0142,0.0,unknown,unknown,raw,0,Unknown,0,Unknown,Legacy / Unknown Storage Device,True
+SIM-MEC-0278,3994.5,SCSI,HDD,exfat,0,HGST,1,PASSED,Mechanical Hard Disk Drive,True
+SIM-USB-0157,16.0,USB,USB flash drive,exfat,1,Kingston,0,Unknown,USB Removable Flash Storage,True
+SIM-USB-0017,64.0,USB,USB flash drive,exfat,0,PNY,0,Unknown,USB Removable Flash Storage,True
+SIM-USB-0019,128.0,USB,USB flash drive,exfat,1,Kingston,0,Unknown,USB Removable Flash Storage,True
+SIM-SAT-0175,1999.3,SATA,SATA SSD,ext3,0,Kingston,0,PASSED,SATA Solid-State Drive,True
+SIM-USB-0159,16.0,USB,USB flash drive,exfat,0,Lexar,0,Unknown,USB Removable Flash Storage,True
+SIM-MEC-0237,3993.5,SATA,HDD,exfat,0,Western Digital,1,PASSED,Mechanical Hard Disk Drive,True
+SIM-NVM-0240,1999.5,NVMe,NVMe SSD,xfs,0,Seagate,0,GOOD,NVMe Solid-State Storage,True
+SIM-MEC-0213,7997.5,SATA,HDD,ext4,0,Western Digital,1,PASSED,Mechanical Hard Disk Drive,True
+SIM-MEC-0010,3990.3,SATA,HDD,ntfs,0,HGST,1,GOOD,Mechanical Hard Disk Drive,True
+SIM-USB-0033,128.0,USB,USB flash drive,vfat,0,PNY,0,Unknown,USB Removable Flash Storage,True
+SIM-MEC-0160,1997.4,SCSI,HDD,ext4,0,Seagate,1,GOOD,Mechanical Hard Disk Drive,True
+SIM-USB-0026,256.0,USB,USB flash drive,vfat,0,SanDisk,0,Unknown,USB Removable Flash Storage,True
+SIM-MEC-0190,506.3,SATA,HDD,exfat,0,Toshiba,1,GOOD,Mechanical Hard Disk Drive,True
+SIM-LEG-0016,0.0,unknown,unknown,unknown,0,Unknown,1,Unknown,Legacy / Unknown Storage Device,True
+SIM-NVM-0080,503.6,NVMe,NVMe SSD,ext4,0,Intel,0,PASSED (Health: 99%),NVMe Solid-State Storage,True
+SIM-SAT-0258,501.2,SATA,SATA SSD,ext4,0,ADATA,0,PASSED (Health: 98%),SATA Solid-State Drive,True
+SIM-LEG-0038,10.0,unknown,unknown,swap,0,Unknown,1,Unknown,Legacy / Unknown Storage Device,True
+SIM-SAT-0267,499.9,SATA,SATA SSD,exfat,0,SanDisk,0,GOOD (Health: 92%),SATA Solid-State Drive,True
+SIM-USB-0155,256.0,USB,USB flash drive,exfat,0,SanDisk,0,Unknown,USB Removable Flash Storage,True
+SIM-SAT-0047,122.7,SATA,SATA SSD,ext4,0,ADATA,0,PASSED (Health: 98%),SATA Solid-State Drive,True
+SIM-NVM-0238,1996.2,NVMe,NVMe SSD,apfs,0,Samsung,0,PASSED (Health: 99%),NVMe Solid-State Storage,True
+SIM-MEC-0286,8001.4,SCSI,HDD,ext4,0,HGST,1,WARNING (Reallocated Sectors),Mechanical Hard Disk Drive,True
+SIM-SAT-0161,2001.2,SATA,SATA SSD,ext4,0,ADATA,0,PASSED,SATA Solid-State Drive,True
+SIM-MEC-0285,12009.4,SCSI,HDD,exfat,0,Toshiba,1,WARNING (Reallocated Sectors),Mechanical Hard Disk Drive,True
+SIM-SAT-0199,2002.3,SATA,SATA SSD,ext3,0,Crucial,0,GOOD (Health: 92%),SATA Solid-State Drive,True
+SIM-USB-0072,32.0,USB,USB flash drive,exfat,0,Transcend,0,Unknown,USB Removable Flash Storage,True
+SIM-SAT-0023,120.0,SATA,SATA SSD,ext4,0,ADATA,0,PASSED (Health: 98%),SATA Solid-State Drive,True
+SIM-NVM-0223,995.1,NVMe,NVMe SSD,btrfs,0,Samsung,0,GOOD,NVMe Solid-State Storage,True
+SIM-SAT-0250,1002.8,SATA,SATA SSD,ext3,0,Samsung,0,PASSED,SATA Solid-State Drive,True
+SIM-SAT-0015,501.3,SATA,SATA SSD,ntfs,0,ADATA,0,PASSED (Health: 98%),SATA Solid-State Drive,True
+SIM-MEC-0173,2009.0,SCSI,HDD,ext4,0,Toshiba,1,WARNING (Reallocated Sectors),Mechanical Hard Disk Drive,True
+SIM-USB-0020,128.0,USB,USB flash drive,exfat,1,Transcend,0,Unknown,USB Removable Flash Storage,True
+SIM-SAT-0275,1998.1,SATA,SATA SSD,ext3,0,Kingston,0,GOOD (Health: 92%),SATA Solid-State Drive,True
+SIM-SAT-0088,2002.4,SATA,SATA SSD,ntfs,0,Samsung,0,PASSED,SATA Solid-State Drive,True
+SIM-MEC-0020,12009.9,SATA,HDD,exfat,0,Seagate,1,PASSED,Mechanical Hard Disk Drive,True
+SIM-LEG-0023,10.0,unknown,unknown,swap,0,Unknown,0,Unknown,Legacy / Unknown Storage Device,True
+SIM-USB-0224,64.0,USB,USB flash drive,exfat,0,Kingston,0,Unknown,USB Removable Flash Storage,True
+SIM-MEC-0110,8006.8,SATA,HDD,ntfs,0,Toshiba,1,PASSED,Mechanical Hard Disk Drive,True
+SIM-NVM-0138,4001.5,NVMe,NVMe SSD,xfs,0,Intel,0,PASSED (Health: 99%),NVMe Solid-State Storage,True
+SIM-LEG-0255,40.0,unknown,unknown,raw,0,LegacyDevice,0,Unknown,Legacy / Unknown Storage Device,True
+SIM-SAT-0186,1998.9,SATA,SATA SSD,ntfs,0,SanDisk,0,GOOD (Health: 92%),SATA Solid-State Drive,True
+SIM-USB-0216,128.0,USB,USB flash drive,fat32,0,Transcend,0,Unknown,USB Removable Flash Storage,True
+SIM-LEG-0085,10.0,unknown,unknown,raw,0,Generic,0,Unknown,Legacy / Unknown Storage Device,True
+SIM-USB-0252,8.0,USB,USB flash drive,fat32,0,Kingston,0,Unknown,USB Removable Flash Storage,True
+SIM-MEC-0159,494.4,SATA,HDD,ext4,0,Toshiba,1,WARNING (Reallocated Sectors),Mechanical Hard Disk Drive,True
+SIM-MEC-0032,12000.0,SCSI,HDD,ntfs,0,HGST,1,GOOD,Mechanical Hard Disk Drive,True
+SIM-LEG-0188,40.0,unknown,unknown,swap,0,Unknown,1,Unknown,Legacy / Unknown Storage Device,True
+SIM-SAT-0241,2000.1,SATA,SATA SSD,ntfs,0,SanDisk,0,PASSED (Health: 98%),SATA Solid-State Drive,True
+SIM-USB-0261,128.0,USB,USB flash drive,vfat,0,Lexar,0,Unknown,USB Removable Flash Storage,True
+SIM-MEC-0026,1994.1,SATA,HDD,ext4,0,HGST,1,WARNING (Reallocated Sectors),Mechanical Hard Disk Drive,True
+SIM-MEC-0146,494.5,SCSI,HDD,ext4,0,Toshiba,1,WARNING (Reallocated Sectors),Mechanical Hard Disk Drive,True
+SIM-MEC-0154,2008.1,SCSI,HDD,exfat,0,Seagate,1,GOOD,Mechanical Hard Disk Drive,True
+SIM-USB-0169,128.0,USB,USB flash drive,vfat,0,PNY,0,Unknown,USB Removable Flash Storage,True
+SIM-SAT-0051,237.3,SATA,SATA SSD,ntfs,0,Samsung,0,PASSED (Health: 98%),SATA Solid-State Drive,True
+SIM-MEC-0259,499.5,SATA,HDD,exfat,0,HGST,1,PASSED,Mechanical Hard Disk Drive,True
+SIM-NVM-0159,501.4,NVMe,NVMe SSD,ext4,0,Samsung,0,PASSED (Health: 95%),NVMe Solid-State Storage,True
+SIM-SAT-0113,2002.6,SATA,SATA SSD,ext3,0,Kingston,0,PASSED,SATA Solid-State Drive,True
+SIM-USB-0095,16.0,USB,USB flash drive,exfat,0,Kingston,0,Unknown,USB Removable Flash Storage,True
+SIM-USB-0253,32.0,USB,USB flash drive,exfat,0,Lexar,0,Unknown,USB Removable Flash Storage,True
+SIM-USB-0225,128.0,USB,USB flash drive,exfat,0,Lexar,0,Unknown,USB Removable Flash Storage,True
+SIM-USB-0014,16.0,USB,USB flash drive,exfat,0,Lexar,0,Unknown,USB Removable Flash Storage,True
+SIM-MEC-0098,11991.6,SCSI,HDD,exfat,0,Western Digital,1,GOOD,Mechanical Hard Disk Drive,True
+SIM-USB-0053,8.0,USB,USB flash drive,vfat,1,Transcend,0,Unknown,USB Removable Flash Storage,True
+SIM-MEC-0256,502.8,SATA,HDD,exfat,0,Seagate,1,WARNING (Reallocated Sectors),Mechanical Hard Disk Drive,True
+SIM-MEC-0148,2003.5,SCSI,HDD,ntfs,0,Seagate,1,WARNING (Reallocated Sectors),Mechanical Hard Disk Drive,True
+SIM-LEG-0196,10.0,unknown,unknown,unknown,0,Unknown,0,Unknown,Legacy / Unknown Storage Device,True
+SIM-SAT-0227,1999.0,SATA,SATA SSD,ext4,0,Kingston,0,PASSED (Health: 98%),SATA Solid-State Drive,True
+SIM-USB-0294,128.0,USB,USB flash drive,fat32,0,Kingston,0,Unknown,USB Removable Flash Storage,True
+SIM-LEG-0030,0.0,unknown,unknown,raw,0,LegacyDevice,0,Unknown,Legacy / Unknown Storage Device,True
+SIM-MEC-0243,998.3,SCSI,HDD,ntfs,0,Toshiba,1,PASSED,Mechanical Hard Disk Drive,True
+SIM-NVM-0199,499.5,NVMe,NVMe SSD,apfs,0,Crucial,0,PASSED (Health: 95%),NVMe Solid-State Storage,True
+SIM-SAT-0224,242.6,SATA,SATA SSD,ntfs,0,Crucial,0,GOOD (Health: 92%),SATA Solid-State Drive,True
+SIM-NVM-0107,250.6,NVMe,NVMe SSD,ntfs,0,Intel,0,PASSED (Health: 99%),NVMe Solid-State Storage,True
+SIM-SAT-0137,237.3,SATA,SATA SSD,ntfs,0,Kingston,0,PASSED (Health: 98%),SATA Solid-State Drive,True
+SIM-MEC-0041,2006.1,SCSI,HDD,ext4,0,Seagate,1,WARNING (Reallocated Sectors),Mechanical Hard Disk Drive,True
+SIM-LEG-0253,40.0,unknown,unknown,swap,0,Unknown,1,Unknown,Legacy / Unknown Storage Device,True
+SIM-MEC-0287,8003.1,SATA,HDD,ext4,0,Toshiba,1,WARNING (Reallocated Sectors),Mechanical Hard Disk Drive,True
+SIM-MEC-0210,1006.9,SCSI,HDD,exfat,0,HGST,1,WARNING (Reallocated Sectors),Mechanical Hard Disk Drive,True
+SIM-SAT-0095,499.9,SATA,SATA SSD,exfat,0,SanDisk,0,PASSED (Health: 98%),SATA Solid-State Drive,True
+SIM-NVM-0123,2000.9,NVMe,NVMe SSD,ext4,0,Samsung,0,GOOD,NVMe Solid-State Storage,True
+SIM-SAT-0300,242.8,SATA,SATA SSD,exfat,0,Crucial,0,GOOD (Health: 92%),SATA Solid-State Drive,True
+SIM-USB-0074,64.0,USB,USB flash drive,exfat,1,Kingston,0,Unknown,USB Removable Flash Storage,True
+SIM-MEC-0134,11991.8,SCSI,HDD,exfat,0,HGST,1,PASSED,Mechanical Hard Disk Drive,True
+SIM-NVM-0048,999.6,NVMe,NVMe SSD,btrfs,0,Intel,0,PASSED (Health: 99%),NVMe Solid-State Storage,True
+SIM-USB-0102,8.0,USB,USB flash drive,vfat,1,PNY,0,Unknown,USB Removable Flash Storage,True
+SIM-MEC-0181,12003.7,SATA,HDD,exfat,0,HGST,1,GOOD,Mechanical Hard Disk Drive,True
+SIM-SAT-0188,238.8,SATA,SATA SSD,ext3,0,Kingston,0,PASSED (Health: 98%),SATA Solid-State Drive,True
+SIM-MEC-0168,4002.7,SCSI,HDD,ext4,0,HGST,1,GOOD,Mechanical Hard Disk Drive,True
+SIM-LEG-0192,40.0,unknown,unknown,raw,0,LegacyDevice,1,Unknown,Legacy / Unknown Storage Device,True
+SIM-LEG-0224,0.0,unknown,unknown,raw,0,LegacyDevice,0,Unknown,Legacy / Unknown Storage Device,True
+SIM-USB-0231,16.0,USB,USB flash drive,fat32,0,Transcend,0,Unknown,USB Removable Flash Storage,True
+SIM-LEG-0225,40.0,unknown,unknown,raw,0,Generic,0,Unknown,Legacy / Unknown Storage Device,True
+SIM-NVM-0166,1998.0,NVMe,NVMe SSD,apfs,0,Intel,0,GOOD,NVMe Solid-State Storage,True
+SIM-NVM-0145,1997.1,NVMe,NVMe SSD,apfs,0,Crucial,0,PASSED (Health: 95%),NVMe Solid-State Storage,True
+SIM-SAT-0030,2000.2,SATA,SATA SSD,ntfs,0,Kingston,0,PASSED,SATA Solid-State Drive,True
+SIM-LEG-0240,80.0,unknown,unknown,unknown,0,Generic,1,Unknown,Legacy / Unknown Storage Device,True
+SIM-NVM-0050,496.7,NVMe,NVMe SSD,ntfs,0,Intel,0,PASSED (Health: 95%),NVMe Solid-State Storage,True
+SIM-NVM-0217,999.6,NVMe,NVMe SSD,xfs,0,Samsung,0,GOOD,NVMe Solid-State Storage,True
+SIM-USB-0274,128.0,USB,USB flash drive,vfat,0,PNY,0,Unknown,USB Removable Flash Storage,True
+SIM-SAT-0033,499.7,SATA,SATA SSD,ext3,0,Kingston,0,PASSED (Health: 98%),SATA Solid-State Drive,True
+SIM-SAT-0164,241.3,SATA,SATA SSD,ext3,0,Crucial,0,GOOD (Health: 92%),SATA Solid-State Drive,True
+SIM-NVM-0045,2003.6,NVMe,NVMe SSD,ext4,0,Samsung,0,PASSED (Health: 99%),NVMe Solid-State Storage,True
+SIM-MEC-0246,1008.1,SATA,HDD,ext4,0,Toshiba,1,PASSED,Mechanical Hard Disk Drive,True
+SIM-LEG-0218,10.0,unknown,unknown,swap,0,Unknown,0,Unknown,Legacy / Unknown Storage Device,True
+SIM-LEG-0288,10.0,unknown,unknown,unknown,0,Unknown,0,Unknown,Legacy / Unknown Storage Device,True
+SIM-MEC-0073,493.4,SCSI,HDD,ext4,0,HGST,1,WARNING (Reallocated Sectors),Mechanical Hard Disk Drive,True
+SIM-SAT-0192,118.6,SATA,SATA SSD,ext4,0,ADATA,0,PASSED (Health: 98%),SATA Solid-State Drive,True
+SIM-SAT-0172,1997.8,SATA,SATA SSD,ntfs,0,Crucial,0,GOOD (Health: 92%),SATA Solid-State Drive,True
+SIM-LEG-0007,40.0,unknown,unknown,raw,0,Generic,0,Unknown,Legacy / Unknown Storage Device,True
+SIM-MEC-0052,2001.8,SCSI,HDD,ntfs,0,Western Digital,1,PASSED,Mechanical Hard Disk Drive,True
+SIM-LEG-0154,10.0,unknown,unknown,unknown,0,LegacyDevice,1,Unknown,Legacy / Unknown Storage Device,True
+SIM-MEC-0038,504.2,SATA,HDD,ext4,0,HGST,1,PASSED,Mechanical Hard Disk Drive,True
+SIM-USB-0244,8.0,USB,USB flash drive,fat32,0,Kingston,0,Unknown,USB Removable Flash Storage,True
+SIM-SAT-0083,1001.9,SATA,SATA SSD,exfat,0,Kingston,0,PASSED,SATA Solid-State Drive,True
+SIM-SAT-0104,1002.3,SATA,SATA SSD,ext4,0,Crucial,0,GOOD (Health: 92%),SATA Solid-State Drive,True
+SIM-LEG-0002,80.0,unknown,unknown,raw,0,Unknown,0,Unknown,Legacy / Unknown Storage Device,True
+SIM-LEG-0093,80.0,unknown,unknown,swap,0,Generic,1,Unknown,Legacy / Unknown Storage Device,True
+SIM-USB-0287,64.0,USB,USB flash drive,vfat,1,SanDisk,0,Unknown,USB Removable Flash Storage,True
+SIM-USB-0206,16.0,USB,USB flash drive,vfat,0,Transcend,0,Unknown,USB Removable Flash Storage,True
+SIM-NVM-0097,997.9,NVMe,NVMe SSD,btrfs,0,Seagate,0,PASSED (Health: 95%),NVMe Solid-State Storage,True
+SIM-SAT-0211,120.7,SATA,SATA SSD,ext3,0,ADATA,0,PASSED (Health: 98%),SATA Solid-State Drive,True
+SIM-MEC-0216,11996.8,SCSI,HDD,ext4,0,Seagate,1,PASSED,Mechanical Hard Disk Drive,True
+SIM-USB-0250,128.0,USB,USB flash drive,vfat,0,Kingston,0,Unknown,USB Removable Flash Storage,True
+SIM-SAT-0127,1000.2,SATA,SATA SSD,ext3,0,Kingston,0,GOOD (Health: 92%),SATA Solid-State Drive,True
+SIM-MEC-0225,11995.8,SCSI,HDD,exfat,0,Western Digital,1,WARNING (Reallocated Sectors),Mechanical Hard Disk Drive,True
+SIM-LEG-0184,0.0,unknown,unknown,swap,0,Generic,1,Unknown,Legacy / Unknown Storage Device,True
+SIM-NVM-0005,3999.2,NVMe,NVMe SSD,apfs,0,Seagate,0,PASSED (Health: 95%),NVMe Solid-State Storage,True
+SIM-MEC-0036,991.2,SATA,HDD,ext4,0,Seagate,1,GOOD,Mechanical Hard Disk Drive,True
+SIM-LEG-0028,10.0,unknown,unknown,unknown,0,Unknown,1,Unknown,Legacy / Unknown Storage Device,True
+SIM-SAT-0221,500.4,SATA,SATA SSD,ext4,0,ADATA,0,PASSED,SATA Solid-State Drive,True
+SIM-USB-0141,16.0,USB,USB flash drive,exfat,0,Kingston,0,Unknown,USB Removable Flash Storage,True
+SIM-MEC-0193,7995.4,SATA,HDD,ntfs,0,Toshiba,1,GOOD,Mechanical Hard Disk Drive,True
+SIM-NVM-0291,249.6,NVMe,NVMe SSD,btrfs,0,Crucial,0,PASSED (Health: 99%),NVMe Solid-State Storage,True
+SIM-LEG-0300,10.0,unknown,unknown,unknown,0,Generic,1,Unknown,Legacy / Unknown Storage Device,True
+SIM-NVM-0096,4000.7,NVMe,NVMe SSD,ext4,0,Seagate,0,PASSED (Health: 95%),NVMe Solid-State Storage,True
+SIM-SAT-0058,499.6,SATA,SATA SSD,ext3,0,SanDisk,0,GOOD (Health: 92%),SATA Solid-State Drive,True
+SIM-NVM-0127,1003.3,NVMe,NVMe SSD,btrfs,0,Samsung,0,PASSED (Health: 95%),NVMe Solid-State Storage,True
+SIM-USB-0048,256.0,USB,USB flash drive,vfat,1,PNY,0,Unknown,USB Removable Flash Storage,True
+SIM-MEC-0222,1999.1,SATA,HDD,exfat,0,HGST,1,PASSED,Mechanical Hard Disk Drive,True
+SIM-USB-0269,16.0,USB,USB flash drive,exfat,0,Transcend,0,Unknown,USB Removable Flash Storage,True
+SIM-SAT-0169,122.9,SATA,SATA SSD,exfat,0,Crucial,0,GOOD (Health: 92%),SATA Solid-State Drive,True
+SIM-SAT-0197,240.3,SATA,SATA SSD,ext3,0,SanDisk,0,GOOD (Health: 92%),SATA Solid-State Drive,True
+SIM-SAT-0066,500.1,SATA,SATA SSD,ext4,0,Kingston,0,PASSED (Health: 98%),SATA Solid-State Drive,True
+SIM-LEG-0122,40.0,unknown,unknown,unknown,0,LegacyDevice,1,Unknown,Legacy / Unknown Storage Device,True
+SIM-LEG-0076,10.0,unknown,unknown,raw,0,Generic,1,Unknown,Legacy / Unknown Storage Device,True
+SIM-MEC-0124,4001.0,SCSI,HDD,ntfs,0,HGST,1,WARNING (Reallocated Sectors),Mechanical Hard Disk Drive,True
+SIM-NVM-0119,2000.4,NVMe,NVMe SSD,btrfs,0,Seagate,0,GOOD,NVMe Solid-State Storage,True
+SIM-MEC-0078,1002.9,SATA,HDD,ext4,0,Seagate,1,WARNING (Reallocated Sectors),Mechanical Hard Disk Drive,True
+SIM-USB-0067,64.0,USB,USB flash drive,vfat,0,Lexar,0,Unknown,USB Removable Flash Storage,True
+SIM-NVM-0168,497.6,NVMe,NVMe SSD,ntfs,0,Western Digital,0,PASSED (Health: 99%),NVMe Solid-State Storage,True
+SIM-LEG-0052,10.0,unknown,unknown,swap,0,Generic,1,Unknown,Legacy / Unknown Storage Device,True
+SIM-SAT-0182,2000.6,SATA,SATA SSD,ntfs,0,Samsung,0,PASSED (Health: 98%),SATA Solid-State Drive,True
+SIM-USB-0221,32.0,USB,USB flash drive,fat32,0,Lexar,0,Unknown,USB Removable Flash Storage,True
+SIM-NVM-0188,1001.2,NVMe,NVMe SSD,ext4,0,Intel,0,PASSED (Health: 95%),NVMe Solid-State Storage,True
+SIM-NVM-0236,1995.3,NVMe,NVMe SSD,btrfs,0,Crucial,0,GOOD,NVMe Solid-State Storage,True
+SIM-MEC-0201,8003.8,SATA,HDD,ext4,0,Western Digital,1,GOOD,Mechanical Hard Disk Drive,True
+SIM-MEC-0082,1009.5,SATA,HDD,ext4,0,Western Digital,1,PASSED,Mechanical Hard Disk Drive,True
+SIM-MEC-0138,3991.0,SCSI,HDD,ext4,0,Western Digital,1,WARNING (Reallocated Sectors),Mechanical Hard Disk Drive,True
+SIM-USB-0241,128.0,USB,USB flash drive,exfat,0,PNY,0,Unknown,USB Removable Flash Storage,True
+SIM-MEC-0231,503.8,SCSI,HDD,ext4,0,Seagate,1,PASSED,Mechanical Hard Disk Drive,True
+SIM-LEG-0292,40.0,unknown,unknown,raw,0,Generic,0,Unknown,Legacy / Unknown Storage Device,True
+SIM-USB-0046,32.0,USB,USB flash drive,fat32,1,Lexar,0,Unknown,USB Removable Flash Storage,True
+SIM-MEC-0166,11991.2,SCSI,HDD,ntfs,0,Western Digital,1,GOOD,Mechanical Hard Disk Drive,True
+SIM-SAT-0024,502.3,SATA,SATA SSD,ext3,0,Kingston,0,PASSED (Health: 98%),SATA Solid-State Drive,True
+SIM-LEG-0006,0.0,unknown,unknown,unknown,0,Unknown,0,Unknown,Legacy / Unknown Storage Device,True
+SIM-USB-0212,32.0,USB,USB flash drive,exfat,0,Lexar,0,Unknown,USB Removable Flash Storage,True
+SIM-USB-0117,128.0,USB,USB flash drive,exfat,0,Transcend,0,Unknown,USB Removable Flash Storage,True
+SIM-SAT-0230,497.2,SATA,SATA SSD,ext3,0,SanDisk,0,GOOD (Health: 92%),SATA Solid-State Drive,True
+SIM-NVM-0271,3997.1,NVMe,NVMe SSD,ntfs,0,Intel,0,GOOD,NVMe Solid-State Storage,True
+SIM-NVM-0270,1001.0,NVMe,NVMe SSD,btrfs,0,Samsung,0,PASSED (Health: 95%),NVMe Solid-State Storage,True
+SIM-MEC-0058,11991.7,SATA,HDD,exfat,0,Western Digital,1,WARNING (Reallocated Sectors),Mechanical Hard Disk Drive,True
+SIM-SAT-0141,500.9,SATA,SATA SSD,ntfs,0,ADATA,0,PASSED,SATA Solid-State Drive,True
+SIM-SAT-0070,1002.7,SATA,SATA SSD,ext4,0,SanDisk,0,GOOD (Health: 92%),SATA Solid-State Drive,True
+SIM-NVM-0288,250.0,NVMe,NVMe SSD,ntfs,0,Western Digital,0,PASSED (Health: 95%),NVMe Solid-State Storage,True
+SIM-LEG-0032,10.0,unknown,unknown,unknown,0,LegacyDevice,0,Unknown,Legacy / Unknown Storage Device,True
+SIM-NVM-0131,4004.5,NVMe,NVMe SSD,apfs,0,Crucial,0,PASSED (Health: 95%),NVMe Solid-State Storage,True
+SIM-LEG-0178,80.0,unknown,unknown,raw,0,Generic,1,Unknown,Legacy / Unknown Storage Device,True
+SIM-MEC-0247,497.7,SCSI,HDD,exfat,0,Toshiba,1,PASSED,Mechanical Hard Disk Drive,True
+SIM-LEG-0172,0.0,unknown,unknown,raw,0,LegacyDevice,1,Unknown,Legacy / Unknown Storage Device,True
+SIM-USB-0115,32.0,USB,USB flash drive,exfat,0,Lexar,0,Unknown,USB Removable Flash Storage,True
+SIM-NVM-0146,4002.0,NVMe,NVMe SSD,ext4,0,Seagate,0,PASSED (Health: 95%),NVMe Solid-State Storage,True
+SIM-USB-0096,32.0,USB,USB flash drive,fat32,0,Transcend,0,Unknown,USB Removable Flash Storage,True
+SIM-USB-0232,256.0,USB,USB flash drive,vfat,0,Transcend,0,Unknown,USB Removable Flash Storage,True
+SIM-MEC-0172,4000.1,SCSI,HDD,ntfs,0,Seagate,1,PASSED,Mechanical Hard Disk Drive,True
+SIM-LEG-0086,0.0,unknown,unknown,swap,0,Unknown,1,Unknown,Legacy / Unknown Storage Device,True
+SIM-LEG-0144,10.0,unknown,unknown,swap,0,LegacyDevice,1,Unknown,Legacy / Unknown Storage Device,True
+SIM-SAT-0180,1998.3,SATA,SATA SSD,exfat,0,Kingston,0,PASSED,SATA Solid-State Drive,True
+SIM-USB-0160,256.0,USB,USB flash drive,vfat,0,Transcend,0,Unknown,USB Removable Flash Storage,True
+SIM-SAT-0205,501.6,SATA,SATA SSD,ext3,0,SanDisk,0,GOOD (Health: 92%),SATA Solid-State Drive,True
+SIM-SAT-0216,240.7,SATA,SATA SSD,exfat,0,Samsung,0,GOOD (Health: 92%),SATA Solid-State Drive,True
+SIM-USB-0233,32.0,USB,USB flash drive,vfat,1,PNY,0,Unknown,USB Removable Flash Storage,True
+SIM-MEC-0083,8006.3,SATA,HDD,ext4,0,HGST,1,PASSED,Mechanical Hard Disk Drive,True
+SIM-NVM-0184,2001.9,NVMe,NVMe SSD,btrfs,0,Intel,0,PASSED (Health: 95%),NVMe Solid-State Storage,True
+SIM-MEC-0258,495.6,SCSI,HDD,exfat,0,HGST,1,GOOD,Mechanical Hard Disk Drive,True
+SIM-NVM-0043,502.8,NVMe,NVMe SSD,ext4,0,Western Digital,0,PASSED (Health: 95%),NVMe Solid-State Storage,True
+SIM-SAT-0273,1000.6,SATA,SATA SSD,ntfs,0,Crucial,0,GOOD (Health: 92%),SATA Solid-State Drive,True
+SIM-LEG-0069,0.0,unknown,unknown,unknown,0,Generic,0,Unknown,Legacy / Unknown Storage Device,True
+SIM-LEG-0029,0.0,unknown,unknown,swap,0,Generic,0,Unknown,Legacy / Unknown Storage Device,True
+SIM-SAT-0105,1000.0,SATA,SATA SSD,exfat,0,Kingston,0,PASSED,SATA Solid-State Drive,True
+SIM-USB-0100,16.0,USB,USB flash drive,vfat,0,SanDisk,0,Unknown,USB Removable Flash Storage,True
+SIM-SAT-0091,241.0,SATA,SATA SSD,exfat,0,ADATA,0,PASSED (Health: 98%),SATA Solid-State Drive,True
+SIM-USB-0200,128.0,USB,USB flash drive,vfat,0,Transcend,0,Unknown,USB Removable Flash Storage,True
+SIM-LEG-0037,40.0,unknown,unknown,unknown,0,Generic,1,Unknown,Legacy / Unknown Storage Device,True
+SIM-LEG-0210,80.0,unknown,unknown,raw,0,Unknown,0,Unknown,Legacy / Unknown Storage Device,True
+SIM-LEG-0290,80.0,unknown,unknown,unknown,0,Generic,1,Unknown,Legacy / Unknown Storage Device,True
+SIM-MEC-0013,12008.1,SATA,HDD,exfat,0,HGST,1,PASSED,Mechanical Hard Disk Drive,True
+SIM-MEC-0205,1001.0,SCSI,HDD,ntfs,0,Western Digital,1,GOOD,Mechanical Hard Disk Drive,True
+SIM-USB-0222,256.0,USB,USB flash drive,exfat,0,PNY,0,Unknown,USB Removable Flash Storage,True
+SIM-LEG-0169,10.0,unknown,unknown,swap,0,Unknown,1,Unknown,Legacy / Unknown Storage Device,True
+SIM-NVM-0241,4002.4,NVMe,NVMe SSD,ext4,0,Intel,0,PASSED (Health: 99%),NVMe Solid-State Storage,True
+SIM-MEC-0240,12008.7,SATA,HDD,exfat,0,Toshiba,1,PASSED,Mechanical Hard Disk Drive,True
+SIM-MEC-0144,995.4,SCSI,HDD,exfat,0,Seagate,1,WARNING (Reallocated Sectors),Mechanical Hard Disk Drive,True
+SIM-LEG-0214,40.0,unknown,unknown,unknown,0,Generic,1,Unknown,Legacy / Unknown Storage Device,True
+SIM-LEG-0227,0.0,unknown,unknown,unknown,0,Unknown,0,Unknown,Legacy / Unknown Storage Device,True
+SIM-LEG-0011,0.0,unknown,unknown,swap,0,Unknown,0,Unknown,Legacy / Unknown Storage Device,True
+SIM-NVM-0075,254.5,NVMe,NVMe SSD,btrfs,0,Western Digital,0,GOOD,NVMe Solid-State Storage,True
+SIM-USB-0024,128.0,USB,USB flash drive,fat32,1,Transcend,0,Unknown,USB Removable Flash Storage,True
+SIM-MEC-0012,1991.9,SCSI,HDD,ext4,0,Seagate,1,GOOD,Mechanical Hard Disk Drive,True
+SIM-MEC-0219,1003.8,SATA,HDD,ntfs,0,Western Digital,1,WARNING (Reallocated Sectors),Mechanical Hard Disk Drive,True
+SIM-LEG-0277,10.0,unknown,unknown,raw,0,Generic,1,Unknown,Legacy / Unknown Storage Device,True
+SIM-NVM-0218,1001.8,NVMe,NVMe SSD,xfs,0,Samsung,0,PASSED (Health: 99%),NVMe Solid-State Storage,True
+SIM-USB-0272,8.0,USB,USB flash drive,vfat,0,Kingston,0,Unknown,USB Removable Flash Storage,True
+SIM-SAT-0032,2002.1,SATA,SATA SSD,ntfs,0,Crucial,0,GOOD (Health: 92%),SATA Solid-State Drive,True
+SIM-MEC-0157,2006.9,SATA,HDD,ext4,0,Seagate,1,GOOD,Mechanical Hard Disk Drive,True
+SIM-USB-0167,32.0,USB,USB flash drive,fat32,1,SanDisk,0,Unknown,USB Removable Flash Storage,True
+SIM-NVM-0011,3996.9,NVMe,NVMe SSD,ntfs,0,Samsung,0,PASSED (Health: 99%),NVMe Solid-State Storage,True
+SIM-LEG-0080,10.0,unknown,unknown,swap,0,Generic,1,Unknown,Legacy / Unknown Storage Device,True
+SIM-SAT-0170,998.1,SATA,SATA SSD,exfat,0,SanDisk,0,PASSED,SATA Solid-State Drive,True
+SIM-SAT-0297,241.9,SATA,SATA SSD,exfat,0,ADATA,0,PASSED,SATA Solid-State Drive,True
+SIM-LEG-0060,10.0,unknown,unknown,swap,0,Generic,1,Unknown,Legacy / Unknown Storage Device,True
+SIM-LEG-0203,80.0,unknown,unknown,swap,0,LegacyDevice,1,Unknown,Legacy / Unknown Storage Device,True
+SIM-SAT-0162,122.0,SATA,SATA SSD,ntfs,0,Kingston,0,PASSED (Health: 98%),SATA Solid-State Drive,True
+SIM-MEC-0086,1006.7,SCSI,HDD,ntfs,0,Toshiba,1,WARNING (Reallocated Sectors),Mechanical Hard Disk Drive,True
+SIM-LEG-0102,40.0,unknown,unknown,swap,0,Unknown,0,Unknown,Legacy / Unknown Storage Device,True
+SIM-MEC-0090,8004.1,SATA,HDD,ntfs,0,Toshiba,1,PASSED,Mechanical Hard Disk Drive,True
+SIM-NVM-0298,4000.1,NVMe,NVMe SSD,ntfs,0,Crucial,0,PASSED (Health: 95%),NVMe Solid-State Storage,True
+SIM-MEC-0299,12003.7,SCSI,HDD,ntfs,0,Seagate,1,WARNING (Reallocated Sectors),Mechanical Hard Disk Drive,True
+SIM-NVM-0150,2001.9,NVMe,NVMe SSD,apfs,0,Seagate,0,PASSED (Health: 95%),NVMe Solid-State Storage,True
+SIM-MEC-0230,2005.0,SATA,HDD,ntfs,0,Toshiba,1,GOOD,Mechanical Hard Disk Drive,True
+SIM-USB-0082,128.0,USB,USB flash drive,exfat,0,Lexar,0,Unknown,USB Removable Flash Storage,True
+SIM-SAT-0129,242.7,SATA,SATA SSD,exfat,0,ADATA,0,GOOD (Health: 92%),SATA Solid-State Drive,True
+SIM-LEG-0149,40.0,unknown,unknown,swap,0,LegacyDevice,1,Unknown,Legacy / Unknown Storage Device,True
+SIM-NVM-0290,995.7,NVMe,NVMe SSD,xfs,0,Samsung,0,GOOD,NVMe Solid-State Storage,True
+SIM-LEG-0078,80.0,unknown,unknown,raw,0,Unknown,0,Unknown,Legacy / Unknown Storage Device,True
+SIM-MEC-0084,993.5,SCSI,HDD,exfat,0,Toshiba,1,WARNING (Reallocated Sectors),Mechanical Hard Disk Drive,True
+SIM-NVM-0212,501.9,NVMe,NVMe SSD,apfs,0,Samsung,0,PASSED (Health: 99%),NVMe Solid-State Storage,True
+SIM-LEG-0257,80.0,unknown,unknown,swap,0,Generic,0,Unknown,Legacy / Unknown Storage Device,True
+SIM-USB-0188,16.0,USB,USB flash drive,fat32,1,SanDisk,0,Unknown,USB Removable Flash Storage,True
+SIM-SAT-0092,1997.2,SATA,SATA SSD,ext4,0,Crucial,0,PASSED,SATA Solid-State Drive,True
+SIM-LEG-0005,80.0,unknown,unknown,unknown,0,LegacyDevice,1,Unknown,Legacy / Unknown Storage Device,True
+SIM-LEG-0136,40.0,unknown,unknown,unknown,0,Generic,0,Unknown,Legacy / Unknown Storage Device,True
+SIM-NVM-0273,1000.7,NVMe,NVMe SSD,btrfs,0,Seagate,0,PASSED (Health: 95%),NVMe Solid-State Storage,True
+SIM-NVM-0196,4002.5,NVMe,NVMe SSD,apfs,0,Samsung,0,PASSED (Health: 99%),NVMe Solid-State Storage,True
+SIM-USB-0254,256.0,USB,USB flash drive,exfat,0,SanDisk,0,Unknown,USB Removable Flash Storage,True
+SIM-LEG-0100,0.0,unknown,unknown,swap,0,LegacyDevice,0,Unknown,Legacy / Unknown Storage Device,True
+SIM-LEG-0074,0.0,unknown,unknown,swap,0,Generic,1,Unknown,Legacy / Unknown Storage Device,True
+SIM-SAT-0207,1999.9,SATA,SATA SSD,ext4,0,Crucial,0,PASSED (Health: 98%),SATA Solid-State Drive,True
+SIM-MEC-0150,11992.2,SATA,HDD,exfat,0,Toshiba,1,GOOD,Mechanical Hard Disk Drive,True
+SIM-USB-0040,32.0,USB,USB flash drive,vfat,0,Transcend,0,Unknown,USB Removable Flash Storage,True
+SIM-SAT-0239,2000.6,SATA,SATA SSD,ext4,0,SanDisk,0,GOOD (Health: 92%),SATA Solid-State Drive,True
+SIM-NVM-0015,500.3,NVMe,NVMe SSD,xfs,0,Western Digital,0,PASSED (Health: 99%),NVMe Solid-State Storage,True
+SIM-NVM-0121,248.9,NVMe,NVMe SSD,ntfs,0,Intel,0,GOOD,NVMe Solid-State Storage,True
+SIM-USB-0111,128.0,USB,USB flash drive,fat32,0,PNY,0,Unknown,USB Removable Flash Storage,True
+SIM-USB-0281,16.0,USB,USB flash drive,vfat,0,Kingston,0,Unknown,USB Removable Flash Storage,True
+SIM-MEC-0106,496.8,SCSI,HDD,ext4,0,Seagate,1,WARNING (Reallocated Sectors),Mechanical Hard Disk Drive,True
+SIM-MEC-0093,4003.0,SATA,HDD,ntfs,0,Toshiba,1,WARNING (Reallocated Sectors),Mechanical Hard Disk Drive,True
+SIM-NVM-0153,997.3,NVMe,NVMe SSD,apfs,0,Western Digital,0,GOOD,NVMe Solid-State Storage,True
+SIM-USB-0180,256.0,USB,USB flash drive,exfat,1,SanDisk,0,Unknown,USB Removable Flash Storage,True
+SIM-USB-0300,256.0,USB,USB flash drive,vfat,1,Transcend,0,Unknown,USB Removable Flash Storage,True
+SIM-SAT-0140,999.9,SATA,SATA SSD,exfat,0,Samsung,0,PASSED,SATA Solid-State Drive,True
+SIM-MEC-0033,12000.7,SATA,HDD,ext4,0,Seagate,1,GOOD,Mechanical Hard Disk Drive,True
+SIM-USB-0069,8.0,USB,USB flash drive,exfat,0,Kingston,0,Unknown,USB Removable Flash Storage,True
+SIM-NVM-0051,2004.0,NVMe,NVMe SSD,ext4,0,Intel,0,PASSED (Health: 99%),NVMe Solid-State Storage,True
+SIM-NVM-0173,1996.1,NVMe,NVMe SSD,apfs,0,Western Digital,0,PASSED (Health: 99%),NVMe Solid-State Storage,True
+SIM-LEG-0110,10.0,unknown,unknown,swap,0,Unknown,0,Unknown,Legacy / Unknown Storage Device,True
+SIM-MEC-0109,1995.9,SATA,HDD,exfat,0,HGST,1,PASSED,Mechanical Hard Disk Drive,True
+SIM-USB-0049,64.0,USB,USB flash drive,vfat,0,Transcend,0,Unknown,USB Removable Flash Storage,True
+SIM-NVM-0092,1995.7,NVMe,NVMe SSD,btrfs,0,Crucial,0,GOOD,NVMe Solid-State Storage,True
+SIM-LEG-0133,40.0,unknown,unknown,unknown,0,Generic,1,Unknown,Legacy / Unknown Storage Device,True
+SIM-USB-0054,128.0,USB,USB flash drive,exfat,0,Lexar,0,Unknown,USB Removable Flash Storage,True
+SIM-MEC-0027,11991.1,SATA,HDD,ntfs,0,HGST,1,GOOD,Mechanical Hard Disk Drive,True
+SIM-USB-0005,16.0,USB,USB flash drive,fat32,0,Lexar,0,Unknown,USB Removable Flash Storage,True
+SIM-USB-0256,32.0,USB,USB flash drive,exfat,0,PNY,0,Unknown,USB Removable Flash Storage,True
+SIM-NVM-0024,2001.0,NVMe,NVMe SSD,btrfs,0,Intel,0,PASSED (Health: 95%),NVMe Solid-State Storage,True
+SIM-MEC-0207,1992.4,SCSI,HDD,ntfs,0,Seagate,1,WARNING (Reallocated Sectors),Mechanical Hard Disk Drive,True
+SIM-NVM-0230,1003.3,NVMe,NVMe SSD,apfs,0,Intel,0,PASSED (Health: 95%),NVMe Solid-State Storage,True
+SIM-USB-0041,128.0,USB,USB flash drive,exfat,0,Lexar,0,Unknown,USB Removable Flash Storage,True
+SIM-LEG-0173,0.0,unknown,unknown,unknown,0,Unknown,0,Unknown,Legacy / Unknown Storage Device,True
+SIM-MEC-0183,500.2,SATA,HDD,ntfs,0,Seagate,1,GOOD,Mechanical Hard Disk Drive,True
+SIM-NVM-0187,3999.6,NVMe,NVMe SSD,btrfs,0,Western Digital,0,PASSED (Health: 99%),NVMe Solid-State Storage,True
+SIM-MEC-0297,8009.9,SCSI,HDD,ext4,0,Western Digital,1,PASSED,Mechanical Hard Disk Drive,True
+SIM-USB-0091,32.0,USB,USB flash drive,vfat,1,Lexar,0,Unknown,USB Removable Flash Storage,True
+SIM-LEG-0219,0.0,unknown,unknown,swap,0,LegacyDevice,1,Unknown,Legacy / Unknown Storage Device,True
+SIM-LEG-0120,80.0,unknown,unknown,swap,0,Unknown,1,Unknown,Legacy / Unknown Storage Device,True
+SIM-NVM-0289,2000.3,NVMe,NVMe SSD,btrfs,0,Seagate,0,PASSED (Health: 99%),NVMe Solid-State Storage,True
+SIM-LEG-0252,0.0,unknown,unknown,unknown,0,Unknown,1,Unknown,Legacy / Unknown Storage Device,True
+SIM-MEC-0008,2006.6,SCSI,HDD,exfat,0,Western Digital,1,WARNING (Reallocated Sectors),Mechanical Hard Disk Drive,True
+SIM-USB-0023,256.0,USB,USB flash drive,vfat,0,SanDisk,0,Unknown,USB Removable Flash Storage,True
+SIM-NVM-0178,1001.0,NVMe,NVMe SSD,ntfs,0,Samsung,0,PASSED (Health: 99%),NVMe Solid-State Storage,True
+SIM-LEG-0088,10.0,unknown,unknown,swap,0,LegacyDevice,0,Unknown,Legacy / Unknown Storage Device,True
+SIM-LEG-0190,10.0,unknown,unknown,swap,0,LegacyDevice,0,Unknown,Legacy / Unknown Storage Device,True
+SIM-SAT-0190,998.5,SATA,SATA SSD,ext4,0,Samsung,0,PASSED,SATA Solid-State Drive,True
+SIM-USB-0124,32.0,USB,USB flash drive,fat32,0,Lexar,0,Unknown,USB Removable Flash Storage,True
+SIM-SAT-0028,1998.4,SATA,SATA SSD,exfat,0,Kingston,0,GOOD (Health: 92%),SATA Solid-State Drive,True
+SIM-USB-0039,128.0,USB,USB flash drive,fat32,0,PNY,0,Unknown,USB Removable Flash Storage,True
+SIM-MEC-0103,4005.8,SATA,HDD,ntfs,0,HGST,1,PASSED,Mechanical Hard Disk Drive,True
+SIM-LEG-0050,10.0,unknown,unknown,swap,0,Generic,0,Unknown,Legacy / Unknown Storage Device,True
+SIM-NVM-0134,1999.0,NVMe,NVMe SSD,ext4,0,Western Digital,0,GOOD,NVMe Solid-State Storage,True
+SIM-MEC-0065,2006.5,SATA,HDD,ntfs,0,Toshiba,1,PASSED,Mechanical Hard Disk Drive,True
+SIM-USB-0077,16.0,USB,USB flash drive,fat32,0,SanDisk,0,Unknown,USB Removable Flash Storage,True
+SIM-NVM-0256,504.5,NVMe,NVMe SSD,apfs,0,Seagate,0,PASSED (Health: 99%),NVMe Solid-State Storage,True
+SIM-NVM-0162,249.0,NVMe,NVMe SSD,ext4,0,Seagate,0,PASSED (Health: 99%),NVMe Solid-State Storage,True
+SIM-NVM-0114,246.4,NVMe,NVMe SSD,ntfs,0,Intel,0,PASSED (Health: 99%),NVMe Solid-State Storage,True
+SIM-NVM-0085,499.0,NVMe,NVMe SSD,apfs,0,Samsung,0,PASSED (Health: 95%),NVMe Solid-State Storage,True
+SIM-LEG-0200,0.0,unknown,unknown,raw,0,Unknown,1,Unknown,Legacy / Unknown Storage Device,True
+SIM-USB-0204,64.0,USB,USB flash drive,vfat,0,Kingston,0,Unknown,USB Removable Flash Storage,True
+SIM-USB-0237,128.0,USB,USB flash drive,vfat,0,Transcend,0,Unknown,USB Removable Flash Storage,True
+SIM-LEG-0017,40.0,unknown,unknown,swap,0,Generic,0,Unknown,Legacy / Unknown Storage Device,True
+SIM-LEG-0082,0.0,unknown,unknown,swap,0,LegacyDevice,1,Unknown,Legacy / Unknown Storage Device,True
+SIM-USB-0270,64.0,USB,USB flash drive,fat32,0,Lexar,0,Unknown,USB Removable Flash Storage,True
+SIM-NVM-0004,500.1,NVMe,NVMe SSD,ntfs,0,Seagate,0,PASSED (Health: 99%),NVMe Solid-State Storage,True
+SIM-MEC-0300,3997.7,SATA,HDD,exfat,0,Western Digital,1,PASSED,Mechanical Hard Disk Drive,True
+SIM-USB-0266,256.0,USB,USB flash drive,vfat,0,Lexar,0,Unknown,USB Removable Flash Storage,True
+SIM-LEG-0293,10.0,unknown,unknown,unknown,0,Unknown,1,Unknown,Legacy / Unknown Storage Device,True
+SIM-MEC-0046,1008.6,SATA,HDD,ntfs,0,HGST,1,WARNING (Reallocated Sectors),Mechanical Hard Disk Drive,True
+SIM-NVM-0189,497.7,NVMe,NVMe SSD,xfs,0,Crucial,0,PASSED (Health: 99%),NVMe Solid-State Storage,True
+SIM-LEG-0105,80.0,unknown,unknown,raw,0,LegacyDevice,1,Unknown,Legacy / Unknown Storage Device,True
+SIM-USB-0186,16.0,USB,USB flash drive,vfat,1,Kingston,0,Unknown,USB Removable Flash Storage,True
+SIM-NVM-0054,997.2,NVMe,NVMe SSD,btrfs,0,Seagate,0,PASSED (Health: 99%),NVMe Solid-State Storage,True
+SIM-USB-0015,8.0,USB,USB flash drive,fat32,0,Lexar,0,Unknown,USB Removable Flash Storage,True
+SIM-MEC-0112,993.4,SCSI,HDD,ntfs,0,HGST,1,PASSED,Mechanical Hard Disk Drive,True
+SIM-USB-0086,256.0,USB,USB flash drive,exfat,0,Transcend,0,Unknown,USB Removable Flash Storage,True
+SIM-LEG-0274,0.0,unknown,unknown,raw,0,Unknown,0,Unknown,Legacy / Unknown Storage Device,True
+SIM-LEG-0108,10.0,unknown,unknown,raw,0,Generic,1,Unknown,Legacy / Unknown Storage Device,True
+SIM-MEC-0147,4007.0,SCSI,HDD,ext4,0,Western Digital,1,GOOD,Mechanical Hard Disk Drive,True
+SIM-MEC-0280,1007.0,SATA,HDD,ext4,0,Western Digital,1,WARNING (Reallocated Sectors),Mechanical Hard Disk Drive,True
+SIM-SAT-0131,998.9,SATA,SATA SSD,exfat,0,ADATA,0,GOOD (Health: 92%),SATA Solid-State Drive,True
+SIM-SAT-0061,1000.6,SATA,SATA SSD,exfat,0,ADATA,0,PASSED,SATA Solid-State Drive,True
+SIM-USB-0209,16.0,USB,USB flash drive,vfat,1,PNY,0,Unknown,USB Removable Flash Storage,True
+SIM-LEG-0071,80.0,unknown,unknown,raw,0,Generic,1,Unknown,Legacy / Unknown Storage Device,True
+SIM-NVM-0268,3995.6,NVMe,NVMe SSD,apfs,0,Seagate,0,GOOD,NVMe Solid-State Storage,True
+SIM-MEC-0116,1006.7,SATA,HDD,ntfs,0,Seagate,1,PASSED,Mechanical Hard Disk Drive,True
+SIM-MEC-0179,503.1,SATA,HDD,ext4,0,Seagate,1,PASSED,Mechanical Hard Disk Drive,True
+SIM-NVM-0103,4003.5,NVMe,NVMe SSD,xfs,0,Intel,0,PASSED (Health: 99%),NVMe Solid-State Storage,True
+SIM-LEG-0103,40.0,unknown,unknown,unknown,0,Generic,0,Unknown,Legacy / Unknown Storage Device,True
+SIM-LEG-0259,80.0,unknown,unknown,unknown,0,LegacyDevice,1,Unknown,Legacy / Unknown Storage Device,True
+SIM-SAT-0041,121.7,SATA,SATA SSD,ext4,0,Samsung,0,PASSED,SATA Solid-State Drive,True
+SIM-USB-0030,128.0,USB,USB flash drive,vfat,0,PNY,0,Unknown,USB Removable Flash Storage,True
+SIM-USB-0028,32.0,USB,USB flash drive,vfat,0,Transcend,0,Unknown,USB Removable Flash Storage,True
+SIM-SAT-0183,502.3,SATA,SATA SSD,ntfs,0,ADATA,0,PASSED (Health: 98%),SATA Solid-State Drive,True
+SIM-SAT-0204,2002.0,SATA,SATA SSD,exfat,0,ADATA,0,GOOD (Health: 92%),SATA Solid-State Drive,True
+SIM-NVM-0083,253.6,NVMe,NVMe SSD,xfs,0,Western Digital,0,PASSED (Health: 99%),NVMe Solid-State Storage,True
+SIM-LEG-0134,0.0,unknown,unknown,swap,0,LegacyDevice,0,Unknown,Legacy / Unknown Storage Device,True
+SIM-NVM-0035,3999.2,NVMe,NVMe SSD,ntfs,0,Seagate,0,PASSED (Health: 99%),NVMe Solid-State Storage,True
+SIM-USB-0175,16.0,USB,USB flash drive,vfat,0,Kingston,0,Unknown,USB Removable Flash Storage,True
+SIM-MEC-0291,997.2,SATA,HDD,ext4,0,Western Digital,1,WARNING (Reallocated Sectors),Mechanical Hard Disk Drive,True
+SIM-LEG-0191,10.0,unknown,unknown,unknown,0,Generic,1,Unknown,Legacy / Unknown Storage Device,True
+SIM-MEC-0047,1995.0,SCSI,HDD,exfat,0,Seagate,1,GOOD,Mechanical Hard Disk Drive,True
+SIM-SAT-0150,240.7,SATA,SATA SSD,ext3,0,SanDisk,0,PASSED (Health: 98%),SATA Solid-State Drive,True
+SIM-USB-0025,128.0,USB,USB flash drive,exfat,0,Kingston,0,Unknown,USB Removable Flash Storage,True
+SIM-LEG-0044,10.0,unknown,unknown,swap,0,Unknown,1,Unknown,Legacy / Unknown Storage Device,True
+SIM-SAT-0005,499.8,SATA,SATA SSD,exfat,0,Crucial,0,PASSED,SATA Solid-State Drive,True
+SIM-LEG-0234,0.0,unknown,unknown,unknown,0,Unknown,1,Unknown,Legacy / Unknown Storage Device,True
+SIM-MEC-0175,1009.0,SCSI,HDD,ntfs,0,Western Digital,1,PASSED,Mechanical Hard Disk Drive,True
+SIM-MEC-0253,491.5,SATA,HDD,exfat,0,Seagate,1,GOOD,Mechanical Hard Disk Drive,True
+SIM-SAT-0009,1997.9,SATA,SATA SSD,ext4,0,SanDisk,0,PASSED,SATA Solid-State Drive,True
+SIM-NVM-0262,2000.1,NVMe,NVMe SSD,ext4,0,Samsung,0,PASSED (Health: 95%),NVMe Solid-State Storage,True
+SIM-LEG-0079,0.0,unknown,unknown,raw,0,Generic,1,Unknown,Legacy / Unknown Storage Device,True
+SIM-LEG-0278,80.0,unknown,unknown,unknown,0,Generic,0,Unknown,Legacy / Unknown Storage Device,True
+SIM-SAT-0098,502.2,SATA,SATA SSD,ext3,0,Samsung,0,GOOD (Health: 92%),SATA Solid-State Drive,True
+SIM-SAT-0154,2001.3,SATA,SATA SSD,exfat,0,Samsung,0,PASSED,SATA Solid-State Drive,True
+SIM-LEG-0096,80.0,unknown,unknown,swap,0,Generic,1,Unknown,Legacy / Unknown Storage Device,True
+SIM-SAT-0248,498.9,SATA,SATA SSD,ext3,0,Kingston,0,PASSED (Health: 98%),SATA Solid-State Drive,True
+SIM-NVM-0125,998.8,NVMe,NVMe SSD,apfs,0,Intel,0,PASSED (Health: 99%),NVMe Solid-State Storage,True
+SIM-USB-0156,256.0,USB,USB flash drive,vfat,0,PNY,0,Unknown,USB Removable Flash Storage,True
+SIM-USB-0284,64.0,USB,USB flash drive,fat32,1,SanDisk,0,Unknown,USB Removable Flash Storage,True
+SIM-MEC-0118,506.8,SCSI,HDD,exfat,0,HGST,1,WARNING (Reallocated Sectors),Mechanical Hard Disk Drive,True
+SIM-LEG-0170,80.0,unknown,unknown,swap,0,Unknown,0,Unknown,Legacy / Unknown Storage Device,True
+SIM-LEG-0124,0.0,unknown,unknown,unknown,0,LegacyDevice,1,Unknown,Legacy / Unknown Storage Device,True
+SIM-SAT-0094,2000.8,SATA,SATA SSD,exfat,0,ADATA,0,GOOD (Health: 92%),SATA Solid-State Drive,True
+SIM-SAT-0266,498.9,SATA,SATA SSD,ext3,0,Kingston,0,GOOD (Health: 92%),SATA Solid-State Drive,True
+SIM-NVM-0260,246.3,NVMe,NVMe SSD,btrfs,0,Seagate,0,GOOD,NVMe Solid-State Storage,True
+SIM-NVM-0246,501.4,NVMe,NVMe SSD,ext4,0,Samsung,0,GOOD,NVMe Solid-State Storage,True
+SIM-MEC-0275,12007.7,SATA,HDD,ntfs,0,Seagate,1,WARNING (Reallocated Sectors),Mechanical Hard Disk Drive,True
+SIM-MEC-0108,1994.1,SATA,HDD,exfat,0,Toshiba,1,GOOD,Mechanical Hard Disk Drive,True
+SIM-LEG-0294,80.0,unknown,unknown,raw,0,Unknown,1,Unknown,Legacy / Unknown Storage Device,True
+SIM-MEC-0079,11997.2,SCSI,HDD,ext4,0,Toshiba,1,GOOD,Mechanical Hard Disk Drive,True
+SIM-LEG-0268,40.0,unknown,unknown,unknown,0,Generic,1,Unknown,Legacy / Unknown Storage Device,True
+SIM-LEG-0155,0.0,unknown,unknown,raw,0,Unknown,0,Unknown,Legacy / Unknown Storage Device,True
+SIM-USB-0207,128.0,USB,USB flash drive,vfat,1,PNY,0,Unknown,USB Removable Flash Storage,True
+SIM-USB-0146,8.0,USB,USB flash drive,fat32,0,Lexar,0,Unknown,USB Removable Flash Storage,True
+SIM-LEG-0067,40.0,unknown,unknown,raw,0,LegacyDevice,1,Unknown,Legacy / Unknown Storage Device,True
+SIM-LEG-0209,0.0,unknown,unknown,swap,0,Unknown,0,Unknown,Legacy / Unknown Storage Device,True
+SIM-SAT-0077,501.3,SATA,SATA SSD,exfat,0,ADATA,0,PASSED (Health: 98%),SATA Solid-State Drive,True
+SIM-MEC-0133,4005.5,SCSI,HDD,exfat,0,HGST,1,GOOD,Mechanical Hard Disk Drive,True
+SIM-MEC-0218,11991.0,SCSI,HDD,exfat,0,HGST,1,WARNING (Reallocated Sectors),Mechanical Hard Disk Drive,True
+SIM-SAT-0072,498.5,SATA,SATA SSD,ntfs,0,Crucial,0,PASSED,SATA Solid-State Drive,True
+SIM-NVM-0149,2002.9,NVMe,NVMe SSD,ntfs,0,Crucial,0,PASSED (Health: 99%),NVMe Solid-State Storage,True
+SIM-MEC-0204,3996.4,SCSI,HDD,exfat,0,Seagate,1,GOOD,Mechanical Hard Disk Drive,True
+SIM-MEC-0295,991.1,SCSI,HDD,exfat,0,HGST,1,PASSED,Mechanical Hard Disk Drive,True
+SIM-NVM-0253,246.7,NVMe,NVMe SSD,xfs,0,Western Digital,0,PASSED (Health: 99%),NVMe Solid-State Storage,True
+SIM-MEC-0100,995.0,SATA,HDD,ntfs,0,Toshiba,1,GOOD,Mechanical Hard Disk Drive,True
+SIM-LEG-0197,10.0,unknown,unknown,unknown,0,LegacyDevice,1,Unknown,Legacy / Unknown Storage Device,True
+SIM-MEC-0238,7992.4,SATA,HDD,exfat,0,Toshiba,1,GOOD,Mechanical Hard Disk Drive,True
+SIM-LEG-0201,10.0,unknown,unknown,unknown,0,Unknown,0,Unknown,Legacy / Unknown Storage Device,True
+SIM-SAT-0025,238.0,SATA,SATA SSD,ntfs,0,ADATA,0,PASSED (Health: 98%),SATA Solid-State Drive,True
+SIM-USB-0170,32.0,USB,USB flash drive,exfat,0,PNY,0,Unknown,USB Removable Flash Storage,True
+SIM-MEC-0117,11996.9,SCSI,HDD,exfat,0,Western Digital,1,WARNING (Reallocated Sectors),Mechanical Hard Disk Drive,True
+SIM-SAT-0084,119.7,SATA,SATA SSD,exfat,0,ADATA,0,PASSED (Health: 98%),SATA Solid-State Drive,True
+SIM-LEG-0153,10.0,unknown,unknown,raw,0,LegacyDevice,0,Unknown,Legacy / Unknown Storage Device,True
+SIM-SAT-0203,497.9,SATA,SATA SSD,ext3,0,Kingston,0,GOOD (Health: 92%),SATA Solid-State Drive,True
+SIM-LEG-0042,40.0,unknown,unknown,unknown,0,Unknown,1,Unknown,Legacy / Unknown Storage Device,True
+SIM-MEC-0004,12005.9,SATA,HDD,exfat,0,Toshiba,1,GOOD,Mechanical Hard Disk Drive,True
+SIM-NVM-0261,998.8,NVMe,NVMe SSD,apfs,0,Seagate,0,GOOD,NVMe Solid-State Storage,True
+SIM-SAT-0119,1001.9,SATA,SATA SSD,ext4,0,Samsung,0,GOOD (Health: 92%),SATA Solid-State Drive,True
+SIM-SAT-0151,1999.0,SATA,SATA SSD,ntfs,0,Crucial,0,GOOD (Health: 92%),SATA Solid-State Drive,True
+SIM-NVM-0282,1999.9,NVMe,NVMe SSD,apfs,0,Intel,0,PASSED (Health: 95%),NVMe Solid-State Storage,True
+SIM-LEG-0148,0.0,unknown,unknown,swap,0,LegacyDevice,0,Unknown,Legacy / Unknown Storage Device,True
+SIM-LEG-0258,80.0,unknown,unknown,unknown,0,LegacyDevice,0,Unknown,Legacy / Unknown Storage Device,True
+SIM-NVM-0110,3999.5,NVMe,NVMe SSD,xfs,0,Intel,0,PASSED (Health: 99%),NVMe Solid-State Storage,True
+SIM-NVM-0148,2000.6,NVMe,NVMe SSD,xfs,0,Intel,0,PASSED (Health: 99%),NVMe Solid-State Storage,True
+SIM-NVM-0224,2003.3,NVMe,NVMe SSD,btrfs,0,Western Digital,0,PASSED (Health: 95%),NVMe Solid-State Storage,True
+SIM-SAT-0134,502.7,SATA,SATA SSD,ext3,0,Samsung,0,PASSED,SATA Solid-State Drive,True
+SIM-USB-0031,16.0,USB,USB flash drive,vfat,1,Lexar,0,Unknown,USB Removable Flash Storage,True
+SIM-MEC-0162,507.3,SCSI,HDD,ext4,0,Toshiba,1,WARNING (Reallocated Sectors),Mechanical Hard Disk Drive,True
+SIM-MEC-0167,8005.3,SCSI,HDD,exfat,0,Western Digital,1,PASSED,Mechanical Hard Disk Drive,True
+SIM-MEC-0226,12009.5,SATA,HDD,exfat,0,Toshiba,1,WARNING (Reallocated Sectors),Mechanical Hard Disk Drive,True
+SIM-LEG-0296,40.0,unknown,unknown,raw,0,Generic,1,Unknown,Legacy / Unknown Storage Device,True
+SIM-MEC-0155,12009.9,SATA,HDD,exfat,0,Western Digital,1,GOOD,Mechanical Hard Disk Drive,True
+SIM-SAT-0299,498.7,SATA,SATA SSD,ext4,0,ADATA,0,GOOD (Health: 92%),SATA Solid-State Drive,True
+SIM-SAT-0038,237.2,SATA,SATA SSD,ext3,0,Kingston,0,GOOD (Health: 92%),SATA Solid-State Drive,True
+SIM-USB-0258,128.0,USB,USB flash drive,vfat,0,Kingston,0,Unknown,USB Removable Flash Storage,True
+SIM-MEC-0227,505.2,SCSI,HDD,exfat,0,HGST,1,WARNING (Reallocated Sectors),Mechanical Hard Disk Drive,True
+SIM-MEC-0192,1003.3,SATA,HDD,ext4,0,Toshiba,1,GOOD,Mechanical Hard Disk Drive,True
+SIM-LEG-0156,0.0,unknown,unknown,raw,0,LegacyDevice,0,Unknown,Legacy / Unknown Storage Device,True
+SIM-LEG-0207,40.0,unknown,unknown,unknown,0,Generic,0,Unknown,Legacy / Unknown Storage Device,True
+SIM-USB-0217,256.0,USB,USB flash drive,vfat,0,Kingston,0,Unknown,USB Removable Flash Storage,True
+SIM-MEC-0290,500.3,SCSI,HDD,ntfs,0,Western Digital,1,PASSED,Mechanical Hard Disk Drive,True
+SIM-SAT-0209,997.8,SATA,SATA SSD,ext4,0,Kingston,0,PASSED (Health: 98%),SATA Solid-State Drive,True
+SIM-USB-0089,128.0,USB,USB flash drive,fat32,0,PNY,0,Unknown,USB Removable Flash Storage,True
+SIM-LEG-0208,40.0,unknown,unknown,unknown,0,Generic,0,Unknown,Legacy / Unknown Storage Device,True
+SIM-MEC-0194,498.0,SCSI,HDD,exfat,0,HGST,1,GOOD,Mechanical Hard Disk Drive,True
+SIM-SAT-0295,238.3,SATA,SATA SSD,exfat,0,ADATA,0,PASSED (Health: 98%),SATA Solid-State Drive,True
+SIM-LEG-0231,10.0,unknown,unknown,swap,0,Unknown,0,Unknown,Legacy / Unknown Storage Device,True
+SIM-MEC-0081,1991.2,SCSI,HDD,exfat,0,Toshiba,1,WARNING (Reallocated Sectors),Mechanical Hard Disk Drive,True
+SIM-USB-0052,8.0,USB,USB flash drive,exfat,0,Kingston,0,Unknown,USB Removable Flash Storage,True
+SIM-NVM-0124,1996.4,NVMe,NVMe SSD,ext4,0,Western Digital,0,PASSED (Health: 95%),NVMe Solid-State Storage,True
+SIM-SAT-0213,117.1,SATA,SATA SSD,exfat,0,Samsung,0,PASSED (Health: 98%),SATA Solid-State Drive,True
+SIM-USB-0289,64.0,USB,USB flash drive,exfat,0,Kingston,0,Unknown,USB Removable Flash Storage,True
+SIM-SAT-0285,1997.3,SATA,SATA SSD,ext3,0,Crucial,0,GOOD (Health: 92%),SATA Solid-State Drive,True
+SIM-USB-0193,64.0,USB,USB flash drive,fat32,0,Transcend,0,Unknown,USB Removable Flash Storage,True
+SIM-USB-0021,128.0,USB,USB flash drive,fat32,0,Lexar,0,Unknown,USB Removable Flash Storage,True
+SIM-NVM-0144,1998.4,NVMe,NVMe SSD,ntfs,0,Crucial,0,PASSED (Health: 95%),NVMe Solid-State Storage,True
+SIM-LEG-0021,10.0,unknown,unknown,raw,0,LegacyDevice,0,Unknown,Legacy / Unknown Storage Device,True
+SIM-MEC-0142,12006.6,SATA,HDD,ext4,0,Seagate,1,GOOD,Mechanical Hard Disk Drive,True
+SIM-LEG-0162,10.0,unknown,unknown,unknown,0,LegacyDevice,0,Unknown,Legacy / Unknown Storage Device,True
+SIM-SAT-0107,500.2,SATA,SATA SSD,ntfs,0,SanDisk,0,PASSED,SATA Solid-State Drive,True
+SIM-USB-0183,8.0,USB,USB flash drive,vfat,0,PNY,0,Unknown,USB Removable Flash Storage,True
+SIM-MEC-0074,497.7,SCSI,HDD,ntfs,0,Toshiba,1,PASSED,Mechanical Hard Disk Drive,True
+SIM-LEG-0186,80.0,unknown,unknown,swap,0,Generic,0,Unknown,Legacy / Unknown Storage Device,True
+SIM-SAT-0073,1000.1,SATA,SATA SSD,exfat,0,Crucial,0,PASSED (Health: 98%),SATA Solid-State Drive,True
+SIM-SAT-0117,2001.4,SATA,SATA SSD,exfat,0,ADATA,0,GOOD (Health: 92%),SATA Solid-State Drive,True
+SIM-USB-0035,256.0,USB,USB flash drive,vfat,0,Kingston,0,Unknown,USB Removable Flash Storage,True
+SIM-SAT-0006,497.5,SATA,SATA SSD,ext3,0,ADATA,0,PASSED,SATA Solid-State Drive,True
+SIM-LEG-0143,80.0,unknown,unknown,raw,0,Generic,1,Unknown,Legacy / Unknown Storage Device,True
+SIM-SAT-0022,243.0,SATA,SATA SSD,exfat,0,Crucial,0,PASSED,SATA Solid-State Drive,True
+SIM-NVM-0086,1001.4,NVMe,NVMe SSD,apfs,0,Seagate,0,PASSED (Health: 95%),NVMe Solid-State Storage,True
+SIM-USB-0037,64.0,USB,USB flash drive,vfat,1,PNY,0,Unknown,USB Removable Flash Storage,True
+SIM-NVM-0057,3995.8,NVMe,NVMe SSD,btrfs,0,Samsung,0,PASSED (Health: 99%),NVMe Solid-State Storage,True
+SIM-NVM-0021,1002.5,NVMe,NVMe SSD,xfs,0,Seagate,0,PASSED (Health: 95%),NVMe Solid-State Storage,True
+SIM-USB-0192,256.0,USB,USB flash drive,fat32,0,PNY,0,Unknown,USB Removable Flash Storage,True
+SIM-USB-0009,256.0,USB,USB flash drive,vfat,0,Lexar,0,Unknown,USB Removable Flash Storage,True
+SIM-LEG-0238,10.0,unknown,unknown,swap,0,LegacyDevice,0,Unknown,Legacy / Unknown Storage Device,True
+SIM-NVM-0044,251.6,NVMe,NVMe SSD,xfs,0,Intel,0,PASSED (Health: 95%),NVMe Solid-State Storage,True
+SIM-MEC-0273,2005.5,SCSI,HDD,ntfs,0,Seagate,1,WARNING (Reallocated Sectors),Mechanical Hard Disk Drive,True
+SIM-MEC-0060,1995.2,SCSI,HDD,ext4,0,Toshiba,1,GOOD,Mechanical Hard Disk Drive,True
+SIM-NVM-0181,2004.2,NVMe,NVMe SSD,xfs,0,Seagate,0,PASSED (Health: 99%),NVMe Solid-State Storage,True
+SIM-SAT-0264,503.0,SATA,SATA SSD,exfat,0,Crucial,0,GOOD (Health: 92%),SATA Solid-State Drive,True
+SIM-MEC-0075,995.5,SCSI,HDD,exfat,0,Seagate,1,PASSED,Mechanical Hard Disk Drive,True
+SIM-LEG-0161,0.0,unknown,unknown,swap,0,Generic,0,Unknown,Legacy / Unknown Storage Device,True
+SIM-MEC-0223,12007.7,SCSI,HDD,exfat,0,Toshiba,1,WARNING (Reallocated Sectors),Mechanical Hard Disk Drive,True
+SIM-USB-0278,64.0,USB,USB flash drive,vfat,1,Lexar,0,Unknown,USB Removable Flash Storage,True
+SIM-NVM-0265,248.1,NVMe,NVMe SSD,apfs,0,Crucial,0,PASSED (Health: 95%),NVMe Solid-State Storage,True
+SIM-NVM-0030,4004.5,NVMe,NVMe SSD,btrfs,0,Samsung,0,GOOD,NVMe Solid-State Storage,True
+SIM-USB-0243,128.0,USB,USB flash drive,vfat,0,Transcend,0,Unknown,USB Removable Flash Storage,True
+SIM-USB-0113,256.0,USB,USB flash drive,exfat,0,Transcend,0,Unknown,USB Removable Flash Storage,True
+SIM-NVM-0164,496.2,NVMe,NVMe SSD,btrfs,0,Seagate,0,PASSED (Health: 95%),NVMe Solid-State Storage,True
+SIM-NVM-0207,249.7,NVMe,NVMe SSD,btrfs,0,Crucial,0,PASSED (Health: 95%),NVMe Solid-State Storage,True
+SIM-NVM-0038,995.2,NVMe,NVMe SSD,btrfs,0,Western Digital,0,GOOD,NVMe Solid-State Storage,True
+SIM-MEC-0063,3992.4,SCSI,HDD,ext4,0,HGST,1,PASSED,Mechanical Hard Disk Drive,True
+SIM-SAT-0133,1001.9,SATA,SATA SSD,ext4,0,Samsung,0,PASSED,SATA Solid-State Drive,True
+SIM-LEG-0125,40.0,unknown,unknown,raw,0,Generic,0,Unknown,Legacy / Unknown Storage Device,True
+SIM-SAT-0274,238.7,SATA,SATA SSD,ext4,0,Crucial,0,PASSED (Health: 98%),SATA Solid-State Drive,True
+SIM-SAT-0198,2000.9,SATA,SATA SSD,exfat,0,Samsung,0,GOOD (Health: 92%),SATA Solid-State Drive,True
+SIM-SAT-0176,497.9,SATA,SATA SSD,ext4,0,Crucial,0,PASSED,SATA Solid-State Drive,True
+SIM-SAT-0018,2001.3,SATA,SATA SSD,ext3,0,Samsung,0,PASSED,SATA Solid-State Drive,True
+SIM-MEC-0248,7998.9,SATA,HDD,ext4,0,Western Digital,1,GOOD,Mechanical Hard Disk Drive,True
+SIM-MEC-0217,4003.2,SATA,HDD,exfat,0,Seagate,1,GOOD,Mechanical Hard Disk Drive,True
+SIM-LEG-0047,80.0,unknown,unknown,raw,0,Generic,0,Unknown,Legacy / Unknown Storage Device,True
+SIM-LEG-0043,40.0,unknown,unknown,raw,0,Generic,0,Unknown,Legacy / Unknown Storage Device,True
+SIM-LEG-0202,80.0,unknown,unknown,unknown,0,Unknown,0,Unknown,Legacy / Unknown Storage Device,True
+SIM-NVM-0154,252.4,NVMe,NVMe SSD,ntfs,0,Western Digital,0,GOOD,NVMe Solid-State Storage,True
+SIM-NVM-0117,4004.5,NVMe,NVMe SSD,xfs,0,Seagate,0,PASSED (Health: 99%),NVMe Solid-State Storage,True
+SIM-USB-0280,64.0,USB,USB flash drive,exfat,0,Transcend,0,Unknown,USB Removable Flash Storage,True
+SIM-SAT-0116,502.6,SATA,SATA SSD,ext3,0,Kingston,0,GOOD (Health: 92%),SATA Solid-State Drive,True
+SIM-NVM-0242,2001.2,NVMe,NVMe SSD,apfs,0,Samsung,0,PASSED (Health: 95%),NVMe Solid-State Storage,True
+SIM-MEC-0016,1000.4,SCSI,HDD,exfat,0,Seagate,1,PASSED,Mechanical Hard Disk Drive,True
+SIM-USB-0223,32.0,USB,USB flash drive,fat32,0,Lexar,0,Unknown,USB Removable Flash Storage,True
+SIM-USB-0182,256.0,USB,USB flash drive,fat32,1,Transcend,0,Unknown,USB Removable Flash Storage,True
+SIM-NVM-0165,3997.3,NVMe,NVMe SSD,xfs,0,Intel,0,GOOD,NVMe Solid-State Storage,True
+SIM-MEC-0062,493.1,SATA,HDD,ext4,0,HGST,1,GOOD,Mechanical Hard Disk Drive,True
+SIM-LEG-0177,40.0,unknown,unknown,unknown,0,LegacyDevice,1,Unknown,Legacy / Unknown Storage Device,True
+SIM-USB-0070,128.0,USB,USB flash drive,exfat,0,Transcend,0,Unknown,USB Removable Flash Storage,True
+SIM-NVM-0274,4001.7,NVMe,NVMe SSD,btrfs,0,Samsung,0,GOOD,NVMe Solid-State Storage,True
+SIM-SAT-0123,241.9,SATA,SATA SSD,ext4,0,Crucial,0,PASSED,SATA Solid-State Drive,True
+SIM-MEC-0267,12001.6,SCSI,HDD,exfat,0,Western Digital,1,GOOD,Mechanical Hard Disk Drive,True
+SIM-USB-0276,256.0,USB,USB flash drive,fat32,1,Kingston,0,Unknown,USB Removable Flash Storage,True
+SIM-MEC-0050,1991.7,SCSI,HDD,ntfs,0,Toshiba,1,PASSED,Mechanical Hard Disk Drive,True
+SIM-NVM-0066,498.7,NVMe,NVMe SSD,btrfs,0,Intel,0,PASSED (Health: 99%),NVMe Solid-State Storage,True
+SIM-USB-0034,256.0,USB,USB flash drive,vfat,0,Transcend,0,Unknown,USB Removable Flash Storage,True
+SIM-MEC-0251,1000.8,SCSI,HDD,exfat,0,Seagate,1,WARNING (Reallocated Sectors),Mechanical Hard Disk Drive,True
+SIM-MEC-0281,993.6,SATA,HDD,ext4,0,HGST,1,WARNING (Reallocated Sectors),Mechanical Hard Disk Drive,True
+SIM-SAT-0027,1998.7,SATA,SATA SSD,ntfs,0,SanDisk,0,PASSED (Health: 98%),SATA Solid-State Drive,True
+SIM-LEG-0063,0.0,unknown,unknown,swap,0,LegacyDevice,0,Unknown,Legacy / Unknown Storage Device,True
+SIM-SAT-0146,1002.9,SATA,SATA SSD,ext3,0,ADATA,0,PASSED (Health: 98%),SATA Solid-State Drive,True
+SIM-USB-0132,32.0,USB,USB flash drive,fat32,0,Lexar,0,Unknown,USB Removable Flash Storage,True
+SIM-USB-0097,256.0,USB,USB flash drive,exfat,1,Transcend,0,Unknown,USB Removable Flash Storage,True
+SIM-LEG-0229,80.0,unknown,unknown,unknown,0,Generic,1,Unknown,Legacy / Unknown Storage Device,True
+SIM-MEC-0102,3999.9,SCSI,HDD,ntfs,0,HGST,1,GOOD,Mechanical Hard Disk Drive,True
+SIM-LEG-0179,0.0,unknown,unknown,raw,0,Unknown,0,Unknown,Legacy / Unknown Storage Device,True
+SIM-LEG-0123,0.0,unknown,unknown,swap,0,Generic,0,Unknown,Legacy / Unknown Storage Device,True
+SIM-NVM-0247,997.4,NVMe,NVMe SSD,ntfs,0,Seagate,0,PASSED (Health: 99%),NVMe Solid-State Storage,True
+SIM-NVM-0152,998.5,NVMe,NVMe SSD,apfs,0,Crucial,0,PASSED (Health: 95%),NVMe Solid-State Storage,True
+SIM-SAT-0174,122.9,SATA,SATA SSD,ext3,0,ADATA,0,GOOD (Health: 92%),SATA Solid-State Drive,True
+SIM-SAT-0074,501.2,SATA,SATA SSD,exfat,0,ADATA,0,PASSED,SATA Solid-State Drive,True
+SIM-NVM-0206,1995.2,NVMe,NVMe SSD,ntfs,0,Intel,0,PASSED (Health: 99%),NVMe Solid-State Storage,True
+SIM-SAT-0235,499.2,SATA,SATA SSD,exfat,0,Crucial,0,PASSED,SATA Solid-State Drive,True
+SIM-NVM-0062,999.0,NVMe,NVMe SSD,xfs,0,Crucial,0,GOOD,NVMe Solid-State Storage,True
+SIM-MEC-0042,12009.5,SATA,HDD,exfat,0,HGST,1,GOOD,Mechanical Hard Disk Drive,True
+SIM-LEG-0048,40.0,unknown,unknown,raw,0,LegacyDevice,0,Unknown,Legacy / Unknown Storage Device,True
+SIM-SAT-0280,497.7,SATA,SATA SSD,ntfs,0,Crucial,0,GOOD (Health: 92%),SATA Solid-State Drive,True
+SIM-LEG-0041,40.0,unknown,unknown,swap,0,Unknown,0,Unknown,Legacy / Unknown Storage Device,True
+SIM-USB-0029,128.0,USB,USB flash drive,exfat,0,Lexar,0,Unknown,USB Removable Flash Storage,True
+SIM-MEC-0188,505.6,SATA,HDD,ext4,0,Seagate,1,WARNING (Reallocated Sectors),Mechanical Hard Disk Drive,True
+SIM-MEC-0274,12002.1,SCSI,HDD,ext4,0,Western Digital,1,PASSED,Mechanical Hard Disk Drive,True
+SIM-LEG-0091,80.0,unknown,unknown,raw,0,Generic,0,Unknown,Legacy / Unknown Storage Device,True
+SIM-LEG-0185,10.0,unknown,unknown,unknown,0,LegacyDevice,0,Unknown,Legacy / Unknown Storage Device,True
+SIM-SAT-0246,238.8,SATA,SATA SSD,ext3,0,Samsung,0,GOOD (Health: 92%),SATA Solid-State Drive,True
+SIM-MEC-0054,12007.5,SCSI,HDD,exfat,0,HGST,1,PASSED,Mechanical Hard Disk Drive,True
+SIM-USB-0060,8.0,USB,USB flash drive,fat32,0,Lexar,0,Unknown,USB Removable Flash Storage,True
+SIM-NVM-0275,995.3,NVMe,NVMe SSD,apfs,0,Crucial,0,PASSED (Health: 95%),NVMe Solid-State Storage,True
+SIM-SAT-0179,241.4,SATA,SATA SSD,ntfs,0,SanDisk,0,GOOD (Health: 92%),SATA Solid-State Drive,True
+SIM-LEG-0073,10.0,unknown,unknown,raw,0,LegacyDevice,0,Unknown,Legacy / Unknown Storage Device,True
+SIM-USB-0122,64.0,USB,USB flash drive,vfat,1,Kingston,0,Unknown,USB Removable Flash Storage,True
+SIM-USB-0144,32.0,USB,USB flash drive,fat32,0,Kingston,0,Unknown,USB Removable Flash Storage,True
+SIM-MEC-0077,3991.2,SCSI,HDD,ext4,0,Western Digital,1,GOOD,Mechanical Hard Disk Drive,True
+SIM-NVM-0219,1004.9,NVMe,NVMe SSD,apfs,0,Intel,0,PASSED (Health: 95%),NVMe Solid-State Storage,True
+SIM-SAT-0212,997.1,SATA,SATA SSD,ext3,0,ADATA,0,PASSED (Health: 98%),SATA Solid-State Drive,True
+SIM-LEG-0009,10.0,unknown,unknown,swap,0,LegacyDevice,0,Unknown,Legacy / Unknown Storage Device,True
+SIM-NVM-0192,247.2,NVMe,NVMe SSD,ext4,0,Intel,0,PASSED (Health: 99%),NVMe Solid-State Storage,True
+SIM-LEG-0081,10.0,unknown,unknown,swap,0,Generic,0,Unknown,Legacy / Unknown Storage Device,True
+SIM-LEG-0183,0.0,unknown,unknown,raw,0,LegacyDevice,1,Unknown,Legacy / Unknown Storage Device,True
+SIM-LEG-0137,0.0,unknown,unknown,unknown,0,Unknown,1,Unknown,Legacy / Unknown Storage Device,True
+SIM-MEC-0043,1991.1,SATA,HDD,ext4,0,Western Digital,1,GOOD,Mechanical Hard Disk Drive,True
+SIM-NVM-0020,497.6,NVMe,NVMe SSD,btrfs,0,Seagate,0,PASSED (Health: 99%),NVMe Solid-State Storage,True
+SIM-USB-0003,128.0,USB,USB flash drive,fat32,0,PNY,0,Unknown,USB Removable Flash Storage,True
+SIM-NVM-0185,249.5,NVMe,NVMe SSD,apfs,0,Crucial,0,PASSED (Health: 95%),NVMe Solid-State Storage,True
+SIM-SAT-0261,997.6,SATA,SATA SSD,ntfs,0,Samsung,0,PASSED,SATA Solid-State Drive,True
+SIM-LEG-0223,80.0,unknown,unknown,swap,0,Unknown,0,Unknown,Legacy / Unknown Storage Device,True
+SIM-MEC-0088,7999.6,SCSI,HDD,ntfs,0,Western Digital,1,WARNING (Reallocated Sectors),Mechanical Hard Disk Drive,True
+SIM-LEG-0092,0.0,unknown,unknown,swap,0,LegacyDevice,0,Unknown,Legacy / Unknown Storage Device,True
+SIM-SAT-0228,2001.5,SATA,SATA SSD,ext4,0,Crucial,0,GOOD (Health: 92%),SATA Solid-State Drive,True
+SIM-USB-0265,128.0,USB,USB flash drive,exfat,0,Kingston,0,Unknown,USB Removable Flash Storage,True
+SIM-NVM-0258,1999.3,NVMe,NVMe SSD,xfs,0,Intel,0,PASSED (Health: 99%),NVMe Solid-State Storage,True
+SIM-SAT-0112,242.9,SATA,SATA SSD,exfat,0,Samsung,0,GOOD (Health: 92%),SATA Solid-State Drive,True
+SIM-SAT-0125,1001.1,SATA,SATA SSD,ext3,0,ADATA,0,GOOD (Health: 92%),SATA Solid-State Drive,True
+SIM-USB-0143,16.0,USB,USB flash drive,fat32,1,Lexar,0,Unknown,USB Removable Flash Storage,True
+SIM-LEG-0139,10.0,unknown,unknown,swap,0,LegacyDevice,1,Unknown,Legacy / Unknown Storage Device,True
+SIM-SAT-0253,1002.7,SATA,SATA SSD,exfat,0,SanDisk,0,PASSED,SATA Solid-State Drive,True
+SIM-MEC-0080,1993.6,SCSI,HDD,ntfs,0,Western Digital,1,WARNING (Reallocated Sectors),Mechanical Hard Disk Drive,True
+SIM-SAT-0144,242.6,SATA,SATA SSD,ext4,0,Crucial,0,GOOD (Health: 92%),SATA Solid-State Drive,True
+SIM-SAT-0008,2000.9,SATA,SATA SSD,ext3,0,ADATA,0,GOOD (Health: 92%),SATA Solid-State Drive,True
+SIM-USB-0125,16.0,USB,USB flash drive,fat32,0,Transcend,0,Unknown,USB Removable Flash Storage,True
+SIM-SAT-0217,997.5,SATA,SATA SSD,ntfs,0,SanDisk,0,GOOD (Health: 92%),SATA Solid-State Drive,True
+SIM-SAT-0010,502.9,SATA,SATA SSD,ntfs,0,ADATA,0,PASSED,SATA Solid-State Drive,True
+SIM-LEG-0101,80.0,unknown,unknown,unknown,0,Generic,0,Unknown,Legacy / Unknown Storage Device,True
+SIM-USB-0158,128.0,USB,USB flash drive,fat32,0,Lexar,0,Unknown,USB Removable Flash Storage,True
+SIM-NVM-0079,4003.8,NVMe,NVMe SSD,ntfs,0,Seagate,0,PASSED (Health: 95%),NVMe Solid-State Storage,True
+SIM-LEG-0272,0.0,unknown,unknown,unknown,0,Generic,0,Unknown,Legacy / Unknown Storage Device,True
+SIM-SAT-0056,121.5,SATA,SATA SSD,exfat,0,Samsung,0,PASSED,SATA Solid-State Drive,True
+SIM-NVM-0215,495.8,NVMe,NVMe SSD,ntfs,0,Seagate,0,PASSED (Health: 95%),NVMe Solid-State Storage,True
+SIM-SAT-0138,117.6,SATA,SATA SSD,ext4,0,SanDisk,0,GOOD (Health: 92%),SATA Solid-State Drive,True
+SIM-SAT-0187,499.3,SATA,SATA SSD,ntfs,0,SanDisk,0,PASSED (Health: 98%),SATA Solid-State Drive,True
+SIM-USB-0128,8.0,USB,USB flash drive,exfat,1,PNY,0,Unknown,USB Removable Flash Storage,True
+SIM-USB-0277,128.0,USB,USB flash drive,vfat,1,Transcend,0,Unknown,USB Removable Flash Storage,True
+SIM-LEG-0001,80.0,unknown,unknown,swap,0,Generic,0,Unknown,Legacy / Unknown Storage Device,True
+SIM-NVM-0069,996.2,NVMe,NVMe SSD,ntfs,0,Seagate,0,PASSED (Health: 99%),NVMe Solid-State Storage,True
+SIM-NVM-0280,3995.8,NVMe,NVMe SSD,ntfs,0,Western Digital,0,PASSED (Health: 99%),NVMe Solid-State Storage,True
+SIM-SAT-0045,997.0,SATA,SATA SSD,ext3,0,Kingston,0,GOOD (Health: 92%),SATA Solid-State Drive,True
+SIM-MEC-0007,7998.0,SCSI,HDD,ext4,0,HGST,1,PASSED,Mechanical Hard Disk Drive,True
+SIM-USB-0127,8.0,USB,USB flash drive,exfat,0,Kingston,0,Unknown,USB Removable Flash Storage,True
+SIM-LEG-0222,0.0,unknown,unknown,raw,0,LegacyDevice,0,Unknown,Legacy / Unknown Storage Device,True
+SIM-MEC-0265,493.6,SATA,HDD,exfat,0,HGST,1,WARNING (Reallocated Sectors),Mechanical Hard Disk Drive,True
+SIM-MEC-0135,4005.2,SCSI,HDD,ntfs,0,Western Digital,1,PASSED,Mechanical Hard Disk Drive,True
+SIM-NVM-0095,3996.3,NVMe,NVMe SSD,ntfs,0,Intel,0,PASSED (Health: 95%),NVMe Solid-State Storage,True
+SIM-USB-0081,64.0,USB,USB flash drive,fat32,1,Kingston,0,Unknown,USB Removable Flash Storage,True
+SIM-MEC-0161,507.3,SATA,HDD,exfat,0,Western Digital,1,GOOD,Mechanical Hard Disk Drive,True
+SIM-USB-0166,64.0,USB,USB flash drive,fat32,0,Transcend,0,Unknown,USB Removable Flash Storage,True
+SIM-USB-0297,64.0,USB,USB flash drive,vfat,0,Lexar,0,Unknown,USB Removable Flash Storage,True
+SIM-MEC-0224,12008.7,SATA,HDD,exfat,0,Western Digital,1,PASSED,Mechanical Hard Disk Drive,True
+SIM-MEC-0009,4005.8,SATA,HDD,exfat,0,Seagate,1,PASSED,Mechanical Hard Disk Drive,True
+SIM-NVM-0098,999.6,NVMe,NVMe SSD,btrfs,0,Western Digital,0,PASSED (Health: 95%),NVMe Solid-State Storage,True
+SIM-SAT-0244,1001.7,SATA,SATA SSD,ntfs,0,Samsung,0,GOOD (Health: 92%),SATA Solid-State Drive,True
+SIM-SAT-0289,118.6,SATA,SATA SSD,ntfs,0,Samsung,0,PASSED (Health: 98%),SATA Solid-State Drive,True
+SIM-LEG-0022,40.0,unknown,unknown,unknown,0,LegacyDevice,1,Unknown,Legacy / Unknown Storage Device,True
+SIM-NVM-0155,502.4,NVMe,NVMe SSD,btrfs,0,Seagate,0,PASSED (Health: 95%),NVMe Solid-State Storage,True
+SIM-USB-0140,256.0,USB,USB flash drive,exfat,0,Lexar,0,Unknown,USB Removable Flash Storage,True
+SIM-USB-0230,64.0,USB,USB flash drive,exfat,1,Transcend,0,Unknown,USB Removable Flash Storage,True
+SIM-MEC-0293,1001.8,SCSI,HDD,ntfs,0,Western Digital,1,PASSED,Mechanical Hard Disk Drive,True
+SIM-USB-0273,128.0,USB,USB flash drive,fat32,0,PNY,0,Unknown,USB Removable Flash Storage,True
+SIM-MEC-0014,2004.5,SATA,HDD,exfat,0,Seagate,1,GOOD,Mechanical Hard Disk Drive,True
+SIM-SAT-0042,118.4,SATA,SATA SSD,ext3,0,ADATA,0,PASSED (Health: 98%),SATA Solid-State Drive,True
+SIM-MEC-0096,7997.8,SATA,HDD,exfat,0,Toshiba,1,PASSED,Mechanical Hard Disk Drive,True
+SIM-USB-0130,8.0,USB,USB flash drive,fat32,0,SanDisk,0,Unknown,USB Removable Flash Storage,True
+SIM-USB-0118,64.0,USB,USB flash drive,exfat,0,Lexar,0,Unknown,USB Removable Flash Storage,True
+SIM-MEC-0089,2004.3,SCSI,HDD,ntfs,0,Seagate,1,PASSED,Mechanical Hard Disk Drive,True
+SIM-SAT-0122,120.5,SATA,SATA SSD,ext3,0,ADATA,0,PASSED,SATA Solid-State Drive,True
+SIM-NVM-0205,1003.7,NVMe,NVMe SSD,btrfs,0,Samsung,0,PASSED (Health: 95%),NVMe Solid-State Storage,True
+SIM-USB-0101,16.0,USB,USB flash drive,vfat,1,SanDisk,0,Unknown,USB Removable Flash Storage,True
+SIM-NVM-0201,504.8,NVMe,NVMe SSD,xfs,0,Seagate,0,PASSED (Health: 99%),NVMe Solid-State Storage,True
+SIM-LEG-0145,80.0,unknown,unknown,unknown,0,Generic,1,Unknown,Legacy / Unknown Storage Device,True
+SIM-MEC-0200,12007.4,SATA,HDD,exfat,0,Toshiba,1,WARNING (Reallocated Sectors),Mechanical Hard Disk Drive,True
+SIM-USB-0189,128.0,USB,USB flash drive,fat32,0,Lexar,0,Unknown,USB Removable Flash Storage,True
+SIM-MEC-0049,509.1,SATA,HDD,ext4,0,Toshiba,1,GOOD,Mechanical Hard Disk Drive,True
+SIM-NVM-0046,2002.3,NVMe,NVMe SSD,ntfs,0,Western Digital,0,PASSED (Health: 99%),NVMe Solid-State Storage,True
+SIM-USB-0062,128.0,USB,USB flash drive,fat32,0,Lexar,0,Unknown,USB Removable Flash Storage,True
+SIM-NVM-0042,502.2,NVMe,NVMe SSD,xfs,0,Seagate,0,GOOD,NVMe Solid-State Storage,True
+SIM-SAT-0247,499.6,SATA,SATA SSD,ntfs,0,ADATA,0,GOOD (Health: 92%),SATA Solid-State Drive,True
+SIM-MEC-0263,12008.1,SCSI,HDD,exfat,0,HGST,1,PASSED,Mechanical Hard Disk Drive,True
+SIM-MEC-0266,7991.5,SATA,HDD,ntfs,0,Seagate,1,GOOD,Mechanical Hard Disk Drive,True
+SIM-LEG-0113,80.0,unknown,unknown,swap,0,LegacyDevice,1,Unknown,Legacy / Unknown Storage Device,True
+SIM-NVM-0077,1996.3,NVMe,NVMe SSD,ext4,0,Crucial,0,PASSED (Health: 95%),NVMe Solid-State Storage,True
+SIM-MEC-0068,8005.0,SATA,HDD,ntfs,0,HGST,1,PASSED,Mechanical Hard Disk Drive,True
+SIM-NVM-0041,497.8,NVMe,NVMe SSD,btrfs,0,Western Digital,0,PASSED (Health: 95%),NVMe Solid-State Storage,True
+SIM-SAT-0048,1002.2,SATA,SATA SSD,exfat,0,SanDisk,0,PASSED,SATA Solid-State Drive,True
+SIM-MEC-0092,1996.5,SATA,HDD,exfat,0,HGST,1,WARNING (Reallocated Sectors),Mechanical Hard Disk Drive,True
+SIM-NVM-0235,2003.2,NVMe,NVMe SSD,ntfs,0,Samsung,0,PASSED (Health: 95%),NVMe Solid-State Storage,True
+SIM-MEC-0025,495.0,SCSI,HDD,exfat,0,Seagate,1,WARNING (Reallocated Sectors),Mechanical Hard Disk Drive,True
+SIM-NVM-0135,4001.9,NVMe,NVMe SSD,ext4,0,Western Digital,0,GOOD,NVMe Solid-State Storage,True
+SIM-NVM-0174,495.7,NVMe,NVMe SSD,btrfs,0,Crucial,0,PASSED (Health: 99%),NVMe Solid-State Storage,True
+SIM-USB-0202,8.0,USB,USB flash drive,fat32,0,PNY,0,Unknown,USB Removable Flash Storage,True
+SIM-SAT-0181,241.9,SATA,SATA SSD,exfat,0,ADATA,0,PASSED (Health: 98%),SATA Solid-State Drive,True
+SIM-SAT-0208,122.7,SATA,SATA SSD,ext4,0,Crucial,0,PASSED (Health: 98%),SATA Solid-State Drive,True
+SIM-SAT-0201,120.4,SATA,SATA SSD,ext4,0,Kingston,0,PASSED,SATA Solid-State Drive,True
+SIM-NVM-0116,1999.2,NVMe,NVMe SSD,xfs,0,Intel,0,PASSED (Health: 99%),NVMe Solid-State Storage,True
+SIM-LEG-0059,40.0,unknown,unknown,unknown,0,Generic,0,Unknown,Legacy / Unknown Storage Device,True
+SIM-LEG-0129,80.0,unknown,unknown,unknown,0,LegacyDevice,0,Unknown,Legacy / Unknown Storage Device,True
+SIM-LEG-0167,40.0,unknown,unknown,raw,0,Generic,0,Unknown,Legacy / Unknown Storage Device,True
+SIM-LEG-0263,80.0,unknown,unknown,swap,0,Generic,1,Unknown,Legacy / Unknown Storage Device,True
+SIM-USB-0293,64.0,USB,USB flash drive,fat32,1,SanDisk,0,Unknown,USB Removable Flash Storage,True
+SIM-NVM-0200,4002.6,NVMe,NVMe SSD,apfs,0,Intel,0,PASSED (Health: 95%),NVMe Solid-State Storage,True
+SIM-MEC-0180,3997.6,SCSI,HDD,ntfs,0,Western Digital,1,GOOD,Mechanical Hard Disk Drive,True
+SIM-MEC-0099,506.4,SCSI,HDD,ext4,0,Seagate,1,GOOD,Mechanical Hard Disk Drive,True
+SIM-NVM-0056,2000.0,NVMe,NVMe SSD,ext4,0,Western Digital,0,GOOD,NVMe Solid-State Storage,True
+SIM-MEC-0115,998.9,SCSI,HDD,ext4,0,HGST,1,GOOD,Mechanical Hard Disk Drive,True
+SIM-LEG-0031,80.0,unknown,unknown,raw,0,Generic,0,Unknown,Legacy / Unknown Storage Device,True
+SIM-NVM-0263,4002.2,NVMe,NVMe SSD,xfs,0,Intel,0,PASSED (Health: 99%),NVMe Solid-State Storage,True
+SIM-NVM-0093,1001.6,NVMe,NVMe SSD,btrfs,0,Crucial,0,PASSED (Health: 99%),NVMe Solid-State Storage,True
+SIM-NVM-0058,251.8,NVMe,NVMe SSD,ext4,0,Intel,0,PASSED (Health: 99%),NVMe Solid-State Storage,True
+SIM-NVM-0126,1002.6,NVMe,NVMe SSD,xfs,0,Crucial,0,PASSED (Health: 95%),NVMe Solid-State Storage,True
+SIM-MEC-0057,508.4,SCSI,HDD,ext4,0,Toshiba,1,WARNING (Reallocated Sectors),Mechanical Hard Disk Drive,True
+SIM-LEG-0264,0.0,unknown,unknown,unknown,0,Generic,1,Unknown,Legacy / Unknown Storage Device,True
+SIM-MEC-0123,1996.4,SATA,HDD,exfat,0,HGST,1,PASSED,Mechanical Hard Disk Drive,True
+SIM-MEC-0174,12009.9,SCSI,HDD,ntfs,0,Toshiba,1,GOOD,Mechanical Hard Disk Drive,True
+SIM-USB-0114,128.0,USB,USB flash drive,exfat,0,SanDisk,0,Unknown,USB Removable Flash Storage,True
+SIM-SAT-0240,499.5,SATA,SATA SSD,ntfs,0,ADATA,0,PASSED,SATA Solid-State Drive,True
+SIM-MEC-0202,2003.3,SCSI,HDD,ntfs,0,Seagate,1,PASSED,Mechanical Hard Disk Drive,True
+SIM-LEG-0275,0.0,unknown,unknown,unknown,0,Generic,0,Unknown,Legacy / Unknown Storage Device,True
+SIM-USB-0138,8.0,USB,USB flash drive,vfat,1,Kingston,0,Unknown,USB Removable Flash Storage,True
+SIM-SAT-0021,242.7,SATA,SATA SSD,ntfs,0,SanDisk,0,GOOD (Health: 92%),SATA Solid-State Drive,True
+SIM-USB-0260,256.0,USB,USB flash drive,fat32,1,PNY,0,Unknown,USB Removable Flash Storage,True
+SIM-USB-0063,32.0,USB,USB flash drive,fat32,1,Kingston,0,Unknown,USB Removable Flash Storage,True
+SIM-USB-0227,256.0,USB,USB flash drive,vfat,0,Kingston,0,Unknown,USB Removable Flash Storage,True
+SIM-NVM-0225,997.2,NVMe,NVMe SSD,apfs,0,Seagate,0,PASSED (Health: 99%),NVMe Solid-State Storage,True
+SIM-USB-0099,16.0,USB,USB flash drive,fat32,0,Kingston,0,Unknown,USB Removable Flash Storage,True
+SIM-MEC-0197,4006.0,SCSI,HDD,ext4,0,HGST,1,PASSED,Mechanical Hard Disk Drive,True
+SIM-MEC-0040,12005.6,SCSI,HDD,ntfs,0,Seagate,1,WARNING (Reallocated Sectors),Mechanical Hard Disk Drive,True
+SIM-USB-0247,256.0,USB,USB flash drive,vfat,0,Transcend,0,Unknown,USB Removable Flash Storage,True
+SIM-MEC-0283,1994.7,SATA,HDD,ext4,0,Toshiba,1,WARNING (Reallocated Sectors),Mechanical Hard Disk Drive,True
+SIM-USB-0286,128.0,USB,USB flash drive,vfat,0,PNY,0,Unknown,USB Removable Flash Storage,True
+SIM-SAT-0037,118.9,SATA,SATA SSD,ntfs,0,Samsung,0,PASSED,SATA Solid-State Drive,True
+SIM-USB-0236,8.0,USB,USB flash drive,vfat,0,SanDisk,0,Unknown,USB Removable Flash Storage,True
+SIM-SAT-0063,1000.6,SATA,SATA SSD,ext3,0,Kingston,0,GOOD (Health: 92%),SATA Solid-State Drive,True
+SIM-LEG-0077,10.0,unknown,unknown,raw,0,Generic,1,Unknown,Legacy / Unknown Storage Device,True
+SIM-NVM-0074,4002.1,NVMe,NVMe SSD,ext4,0,Samsung,0,GOOD,NVMe Solid-State Storage,True
+SIM-USB-0042,128.0,USB,USB flash drive,vfat,0,Transcend,0,Unknown,USB Removable Flash Storage,True
+SIM-LEG-0254,0.0,unknown,unknown,swap,0,Generic,0,Unknown,Legacy / Unknown Storage Device,True
+SIM-MEC-0171,11995.0,SCSI,HDD,ntfs,0,Western Digital,1,GOOD,Mechanical Hard Disk Drive,True
+SIM-MEC-0045,494.9,SCSI,HDD,ntfs,0,HGST,1,GOOD,Mechanical Hard Disk Drive,True
+SIM-USB-0022,16.0,USB,USB flash drive,exfat,0,Kingston,0,Unknown,USB Removable Flash Storage,True
+SIM-MEC-0186,12008.7,SCSI,HDD,ntfs,0,Seagate,1,PASSED,Mechanical Hard Disk Drive,True
+SIM-LEG-0072,10.0,unknown,unknown,swap,0,Generic,0,Unknown,Legacy / Unknown Storage Device,True
+SIM-MEC-0282,494.4,SCSI,HDD,ext4,0,Seagate,1,PASSED,Mechanical Hard Disk Drive,True
+SIM-NVM-0065,500.1,NVMe,NVMe SSD,ext4,0,Crucial,0,PASSED (Health: 99%),NVMe Solid-State Storage,True
+SIM-NVM-0037,3999.5,NVMe,NVMe SSD,ext4,0,Western Digital,0,PASSED (Health: 99%),NVMe Solid-State Storage,True
+SIM-USB-0220,32.0,USB,USB flash drive,vfat,1,Kingston,0,Unknown,USB Removable Flash Storage,True
+SIM-USB-0208,256.0,USB,USB flash drive,exfat,0,Transcend,0,Unknown,USB Removable Flash Storage,True
+SIM-MEC-0104,495.9,SCSI,HDD,ntfs,0,Seagate,1,GOOD,Mechanical Hard Disk Drive,True
+SIM-USB-0211,128.0,USB,USB flash drive,vfat,1,SanDisk,0,Unknown,USB Removable Flash Storage,True
+SIM-SAT-0236,999.2,SATA,SATA SSD,ntfs,0,Crucial,0,GOOD (Health: 92%),SATA Solid-State Drive,True
+SIM-USB-0134,8.0,USB,USB flash drive,exfat,1,Kingston,0,Unknown,USB Removable Flash Storage,True
+SIM-LEG-0220,10.0,unknown,unknown,swap,0,LegacyDevice,1,Unknown,Legacy / Unknown Storage Device,True
+SIM-USB-0120,128.0,USB,USB flash drive,fat32,0,SanDisk,0,Unknown,USB Removable Flash Storage,True
+SIM-MEC-0002,2006.6,SCSI,HDD,exfat,0,Western Digital,1,GOOD,Mechanical Hard Disk Drive,True
+SIM-SAT-0114,1997.2,SATA,SATA SSD,exfat,0,Kingston,0,PASSED,SATA Solid-State Drive,True
+SIM-LEG-0075,80.0,unknown,unknown,unknown,0,Unknown,1,Unknown,Legacy / Unknown Storage Device,True
+SIM-USB-0109,64.0,USB,USB flash drive,exfat,1,PNY,0,Unknown,USB Removable Flash Storage,True
+SIM-LEG-0013,10.0,unknown,unknown,raw,0,LegacyDevice,0,Unknown,Legacy / Unknown Storage Device,True
+SIM-LEG-0206,10.0,unknown,unknown,unknown,0,Unknown,1,Unknown,Legacy / Unknown Storage Device,True
+SIM-LEG-0066,40.0,unknown,unknown,unknown,0,Unknown,0,Unknown,Legacy / Unknown Storage Device,True
+SIM-MEC-0021,11993.3,SCSI,HDD,exfat,0,Western Digital,1,WARNING (Reallocated Sectors),Mechanical Hard Disk Drive,True
+SIM-SAT-0013,501.1,SATA,SATA SSD,ext4,0,Samsung,0,PASSED,SATA Solid-State Drive,True
+SIM-MEC-0070,3997.4,SATA,HDD,ntfs,0,Toshiba,1,WARNING (Reallocated Sectors),Mechanical Hard Disk Drive,True
+SIM-MEC-0184,3994.0,SATA,HDD,ext4,0,Western Digital,1,GOOD,Mechanical Hard Disk Drive,True
+SIM-SAT-0067,242.1,SATA,SATA SSD,ext4,0,SanDisk,0,PASSED (Health: 98%),SATA Solid-State Drive,True
+SIM-LEG-0211,0.0,unknown,unknown,unknown,0,Unknown,0,Unknown,Legacy / Unknown Storage Device,True
+SIM-USB-0121,32.0,USB,USB flash drive,fat32,0,Lexar,0,Unknown,USB Removable Flash Storage,True
+SIM-LEG-0298,0.0,unknown,unknown,unknown,0,Unknown,1,Unknown,Legacy / Unknown Storage Device,True
+SIM-LEG-0165,40.0,unknown,unknown,unknown,0,Unknown,1,Unknown,Legacy / Unknown Storage Device,True
+SIM-NVM-0204,2004.6,NVMe,NVMe SSD,btrfs,0,Seagate,0,PASSED (Health: 99%),NVMe Solid-State Storage,True
+SIM-NVM-0061,1004.3,NVMe,NVMe SSD,ntfs,0,Crucial,0,PASSED (Health: 99%),NVMe Solid-State Storage,True
+SIM-NVM-0276,995.1,NVMe,NVMe SSD,xfs,0,Seagate,0,PASSED (Health: 99%),NVMe Solid-State Storage,True
+SIM-SAT-0173,1999.4,SATA,SATA SSD,ext4,0,Kingston,0,PASSED,SATA Solid-State Drive,True
+SIM-USB-0119,32.0,USB,USB flash drive,exfat,0,Lexar,0,Unknown,USB Removable Flash Storage,True
+SIM-USB-0103,8.0,USB,USB flash drive,vfat,1,PNY,0,Unknown,USB Removable Flash Storage,True
+SIM-SAT-0214,120.0,SATA,SATA SSD,ntfs,0,SanDisk,0,PASSED (Health: 98%),SATA Solid-State Drive,True
+SIM-NVM-0251,1003.0,NVMe,NVMe SSD,ntfs,0,Samsung,0,PASSED (Health: 99%),NVMe Solid-State Storage,True
+SIM-NVM-0222,1004.9,NVMe,NVMe SSD,xfs,0,Samsung,0,PASSED (Health: 95%),NVMe Solid-State Storage,True
+SIM-USB-0032,16.0,USB,USB flash drive,vfat,0,Kingston,0,Unknown,USB Removable Flash Storage,True
+SIM-SAT-0002,2000.9,SATA,SATA SSD,exfat,0,Samsung,0,PASSED (Health: 98%),SATA Solid-State Drive,True
+SIM-SAT-0272,999.4,SATA,SATA SSD,ntfs,0,ADATA,0,PASSED (Health: 98%),SATA Solid-State Drive,True
+SIM-LEG-0276,10.0,unknown,unknown,raw,0,Generic,0,Unknown,Legacy / Unknown Storage Device,True
+SIM-USB-0093,16.0,USB,USB flash drive,exfat,0,Transcend,0,Unknown,USB Removable Flash Storage,True
+SIM-MEC-0229,490.5,SATA,HDD,ntfs,0,Seagate,1,PASSED,Mechanical Hard Disk Drive,True
+SIM-USB-0290,64.0,USB,USB flash drive,exfat,1,Transcend,0,Unknown,USB Removable Flash Storage,True
+SIM-LEG-0160,10.0,unknown,unknown,unknown,0,LegacyDevice,0,Unknown,Legacy / Unknown Storage Device,True
+SIM-MEC-0220,4003.2,SCSI,HDD,ext4,0,HGST,1,WARNING (Reallocated Sectors),Mechanical Hard Disk Drive,True
+SIM-LEG-0232,80.0,unknown,unknown,unknown,0,Generic,0,Unknown,Legacy / Unknown Storage Device,True
+SIM-SAT-0271,998.4,SATA,SATA SSD,ntfs,0,Kingston,0,GOOD (Health: 92%),SATA Solid-State Drive,True
+SIM-USB-0123,256.0,USB,USB flash drive,vfat,1,Lexar,0,Unknown,USB Removable Flash Storage,True
+SIM-MEC-0270,7993.0,SCSI,HDD,ntfs,0,HGST,1,GOOD,Mechanical Hard Disk Drive,True
+SIM-SAT-0177,1000.7,SATA,SATA SSD,ntfs,0,Kingston,0,PASSED,SATA Solid-State Drive,True
+SIM-NVM-0252,248.6,NVMe,NVMe SSD,apfs,0,Seagate,0,PASSED (Health: 99%),NVMe Solid-State Storage,True
+SIM-MEC-0228,12007.9,SCSI,HDD,exfat,0,Seagate,1,GOOD,Mechanical Hard Disk Drive,True
+SIM-SAT-0111,1998.7,SATA,SATA SSD,ext4,0,ADATA,0,PASSED (Health: 98%),SATA Solid-State Drive,True
+SIM-MEC-0094,12001.8,SATA,HDD,exfat,0,Toshiba,1,GOOD,Mechanical Hard Disk Drive,True
+SIM-SAT-0108,501.4,SATA,SATA SSD,ext4,0,Samsung,0,GOOD (Health: 92%),SATA Solid-State Drive,True
+SIM-MEC-0145,499.5,SATA,HDD,exfat,0,Western Digital,1,WARNING (Reallocated Sectors),Mechanical Hard Disk Drive,True
+SIM-NVM-0133,996.1,NVMe,NVMe SSD,btrfs,0,Crucial,0,PASSED (Health: 99%),NVMe Solid-State Storage,True
+SIM-SAT-0046,241.0,SATA,SATA SSD,exfat,0,ADATA,0,PASSED,SATA Solid-State Drive,True
+SIM-NVM-0209,1001.3,NVMe,NVMe SSD,ext4,0,Seagate,0,PASSED (Health: 95%),NVMe Solid-State Storage,True
+SIM-MEC-0221,8008.3,SATA,HDD,ext4,0,HGST,1,GOOD,Mechanical Hard Disk Drive,True
+SIM-MEC-0209,7994.1,SCSI,HDD,ntfs,0,Toshiba,1,GOOD,Mechanical Hard Disk Drive,True
+SIM-NVM-0294,2003.3,NVMe,NVMe SSD,xfs,0,Samsung,0,PASSED (Health: 95%),NVMe Solid-State Storage,True
+SIM-LEG-0180,80.0,unknown,unknown,swap,0,LegacyDevice,0,Unknown,Legacy / Unknown Storage Device,True
+SIM-NVM-0175,4004.2,NVMe,NVMe SSD,xfs,0,Samsung,0,PASSED (Health: 95%),NVMe Solid-State Storage,True
+SIM-USB-0171,16.0,USB,USB flash drive,vfat,1,PNY,0,Unknown,USB Removable Flash Storage,True
+SIM-MEC-0298,7992.9,SATA,HDD,ntfs,0,Toshiba,1,WARNING (Reallocated Sectors),Mechanical Hard Disk Drive,True
+SIM-MEC-0212,990.0,SCSI,HDD,exfat,0,Toshiba,1,WARNING (Reallocated Sectors),Mechanical Hard Disk Drive,True
+SIM-NVM-0216,2004.1,NVMe,NVMe SSD,xfs,0,Western Digital,0,PASSED (Health: 99%),NVMe Solid-State Storage,True
+SIM-USB-0107,16.0,USB,USB flash drive,vfat,0,PNY,0,Unknown,USB Removable Flash Storage,True
+SIM-LEG-0135,10.0,unknown,unknown,unknown,0,Generic,1,Unknown,Legacy / Unknown Storage Device,True
+SIM-LEG-0198,80.0,unknown,unknown,swap,0,Unknown,0,Unknown,Legacy / Unknown Storage Device,True
+SIM-MEC-0153,2003.6,SATA,HDD,ext4,0,HGST,1,WARNING (Reallocated Sectors),Mechanical Hard Disk Drive,True
+SIM-LEG-0181,40.0,unknown,unknown,raw,0,LegacyDevice,1,Unknown,Legacy / Unknown Storage Device,True
+SIM-NVM-0143,1997.4,NVMe,NVMe SSD,btrfs,0,Seagate,0,PASSED (Health: 95%),NVMe Solid-State Storage,True
+SIM-SAT-0087,498.0,SATA,SATA SSD,exfat,0,Kingston,0,GOOD (Health: 92%),SATA Solid-State Drive,True
+SIM-MEC-0277,7995.2,SCSI,HDD,ext4,0,Western Digital,1,WARNING (Reallocated Sectors),Mechanical Hard Disk Drive,True
+SIM-SAT-0296,2000.8,SATA,SATA SSD,ntfs,0,ADATA,0,PASSED,SATA Solid-State Drive,True
+SIM-LEG-0019,40.0,unknown,unknown,unknown,0,Generic,1,Unknown,Legacy / Unknown Storage Device,True
+SIM-LEG-0221,10.0,unknown,unknown,unknown,0,Unknown,1,Unknown,Legacy / Unknown Storage Device,True
+SIM-SAT-0163,239.0,SATA,SATA SSD,ext4,0,SanDisk,0,PASSED (Health: 98%),SATA Solid-State Drive,True
+SIM-LEG-0256,0.0,unknown,unknown,unknown,0,Generic,1,Unknown,Legacy / Unknown Storage Device,True
+SIM-LEG-0106,80.0,unknown,unknown,swap,0,Generic,1,Unknown,Legacy / Unknown Storage Device,True
+SIM-USB-0036,32.0,USB,USB flash drive,fat32,1,Transcend,0,Unknown,USB Removable Flash Storage,True
+SIM-SAT-0281,501.2,SATA,SATA SSD,ext3,0,SanDisk,0,PASSED (Health: 98%),SATA Solid-State Drive,True
+SIM-MEC-0189,11994.6,SCSI,HDD,ntfs,0,HGST,1,GOOD,Mechanical Hard Disk Drive,True
+SIM-NVM-0237,501.5,NVMe,NVMe SSD,apfs,0,Intel,0,GOOD,NVMe Solid-State Storage,True
+SIM-LEG-0215,10.0,unknown,unknown,unknown,0,LegacyDevice,0,Unknown,Legacy / Unknown Storage Device,True
+SIM-MEC-0072,508.1,SCSI,HDD,ext4,0,Seagate,1,PASSED,Mechanical Hard Disk Drive,True
+SIM-NVM-0169,500.5,NVMe,NVMe SSD,xfs,0,Samsung,0,PASSED (Health: 99%),NVMe Solid-State Storage,True
+SIM-NVM-0084,998.1,NVMe,NVMe SSD,ext4,0,Western Digital,0,PASSED (Health: 99%),NVMe Solid-State Storage,True
+SIM-USB-0242,128.0,USB,USB flash drive,exfat,0,SanDisk,0,Unknown,USB Removable Flash Storage,True
+SIM-SAT-0291,1997.7,SATA,SATA SSD,ext4,0,Samsung,0,PASSED (Health: 98%),SATA Solid-State Drive,True
+SIM-LEG-0163,40.0,unknown,unknown,swap,0,Generic,1,Unknown,Legacy / Unknown Storage Device,True
+SIM-USB-0116,16.0,USB,USB flash drive,vfat,0,SanDisk,0,Unknown,USB Removable Flash Storage,True
+SIM-NVM-0279,498.7,NVMe,NVMe SSD,btrfs,0,Crucial,0,GOOD,NVMe Solid-State Storage,True
+SIM-USB-0165,16.0,USB,USB flash drive,vfat,0,PNY,0,Unknown,USB Removable Flash Storage,True
+SIM-NVM-0226,501.3,NVMe,NVMe SSD,apfs,0,Samsung,0,GOOD,NVMe Solid-State Storage,True
+SIM-USB-0055,32.0,USB,USB flash drive,exfat,0,PNY,0,Unknown,USB Removable Flash Storage,True
+SIM-LEG-0065,40.0,unknown,unknown,swap,0,Unknown,1,Unknown,Legacy / Unknown Storage Device,True
+SIM-MEC-0044,507.9,SATA,HDD,ntfs,0,Seagate,1,PASSED,Mechanical Hard Disk Drive,True
+SIM-NVM-0232,503.6,NVMe,NVMe SSD,btrfs,0,Intel,0,GOOD,NVMe Solid-State Storage,True
+SIM-MEC-0235,11995.0,SCSI,HDD,exfat,0,Toshiba,1,PASSED,Mechanical Hard Disk Drive,True
+SIM-SAT-0167,998.5,SATA,SATA SSD,ext4,0,Kingston,0,PASSED,SATA Solid-State Drive,True
+SIM-USB-0154,64.0,USB,USB flash drive,exfat,0,PNY,0,Unknown,USB Removable Flash Storage,True
+SIM-LEG-0034,40.0,unknown,unknown,unknown,0,Unknown,1,Unknown,Legacy / Unknown Storage Device,True
+SIM-LEG-0251,80.0,unknown,unknown,unknown,0,Unknown,1,Unknown,Legacy / Unknown Storage Device,True
+SIM-MEC-0178,11995.1,SATA,HDD,exfat,0,Seagate,1,WARNING (Reallocated Sectors),Mechanical Hard Disk Drive,True
+SIM-MEC-0127,8007.6,SCSI,HDD,exfat,0,HGST,1,GOOD,Mechanical Hard Disk Drive,True
+SIM-SAT-0071,1997.8,SATA,SATA SSD,exfat,0,SanDisk,0,GOOD (Health: 92%),SATA Solid-State Drive,True
+SIM-NVM-0220,2003.5,NVMe,NVMe SSD,xfs,0,Intel,0,PASSED (Health: 99%),NVMe Solid-State Storage,True
+SIM-USB-0001,128.0,USB,USB flash drive,fat32,1,Kingston,0,Unknown,USB Removable Flash Storage,True
+SIM-SAT-0080,997.2,SATA,SATA SSD,exfat,0,ADATA,0,PASSED (Health: 98%),SATA Solid-State Drive,True
+SIM-LEG-0008,80.0,unknown,unknown,raw,0,LegacyDevice,0,Unknown,Legacy / Unknown Storage Device,True
+SIM-MEC-0151,2007.2,SCSI,HDD,ntfs,0,Toshiba,1,WARNING (Reallocated Sectors),Mechanical Hard Disk Drive,True
+SIM-LEG-0242,10.0,unknown,unknown,swap,0,LegacyDevice,0,Unknown,Legacy / Unknown Storage Device,True
+SIM-USB-0133,8.0,USB,USB flash drive,vfat,0,SanDisk,0,Unknown,USB Removable Flash Storage,True
+SIM-SAT-0139,237.0,SATA,SATA SSD,ext3,0,Kingston,0,PASSED (Health: 98%),SATA Solid-State Drive,True
+SIM-LEG-0045,0.0,unknown,unknown,raw,0,LegacyDevice,1,Unknown,Legacy / Unknown Storage Device,True
+SIM-NVM-0009,252.3,NVMe,NVMe SSD,xfs,0,Samsung,0,GOOD,NVMe Solid-State Storage,True
+SIM-USB-0201,32.0,USB,USB flash drive,exfat,0,Kingston,0,Unknown,USB Removable Flash Storage,True
+SIM-SAT-0052,1002.9,SATA,SATA SSD,ntfs,0,Kingston,0,GOOD (Health: 92%),SATA Solid-State Drive,True
+SIM-SAT-0278,499.1,SATA,SATA SSD,ntfs,0,ADATA,0,GOOD (Health: 92%),SATA Solid-State Drive,True
+SIM-SAT-0093,1998.6,SATA,SATA SSD,ext3,0,ADATA,0,PASSED,SATA Solid-State Drive,True
+SIM-SAT-0145,500.4,SATA,SATA SSD,exfat,0,Samsung,0,PASSED,SATA Solid-State Drive,True
+SIM-USB-0184,256.0,USB,USB flash drive,vfat,0,Transcend,0,Unknown,USB Removable Flash Storage,True
+SIM-NVM-0029,4001.1,NVMe,NVMe SSD,ntfs,0,Crucial,0,PASSED (Health: 99%),NVMe Solid-State Storage,True
+SIM-USB-0285,256.0,USB,USB flash drive,exfat,1,Transcend,0,Unknown,USB Removable Flash Storage,True
+SIM-NVM-0203,2002.1,NVMe,NVMe SSD,ntfs,0,Intel,0,PASSED (Health: 95%),NVMe Solid-State Storage,True
+SIM-NVM-0140,1996.8,NVMe,NVMe SSD,btrfs,0,Crucial,0,GOOD,NVMe Solid-State Storage,True
+SIM-USB-0268,128.0,USB,USB flash drive,exfat,0,Kingston,0,Unknown,USB Removable Flash Storage,True
+SIM-USB-0135,64.0,USB,USB flash drive,exfat,0,Lexar,0,Unknown,USB Removable Flash Storage,True
+SIM-SAT-0196,241.2,SATA,SATA SSD,ext3,0,Kingston,0,PASSED (Health: 98%),SATA Solid-State Drive,True
+SIM-USB-0126,256.0,USB,USB flash drive,vfat,0,Lexar,0,Unknown,USB Removable Flash Storage,True
+SIM-SAT-0029,2002.9,SATA,SATA SSD,ext3,0,Samsung,0,GOOD (Health: 92%),SATA Solid-State Drive,True
+SIM-MEC-0122,509.8,SCSI,HDD,exfat,0,Western Digital,1,PASSED,Mechanical Hard Disk Drive,True
+SIM-MEC-0113,2005.7,SCSI,HDD,ntfs,0,Toshiba,1,GOOD,Mechanical Hard Disk Drive,True
+SIM-LEG-0138,10.0,unknown,unknown,raw,0,Generic,1,Unknown,Legacy / Unknown Storage Device,True
+SIM-SAT-0269,500.9,SATA,SATA SSD,ntfs,0,Kingston,0,PASSED (Health: 98%),SATA Solid-State Drive,True
+SIM-NVM-0299,496.0,NVMe,NVMe SSD,ntfs,0,Western Digital,0,PASSED (Health: 95%),NVMe Solid-State Storage,True
+SIM-NVM-0186,254.7,NVMe,NVMe SSD,ext4,0,Seagate,0,PASSED (Health: 95%),NVMe Solid-State Storage,True
+SIM-NVM-0060,249.2,NVMe,NVMe SSD,btrfs,0,Seagate,0,GOOD,NVMe Solid-State Storage,True
+SIM-LEG-0262,0.0,unknown,unknown,unknown,0,Unknown,1,Unknown,Legacy / Unknown Storage Device,True
+SIM-SAT-0079,1998.3,SATA,SATA SSD,ntfs,0,Kingston,0,PASSED,SATA Solid-State Drive,True
+SIM-SAT-0110,1998.7,SATA,SATA SSD,ext3,0,ADATA,0,GOOD (Health: 92%),SATA Solid-State Drive,True
+SIM-LEG-0004,0.0,unknown,unknown,raw,0,Generic,1,Unknown,Legacy / Unknown Storage Device,True
+SIM-SAT-0121,502.8,SATA,SATA SSD,ntfs,0,ADATA,0,PASSED (Health: 98%),SATA Solid-State Drive,True
+SIM-LEG-0033,40.0,unknown,unknown,raw,0,Unknown,1,Unknown,Legacy / Unknown Storage Device,True
+SIM-NVM-0254,3996.1,NVMe,NVMe SSD,xfs,0,Intel,0,PASSED (Health: 99%),NVMe Solid-State Storage,True
+SIM-NVM-0198,1002.3,NVMe,NVMe SSD,xfs,0,Seagate,0,GOOD,NVMe Solid-State Storage,True
+SIM-NVM-0022,997.2,NVMe,NVMe SSD,xfs,0,Seagate,0,PASSED (Health: 99%),NVMe Solid-State Storage,True
+SIM-MEC-0018,494.6,SATA,HDD,ntfs,0,Seagate,1,WARNING (Reallocated Sectors),Mechanical Hard Disk Drive,True
+SIM-LEG-0239,0.0,unknown,unknown,unknown,0,Unknown,1,Unknown,Legacy / Unknown Storage Device,True
+SIM-NVM-0089,999.4,NVMe,NVMe SSD,xfs,0,Samsung,0,GOOD,NVMe Solid-State Storage,True
+SIM-SAT-0219,999.3,SATA,SATA SSD,ext4,0,SanDisk,0,PASSED (Health: 98%),SATA Solid-State Drive,True
+SIM-NVM-0244,1000.4,NVMe,NVMe SSD,ext4,0,Crucial,0,GOOD,NVMe Solid-State Storage,True
+SIM-USB-0061,8.0,USB,USB flash drive,exfat,0,Lexar,0,Unknown,USB Removable Flash Storage,True
+SIM-NVM-0122,2004.2,NVMe,NVMe SSD,ext4,0,Seagate,0,GOOD,NVMe Solid-State Storage,True
+SIM-LEG-0015,40.0,unknown,unknown,unknown,0,Unknown,1,Unknown,Legacy / Unknown Storage Device,True
+SIM-USB-0152,128.0,USB,USB flash drive,vfat,1,PNY,0,Unknown,USB Removable Flash Storage,True
+SIM-NVM-0068,3998.0,NVMe,NVMe SSD,ntfs,0,Samsung,0,GOOD,NVMe Solid-State Storage,True
+SIM-NVM-0221,247.4,NVMe,NVMe SSD,btrfs,0,Crucial,0,GOOD,NVMe Solid-State Storage,True
+SIM-SAT-0103,241.6,SATA,SATA SSD,ext3,0,ADATA,0,GOOD (Health: 92%),SATA Solid-State Drive,True
+SIM-NVM-0088,995.4,NVMe,NVMe SSD,apfs,0,Intel,0,GOOD,NVMe Solid-State Storage,True
+SIM-MEC-0284,4008.4,SATA,HDD,ntfs,0,Toshiba,1,PASSED,Mechanical Hard Disk Drive,True
+SIM-USB-0092,64.0,USB,USB flash drive,fat32,0,Lexar,0,Unknown,USB Removable Flash Storage,True
+SIM-NVM-0039,495.1,NVMe,NVMe SSD,ntfs,0,Samsung,0,GOOD,NVMe Solid-State Storage,True
+SIM-NVM-0160,3997.8,NVMe,NVMe SSD,apfs,0,Intel,0,PASSED (Health: 95%),NVMe Solid-State Storage,True
+SIM-NVM-0229,502.9,NVMe,NVMe SSD,btrfs,0,Seagate,0,PASSED (Health: 95%),NVMe Solid-State Storage,True
+SIM-MEC-0271,496.3,SATA,HDD,ext4,0,HGST,1,WARNING (Reallocated Sectors),Mechanical Hard Disk Drive,True
+SIM-NVM-0161,504.7,NVMe,NVMe SSD,ext4,0,Intel,0,PASSED (Health: 95%),NVMe Solid-State Storage,True
+SIM-NVM-0267,245.9,NVMe,NVMe SSD,ntfs,0,Crucial,0,PASSED (Health: 99%),NVMe Solid-State Storage,True
+SIM-SAT-0130,242.6,SATA,SATA SSD,ntfs,0,Samsung,0,GOOD (Health: 92%),SATA Solid-State Drive,True
+SIM-NVM-0257,2001.4,NVMe,NVMe SSD,xfs,0,Samsung,0,PASSED (Health: 99%),NVMe Solid-State Storage,True
+SIM-MEC-0030,490.3,SATA,HDD,ntfs,0,Toshiba,1,PASSED,Mechanical Hard Disk Drive,True
+SIM-SAT-0165,119.7,SATA,SATA SSD,ext3,0,SanDisk,0,PASSED (Health: 98%),SATA Solid-State Drive,True
+SIM-NVM-0292,2000.7,NVMe,NVMe SSD,apfs,0,Intel,0,GOOD,NVMe Solid-State Storage,True
+SIM-NVM-0264,499.1,NVMe,NVMe SSD,xfs,0,Intel,0,PASSED (Health: 95%),NVMe Solid-State Storage,True
+SIM-SAT-0156,239.4,SATA,SATA SSD,ext4,0,Samsung,0,PASSED (Health: 98%),SATA Solid-State Drive,True
+SIM-NVM-0243,499.4,NVMe,NVMe SSD,ext4,0,Crucial,0,PASSED (Health: 99%),NVMe Solid-State Storage,True
+SIM-LEG-0194,40.0,unknown,unknown,unknown,0,Generic,0,Unknown,Legacy / Unknown Storage Device,True
+SIM-MEC-0024,3996.3,SATA,HDD,exfat,0,Toshiba,1,PASSED,Mechanical Hard Disk Drive,True
+SIM-SAT-0053,121.3,SATA,SATA SSD,exfat,0,Crucial,0,GOOD (Health: 92%),SATA Solid-State Drive,True
+SIM-MEC-0101,11990.0,SCSI,HDD,ntfs,0,HGST,1,GOOD,Mechanical Hard Disk Drive,True
+SIM-USB-0172,128.0,USB,USB flash drive,exfat,0,Transcend,0,Unknown,USB Removable Flash Storage,True
+SIM-LEG-0024,0.0,unknown,unknown,swap,0,LegacyDevice,1,Unknown,Legacy / Unknown Storage Device,True
+SIM-USB-0006,64.0,USB,USB flash drive,fat32,0,SanDisk,0,Unknown,USB Removable Flash Storage,True
+SIM-NVM-0285,4001.7,NVMe,NVMe SSD,xfs,0,Western Digital,0,PASSED (Health: 99%),NVMe Solid-State Storage,True
+SIM-LEG-0141,40.0,unknown,unknown,raw,0,LegacyDevice,0,Unknown,Legacy / Unknown Storage Device,True
+SIM-MEC-0039,8000.3,SCSI,HDD,ntfs,0,Toshiba,1,PASSED,Mechanical Hard Disk Drive,True
+SIM-MEC-0114,12000.9,SATA,HDD,ext4,0,HGST,1,GOOD,Mechanical Hard Disk Drive,True
+SIM-USB-0083,32.0,USB,USB flash drive,vfat,0,Lexar,0,Unknown,USB Removable Flash Storage,True
+SIM-LEG-0285,0.0,unknown,unknown,raw,0,Generic,0,Unknown,Legacy / Unknown Storage Device,True
+SIM-NVM-0269,249.1,NVMe,NVMe SSD,ext4,0,Intel,0,GOOD,NVMe Solid-State Storage,True
+SIM-NVM-0239,1996.2,NVMe,NVMe SSD,ntfs,0,Seagate,0,PASSED (Health: 99%),NVMe Solid-State Storage,True
+SIM-NVM-0157,498.6,NVMe,NVMe SSD,btrfs,0,Samsung,0,PASSED (Health: 95%),NVMe Solid-State Storage,True
+SIM-USB-0044,128.0,USB,USB flash drive,vfat,0,Transcend,0,Unknown,USB Removable Flash Storage,True
+SIM-LEG-0199,10.0,unknown,unknown,swap,0,Unknown,0,Unknown,Legacy / Unknown Storage Device,True
+SIM-NVM-0234,3996.2,NVMe,NVMe SSD,btrfs,0,Crucial,0,PASSED (Health: 95%),NVMe Solid-State Storage,True
+SIM-USB-0229,128.0,USB,USB flash drive,fat32,0,SanDisk,0,Unknown,USB Removable Flash Storage,True
+SIM-USB-0190,256.0,USB,USB flash drive,vfat,1,SanDisk,0,Unknown,USB Removable Flash Storage,True
+SIM-USB-0177,128.0,USB,USB flash drive,fat32,1,Lexar,0,Unknown,USB Removable Flash Storage,True
+SIM-LEG-0057,0.0,unknown,unknown,unknown,0,Generic,1,Unknown,Legacy / Unknown Storage Device,True
+SIM-USB-0245,128.0,USB,USB flash drive,exfat,0,SanDisk,0,Unknown,USB Removable Flash Storage,True
+SIM-SAT-0086,239.6,SATA,SATA SSD,ntfs,0,Crucial,0,PASSED,SATA Solid-State Drive,True
+SIM-SAT-0153,998.4,SATA,SATA SSD,exfat,0,Samsung,0,GOOD (Health: 92%),SATA Solid-State Drive,True
+SIM-USB-0131,8.0,USB,USB flash drive,exfat,0,SanDisk,0,Unknown,USB Removable Flash Storage,True
+SIM-SAT-0017,502.8,SATA,SATA SSD,ntfs,0,SanDisk,0,PASSED (Health: 98%),SATA Solid-State Drive,True
+SIM-SAT-0147,242.1,SATA,SATA SSD,ntfs,0,Samsung,0,GOOD (Health: 92%),SATA Solid-State Drive,True
+SIM-NVM-0210,3995.7,NVMe,NVMe SSD,ntfs,0,Crucial,0,GOOD,NVMe Solid-State Storage,True
+SIM-LEG-0174,40.0,unknown,unknown,raw,0,Unknown,1,Unknown,Legacy / Unknown Storage Device,True
+SIM-MEC-0097,1002.8,SATA,HDD,ext4,0,Western Digital,1,GOOD,Mechanical Hard Disk Drive,True
+SIM-MEC-0244,1003.3,SCSI,HDD,ntfs,0,Toshiba,1,GOOD,Mechanical Hard Disk Drive,True
+SIM-USB-0094,256.0,USB,USB flash drive,vfat,1,SanDisk,0,Unknown,USB Removable Flash Storage,True
+SIM-LEG-0266,10.0,unknown,unknown,raw,0,LegacyDevice,0,Unknown,Legacy / Unknown Storage Device,True
+SIM-SAT-0277,1999.3,SATA,SATA SSD,ext4,0,ADATA,0,GOOD (Health: 92%),SATA Solid-State Drive,True
+SIM-USB-0162,128.0,USB,USB flash drive,fat32,1,Kingston,0,Unknown,USB Removable Flash Storage,True
+SIM-LEG-0226,40.0,unknown,unknown,unknown,0,Unknown,1,Unknown,Legacy / Unknown Storage Device,True
+SIM-NVM-0027,999.3,NVMe,NVMe SSD,apfs,0,Samsung,0,PASSED (Health: 95%),NVMe Solid-State Storage,True
+SIM-LEG-0245,80.0,unknown,unknown,swap,0,Unknown,1,Unknown,Legacy / Unknown Storage Device,True
+SIM-MEC-0121,1009.4,SATA,HDD,ext4,0,Seagate,1,PASSED,Mechanical Hard Disk Drive,True
+SIM-USB-0288,128.0,USB,USB flash drive,fat32,1,SanDisk,0,Unknown,USB Removable Flash Storage,True
+SIM-USB-0195,64.0,USB,USB flash drive,vfat,0,PNY,0,Unknown,USB Removable Flash Storage,True
+SIM-NVM-0197,1998.4,NVMe,NVMe SSD,ext4,0,Crucial,0,GOOD,NVMe Solid-State Storage,True
+SIM-MEC-0143,493.3,SATA,HDD,exfat,0,Western Digital,1,PASSED,Mechanical Hard Disk Drive,True
+SIM-SAT-0256,997.4,SATA,SATA SSD,ext3,0,SanDisk,0,PASSED (Health: 98%),SATA Solid-State Drive,True
+SIM-MEC-0017,2006.3,SCSI,HDD,ext4,0,Western Digital,1,WARNING (Reallocated Sectors),Mechanical Hard Disk Drive,True
+SIM-MEC-0048,1992.4,SATA,HDD,exfat,0,Western Digital,1,PASSED,Mechanical Hard Disk Drive,True
+SIM-MEC-0061,3995.4,SATA,HDD,exfat,0,Western Digital,1,PASSED,Mechanical Hard Disk Drive,True
+SIM-USB-0214,256.0,USB,USB flash drive,exfat,1,SanDisk,0,Unknown,USB Removable Flash Storage,True
+SIM-SAT-0043,117.7,SATA,SATA SSD,ext4,0,ADATA,0,GOOD (Health: 92%),SATA Solid-State Drive,True
+SIM-LEG-0189,80.0,unknown,unknown,unknown,0,Unknown,0,Unknown,Legacy / Unknown Storage Device,True
+SIM-NVM-0194,999.2,NVMe,NVMe SSD,ntfs,0,Intel,0,PASSED (Health: 95%),NVMe Solid-State Storage,True
+SIM-SAT-0076,242.4,SATA,SATA SSD,exfat,0,Crucial,0,GOOD (Health: 92%),SATA Solid-State Drive,True
+SIM-LEG-0182,80.0,unknown,unknown,swap,0,LegacyDevice,0,Unknown,Legacy / Unknown Storage Device,True
+SIM-SAT-0097,999.9,SATA,SATA SSD,ntfs,0,Samsung,0,PASSED,SATA Solid-State Drive,True
+SIM-USB-0153,32.0,USB,USB flash drive,vfat,0,Kingston,0,Unknown,USB Removable Flash Storage,True
+SIM-NVM-0158,497.7,NVMe,NVMe SSD,apfs,0,Seagate,0,PASSED (Health: 99%),NVMe Solid-State Storage,True
+SIM-LEG-0233,0.0,unknown,unknown,raw,0,LegacyDevice,1,Unknown,Legacy / Unknown Storage Device,True
+SIM-USB-0185,16.0,USB,USB flash drive,fat32,0,SanDisk,0,Unknown,USB Removable Flash Storage,True
+SIM-SAT-0298,1998.7,SATA,SATA SSD,exfat,0,Kingston,0,PASSED (Health: 98%),SATA Solid-State Drive,True
+SIM-SAT-0294,502.2,SATA,SATA SSD,ext4,0,SanDisk,0,PASSED,SATA Solid-State Drive,True
+SIM-NVM-0100,1000.2,NVMe,NVMe SSD,apfs,0,Seagate,0,GOOD,NVMe Solid-State Storage,True
+SIM-MEC-0130,11994.8,SCSI,HDD,ntfs,0,Toshiba,1,GOOD,Mechanical Hard Disk Drive,True
+SIM-LEG-0205,10.0,unknown,unknown,unknown,0,Unknown,1,Unknown,Legacy / Unknown Storage Device,True
+SIM-MEC-0260,2009.2,SATA,HDD,ntfs,0,Toshiba,1,GOOD,Mechanical Hard Disk Drive,True
+SIM-LEG-0273,0.0,unknown,unknown,raw,0,Unknown,1,Unknown,Legacy / Unknown Storage Device,True
+SIM-SAT-0259,121.6,SATA,SATA SSD,ntfs,0,Samsung,0,PASSED (Health: 98%),SATA Solid-State Drive,True
+SIM-NVM-0109,2001.1,NVMe,NVMe SSD,xfs,0,Seagate,0,GOOD,NVMe Solid-State Storage,True
+SIM-SAT-0035,119.5,SATA,SATA SSD,exfat,0,ADATA,0,GOOD (Health: 92%),SATA Solid-State Drive,True
+SIM-MEC-0132,12003.7,SATA,HDD,exfat,0,Toshiba,1,PASSED,Mechanical Hard Disk Drive,True
+SIM-NVM-0278,3997.2,NVMe,NVMe SSD,apfs,0,Intel,0,PASSED (Health: 95%),NVMe Solid-State Storage,True
+SIM-USB-0045,128.0,USB,USB flash drive,fat32,0,PNY,0,Unknown,USB Removable Flash Storage,True
+SIM-MEC-0055,11996.2,SATA,HDD,ext4,0,Western Digital,1,WARNING (Reallocated Sectors),Mechanical Hard Disk Drive,True
+SIM-NVM-0300,3996.5,NVMe,NVMe SSD,ntfs,0,Samsung,0,GOOD,NVMe Solid-State Storage,True
+SIM-NVM-0120,499.9,NVMe,NVMe SSD,xfs,0,Intel,0,PASSED (Health: 95%),NVMe Solid-State Storage,True
+SIM-USB-0292,128.0,USB,USB flash drive,vfat,0,PNY,0,Unknown,USB Removable Flash Storage,True
+SIM-SAT-0034,122.7,SATA,SATA SSD,exfat,0,SanDisk,0,PASSED,SATA Solid-State Drive,True
+SIM-SAT-0232,2001.0,SATA,SATA SSD,exfat,0,ADATA,0,PASSED,SATA Solid-State Drive,True
+SIM-NVM-0036,999.0,NVMe,NVMe SSD,xfs,0,Crucial,0,GOOD,NVMe Solid-State Storage,True
+SIM-USB-0279,16.0,USB,USB flash drive,vfat,0,Kingston,0,Unknown,USB Removable Flash Storage,True
+SIM-USB-0150,16.0,USB,USB flash drive,vfat,0,PNY,0,Unknown,USB Removable Flash Storage,True
+SIM-MEC-0165,1005.6,SCSI,HDD,ext4,0,Western Digital,1,GOOD,Mechanical Hard Disk Drive,True
+SIM-LEG-0193,0.0,unknown,unknown,unknown,0,Generic,0,Unknown,Legacy / Unknown Storage Device,True
+SIM-USB-0075,256.0,USB,USB flash drive,exfat,0,Transcend,0,Unknown,USB Removable Flash Storage,True
+SIM-LEG-0087,80.0,unknown,unknown,raw,0,LegacyDevice,1,Unknown,Legacy / Unknown Storage Device,True
+SIM-SAT-0229,998.4,SATA,SATA SSD,ext3,0,Samsung,0,PASSED,SATA Solid-State Drive,True
+SIM-MEC-0294,1001.5,SATA,HDD,exfat,0,Seagate,1,PASSED,Mechanical Hard Disk Drive,True
+SIM-USB-0259,32.0,USB,USB flash drive,vfat,1,Kingston,0,Unknown,USB Removable Flash Storage,True
+SIM-USB-0085,32.0,USB,USB flash drive,exfat,1,SanDisk,0,Unknown,USB Removable Flash Storage,True
+SIM-USB-0291,64.0,USB,USB flash drive,exfat,0,Lexar,0,Unknown,USB Removable Flash Storage,True
+SIM-MEC-0141,4001.7,SCSI,HDD,ext4,0,Western Digital,1,GOOD,Mechanical Hard Disk Drive,True
+SIM-LEG-0027,80.0,unknown,unknown,unknown,0,Generic,1,Unknown,Legacy / Unknown Storage Device,True
+SIM-NVM-0137,248.5,NVMe,NVMe SSD,ext4,0,Crucial,0,PASSED (Health: 95%),NVMe Solid-State Storage,True
+SIM-USB-0110,128.0,USB,USB flash drive,fat32,1,Kingston,0,Unknown,USB Removable Flash Storage,True
+SIM-SAT-0268,118.8,SATA,SATA SSD,ext4,0,Crucial,0,PASSED (Health: 98%),SATA Solid-State Drive,True
+SIM-NVM-0245,1997.8,NVMe,NVMe SSD,ext4,0,Intel,0,PASSED (Health: 99%),NVMe Solid-State Storage,True
+SIM-NVM-0059,3997.5,NVMe,NVMe SSD,btrfs,0,Samsung,0,GOOD,NVMe Solid-State Storage,True
+SIM-SAT-0202,500.3,SATA,SATA SSD,ext3,0,ADATA,0,PASSED (Health: 98%),SATA Solid-State Drive,True
+SIM-LEG-0121,80.0,unknown,unknown,swap,0,Unknown,0,Unknown,Legacy / Unknown Storage Device,True
+SIM-USB-0108,8.0,USB,USB flash drive,exfat,0,Transcend,0,Unknown,USB Removable Flash Storage,True
+SIM-SAT-0068,237.4,SATA,SATA SSD,exfat,0,Samsung,0,PASSED (Health: 98%),SATA Solid-State Drive,True
+SIM-MEC-0255,3998.7,SATA,HDD,exfat,0,Seagate,1,GOOD,Mechanical Hard Disk Drive,True
+SIM-SAT-0290,1000.4,SATA,SATA SSD,ext4,0,ADATA,0,GOOD (Health: 92%),SATA Solid-State Drive,True
+SIM-LEG-0164,0.0,unknown,unknown,raw,0,Generic,1,Unknown,Legacy / Unknown Storage Device,True
+SIM-LEG-0140,10.0,unknown,unknown,swap,0,LegacyDevice,0,Unknown,Legacy / Unknown Storage Device,True
+SIM-NVM-0255,1000.1,NVMe,NVMe SSD,btrfs,0,Intel,0,PASSED (Health: 99%),NVMe Solid-State Storage,True
+SIM-USB-0068,256.0,USB,USB flash drive,fat32,1,Transcend,0,Unknown,USB Removable Flash Storage,True
+SIM-LEG-0104,10.0,unknown,unknown,swap,0,LegacyDevice,1,Unknown,Legacy / Unknown Storage Device,True
+SIM-LEG-0112,80.0,unknown,unknown,unknown,0,Unknown,0,Unknown,Legacy / Unknown Storage Device,True
+SIM-MEC-0015,490.0,SCSI,HDD,exfat,0,Western Digital,1,PASSED,Mechanical Hard Disk Drive,True
+SIM-SAT-0238,117.2,SATA,SATA SSD,ext4,0,ADATA,0,GOOD (Health: 92%),SATA Solid-State Drive,True
+SIM-SAT-0016,497.5,SATA,SATA SSD,exfat,0,Kingston,0,PASSED (Health: 98%),SATA Solid-State Drive,True
+SIM-NVM-0006,252.6,NVMe,NVMe SSD,apfs,0,Intel,0,PASSED (Health: 99%),NVMe Solid-State Storage,True
+SIM-NVM-0055,252.5,NVMe,NVMe SSD,btrfs,0,Samsung,0,PASSED (Health: 99%),NVMe Solid-State Storage,True
+SIM-SAT-0160,241.1,SATA,SATA SSD,ext3,0,Crucial,0,PASSED (Health: 98%),SATA Solid-State Drive,True
+SIM-USB-0050,64.0,USB,USB flash drive,exfat,0,Kingston,0,Unknown,USB Removable Flash Storage,True
+SIM-USB-0246,256.0,USB,USB flash drive,exfat,0,SanDisk,0,Unknown,USB Removable Flash Storage,True
+SIM-USB-0112,64.0,USB,USB flash drive,fat32,1,PNY,0,Unknown,USB Removable Flash Storage,True
+SIM-MEC-0023,507.9,SATA,HDD,ext4,0,HGST,1,PASSED,Mechanical Hard Disk Drive,True
+SIM-USB-0299,256.0,USB,USB flash drive,vfat,0,SanDisk,0,Unknown,USB Removable Flash Storage,True
+SIM-MEC-0019,1997.4,SCSI,HDD,ntfs,0,HGST,1,PASSED,Mechanical Hard Disk Drive,True
+SIM-NVM-0087,246.2,NVMe,NVMe SSD,btrfs,0,Western Digital,0,PASSED (Health: 95%),NVMe Solid-State Storage,True
+SIM-LEG-0280,40.0,unknown,unknown,raw,0,LegacyDevice,1,Unknown,Legacy / Unknown Storage Device,True
+SIM-USB-0235,256.0,USB,USB flash drive,fat32,0,Kingston,0,Unknown,USB Removable Flash Storage,True
+SIM-SAT-0293,502.2,SATA,SATA SSD,exfat,0,SanDisk,0,PASSED,SATA Solid-State Drive,True
+SIM-MEC-0182,503.2,SCSI,HDD,ext4,0,Western Digital,1,WARNING (Reallocated Sectors),Mechanical Hard Disk Drive,True
+SIM-SAT-0081,1001.8,SATA,SATA SSD,ext4,0,Kingston,0,PASSED (Health: 98%),SATA Solid-State Drive,True
+SIM-SAT-0109,997.3,SATA,SATA SSD,exfat,0,Kingston,0,PASSED (Health: 98%),SATA Solid-State Drive,True
+SIM-NVM-0281,3995.5,NVMe,NVMe SSD,xfs,0,Crucial,0,PASSED (Health: 99%),NVMe Solid-State Storage,True
+SIM-USB-0264,16.0,USB,USB flash drive,fat32,0,Kingston,0,Unknown,USB Removable Flash Storage,True
+SIM-USB-0047,64.0,USB,USB flash drive,exfat,0,Transcend,0,Unknown,USB Removable Flash Storage,True
+SIM-USB-0239,64.0,USB,USB flash drive,vfat,0,Transcend,0,Unknown,USB Removable Flash Storage,True
+SIM-SAT-0059,502.8,SATA,SATA SSD,exfat,0,SanDisk,0,GOOD (Health: 92%),SATA Solid-State Drive,True
+SIM-LEG-0250,80.0,unknown,unknown,unknown,0,LegacyDevice,1,Unknown,Legacy / Unknown Storage Device,True
+SIM-SAT-0260,1997.3,SATA,SATA SSD,exfat,0,SanDisk,0,PASSED (Health: 98%),SATA Solid-State Drive,True
+SIM-LEG-0109,10.0,unknown,unknown,unknown,0,LegacyDevice,1,Unknown,Legacy / Unknown Storage Device,True
+SIM-MEC-0239,1992.6,SCSI,HDD,ext4,0,Toshiba,1,PASSED,Mechanical Hard Disk Drive,True
+SIM-NVM-0014,997.1,NVMe,NVMe SSD,btrfs,0,Samsung,0,PASSED (Health: 95%),NVMe Solid-State Storage,True
+SIM-NVM-0182,2004.7,NVMe,NVMe SSD,xfs,0,Crucial,0,PASSED (Health: 95%),NVMe Solid-State Storage,True
+SIM-MEC-0170,2005.1,SATA,HDD,exfat,0,Seagate,1,PASSED,Mechanical Hard Disk Drive,True
+SIM-LEG-0010,80.0,unknown,unknown,raw,0,Generic,1,Unknown,Legacy / Unknown Storage Device,True
+SIM-NVM-0136,1003.5,NVMe,NVMe SSD,btrfs,0,Samsung,0,GOOD,NVMe Solid-State Storage,True
+SIM-MEC-0087,3990.8,SATA,HDD,ntfs,0,Western Digital,1,PASSED,Mechanical Hard Disk Drive,True
+SIM-USB-0176,64.0,USB,USB flash drive,vfat,0,SanDisk,0,Unknown,USB Removable Flash Storage,True
+SIM-USB-0073,128.0,USB,USB flash drive,vfat,0,Transcend,0,Unknown,USB Removable Flash Storage,True
+SIM-MEC-0022,11993.0,SCSI,HDD,ntfs,0,HGST,1,WARNING (Reallocated Sectors),Mechanical Hard Disk Drive,True
+SIM-SAT-0126,121.2,SATA,SATA SSD,exfat,0,Kingston,0,PASSED (Health: 98%),SATA Solid-State Drive,True
+SIM-NVM-0295,247.4,NVMe,NVMe SSD,btrfs,0,Intel,0,GOOD,NVMe Solid-State Storage,True
+SIM-NVM-0177,1999.4,NVMe,NVMe SSD,xfs,0,Samsung,0,GOOD,NVMe Solid-State Storage,True
+SIM-LEG-0025,40.0,unknown,unknown,raw,0,LegacyDevice,1,Unknown,Legacy / Unknown Storage Device,True
+SIM-LEG-0003,10.0,unknown,unknown,unknown,0,Unknown,0,Unknown,Legacy / Unknown Storage Device,True
+SIM-NVM-0286,3995.5,NVMe,NVMe SSD,ntfs,0,Crucial,0,PASSED (Health: 99%),NVMe Solid-State Storage,True
+SIM-MEC-0249,7991.6,SATA,HDD,exfat,0,Seagate,1,PASSED,Mechanical Hard Disk Drive,True
+SIM-MEC-0269,1999.7,SCSI,HDD,exfat,0,Toshiba,1,WARNING (Reallocated Sectors),Mechanical Hard Disk Drive,True
+SIM-SAT-0036,239.3,SATA,SATA SSD,ntfs,0,Samsung,0,PASSED,SATA Solid-State Drive,True
+SIM-SAT-0292,1000.3,SATA,SATA SSD,ntfs,0,Crucial,0,GOOD (Health: 92%),SATA Solid-State Drive,True
+SIM-USB-0007,128.0,USB,USB flash drive,exfat,1,Kingston,0,Unknown,USB Removable Flash Storage,True
+SIM-MEC-0252,11993.1,SCSI,HDD,ntfs,0,Toshiba,1,WARNING (Reallocated Sectors),Mechanical Hard Disk Drive,True
+SIM-USB-0010,32.0,USB,USB flash drive,vfat,1,Kingston,0,Unknown,USB Removable Flash Storage,True
+SIM-SAT-0142,2001.4,SATA,SATA SSD,ext3,0,Kingston,0,PASSED,SATA Solid-State Drive,True
+SIM-NVM-0180,252.6,NVMe,NVMe SSD,btrfs,0,Intel,0,PASSED (Health: 99%),NVMe Solid-State Storage,True
+SIM-USB-0249,64.0,USB,USB flash drive,exfat,0,Transcend,0,Unknown,USB Removable Flash Storage,True
+SIM-LEG-0287,40.0,unknown,unknown,swap,0,Unknown,0,Unknown,Legacy / Unknown Storage Device,True
+SIM-MEC-0031,508.5,SCSI,HDD,exfat,0,Toshiba,1,WARNING (Reallocated Sectors),Mechanical Hard Disk Drive,True
+SIM-MEC-0120,8008.0,SATA,HDD,ntfs,0,HGST,1,PASSED,Mechanical Hard Disk Drive,True
+SIM-MEC-0107,11993.3,SCSI,HDD,ntfs,0,Seagate,1,PASSED,Mechanical Hard Disk Drive,True
+SIM-SAT-0283,1000.8,SATA,SATA SSD,ntfs,0,Kingston,0,PASSED (Health: 98%),SATA Solid-State Drive,True
+SIM-NVM-0025,2000.3,NVMe,NVMe SSD,ext4,0,Samsung,0,GOOD,NVMe Solid-State Storage,True
+SIM-MEC-0164,4009.7,SCSI,HDD,exfat,0,Toshiba,1,PASSED,Mechanical Hard Disk Drive,True
+SIM-MEC-0191,1998.5,SATA,HDD,ntfs,0,Seagate,1,PASSED,Mechanical Hard Disk Drive,True
+SIM-MEC-0158,1004.8,SATA,HDD,exfat,0,Toshiba,1,WARNING (Reallocated Sectors),Mechanical Hard Disk Drive,True
+SIM-MEC-0276,8002.6,SCSI,HDD,ntfs,0,Western Digital,1,WARNING (Reallocated Sectors),Mechanical Hard Disk Drive,True
+SIM-LEG-0267,10.0,unknown,unknown,raw,0,Generic,0,Unknown,Legacy / Unknown Storage Device,True
+SIM-SAT-0003,239.6,SATA,SATA SSD,exfat,0,SanDisk,0,GOOD (Health: 92%),SATA Solid-State Drive,True
+SIM-MEC-0215,993.8,SCSI,HDD,ntfs,0,HGST,1,PASSED,Mechanical Hard Disk Drive,True
+SIM-MEC-0140,494.8,SCSI,HDD,ntfs,0,HGST,1,WARNING (Reallocated Sectors),Mechanical Hard Disk Drive,True
+SIM-LEG-0166,40.0,unknown,unknown,raw,0,Generic,0,Unknown,Legacy / Unknown Storage Device,True
+SIM-NVM-0115,495.6,NVMe,NVMe SSD,btrfs,0,Crucial,0,PASSED (Health: 95%),NVMe Solid-State Storage,True
+SIM-USB-0148,256.0,USB,USB flash drive,vfat,0,SanDisk,0,Unknown,USB Removable Flash Storage,True
+SIM-LEG-0040,0.0,unknown,unknown,swap,0,LegacyDevice,1,Unknown,Legacy / Unknown Storage Device,True
+SIM-LEG-0036,0.0,unknown,unknown,raw,0,Unknown,0,Unknown,Legacy / Unknown Storage Device,True
+SIM-MEC-0051,2001.3,SCSI,HDD,ext4,0,Western Digital,1,WARNING (Reallocated Sectors),Mechanical Hard Disk Drive,True
+SIM-USB-0105,8.0,USB,USB flash drive,vfat,1,Transcend,0,Unknown,USB Removable Flash Storage,True
+SIM-SAT-0099,241.6,SATA,SATA SSD,ext4,0,ADATA,0,PASSED (Health: 98%),SATA Solid-State Drive,True
+SIM-MEC-0208,3998.2,SATA,HDD,exfat,0,Toshiba,1,PASSED,Mechanical Hard Disk Drive,True
+SIM-USB-0149,256.0,USB,USB flash drive,vfat,1,Transcend,0,Unknown,USB Removable Flash Storage,True
+SIM-NVM-0179,4000.9,NVMe,NVMe SSD,btrfs,0,Crucial,0,PASSED (Health: 99%),NVMe Solid-State Storage,True
+SIM-LEG-0176,80.0,unknown,unknown,swap,0,Unknown,1,Unknown,Legacy / Unknown Storage Device,True
+SIM-LEG-0187,80.0,unknown,unknown,swap,0,LegacyDevice,0,Unknown,Legacy / Unknown Storage Device,True
+SIM-USB-0013,8.0,USB,USB flash drive,fat32,0,Lexar,0,Unknown,USB Removable Flash Storage,True
+SIM-USB-0203,128.0,USB,USB flash drive,vfat,0,SanDisk,0,Unknown,USB Removable Flash Storage,True
+SIM-NVM-0172,504.2,NVMe,NVMe SSD,ntfs,0,Seagate,0,GOOD,NVMe Solid-State Storage,True
+SIM-NVM-0047,500.4,NVMe,NVMe SSD,ntfs,0,Intel,0,PASSED (Health: 99%),NVMe Solid-State Storage,True
+SIM-SAT-0101,237.8,SATA,SATA SSD,ext3,0,Samsung,0,PASSED,SATA Solid-State Drive,True
+SIM-SAT-0270,1998.0,SATA,SATA SSD,ext3,0,Samsung,0,PASSED,SATA Solid-State Drive,True
+SIM-SAT-0155,237.4,SATA,SATA SSD,exfat,0,SanDisk,0,PASSED,SATA Solid-State Drive,True
+SIM-USB-0179,16.0,USB,USB flash drive,vfat,0,SanDisk,0,Unknown,USB Removable Flash Storage,True
+SIM-USB-0295,256.0,USB,USB flash drive,exfat,0,Lexar,0,Unknown,USB Removable Flash Storage,True
+SIM-SAT-0100,498.5,SATA,SATA SSD,ext3,0,Samsung,0,PASSED,SATA Solid-State Drive,True
+SIM-LEG-0114,80.0,unknown,unknown,swap,0,Generic,0,Unknown,Legacy / Unknown Storage Device,True
+SIM-LEG-0046,0.0,unknown,unknown,unknown,0,Generic,1,Unknown,Legacy / Unknown Storage Device,True
+SIM-NVM-0113,997.3,NVMe,NVMe SSD,btrfs,0,Crucial,0,PASSED (Health: 95%),NVMe Solid-State Storage,True
+SIM-MEC-0069,992.4,SATA,HDD,ntfs,0,Western Digital,1,PASSED,Mechanical Hard Disk Drive,True

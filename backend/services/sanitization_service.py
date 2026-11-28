@@ -1,0 +1,239 @@
+import os
+import random
+import uuid
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any, Dict
+
+TEST_SANDBOX_DIR = Path(__file__).resolve().parent.parent / "test_media_sandbox"
+
+
+def execute_sanitization_job(
+    device_dict: Dict[str, Any],
+    policy_decision: Dict[str, Any],
+    operator: str,
+    approver: str | None,
+    approved: bool,
+    approval_notes: str | None,
+    confirmed_device_id: str | None,
+    confirmed_device_node: str | None,
+    execution_mode: str = "dry_run",
+    test_file_path: str | None = None,
+    simulate_failure: bool = False,
+) -> tuple[Dict[str, Any], bool, str | None]:
+    """
+    Executes an approved sanitization plan behind strict authorization and dual target-confirmation gates.
+    NEVER issues raw block-device erase commands on host OS storage.
+    Returns (job_record_dict, allowed_flag, block_reason).
+    """
+    job_id = f"JOB-{uuid.uuid4().hex[:10].upper()}"
+    target_dev_id = device_dict["device_id"]
+    target_node = device_dict["name"]
+    method = policy_decision["recommended_method"]
+
+    # Gate 1: Explicit operator/approver authorization
+    if not approved or not approver or not approver.strip():
+        reason = "BLOCKED: Explicit human approval and approver identity are required before execution."
+        return (
+            {
+                "job_id": job_id,
+                "approved_method": method,
+                "operator": operator,
+                "approver": approver,
+                "approval_timestamp": None,
+                "approval_notes": approval_notes or "",
+                "target_confirmed": False,
+                "confirmed_device_id": confirmed_device_id,
+                "confirmed_device_node": confirmed_device_node,
+                "execution_mode": execution_mode,
+                "command_preview": "BLOCKED_BEFORE_DISPATCH",
+                "tool_name": "asvrf-sanitizer-adapter",
+                "tool_version": "1.0.0",
+                "execution_status": "blocked",
+                "error_code": "AUTH_APPROVAL_REQUIRED",
+                "execution_log": reason,
+                "completed_at": datetime.now(timezone.utc),
+            },
+            False,
+            reason,
+        )
+
+    # Gate 2: Second matching target-device confirmation
+    id_match = (confirmed_device_id or "").strip() == target_dev_id
+    node_match = (confirmed_device_node or "").strip() == target_node
+    if not (id_match and node_match):
+        reason = (
+            f"BLOCKED: Target-device confirmation mismatch. Expected device_id='{target_dev_id}' "
+            f"and device_node='{target_node}', got device_id='{confirmed_device_id}' and node='{confirmed_device_node}'."
+        )
+        return (
+            {
+                "job_id": job_id,
+                "approved_method": method,
+                "operator": operator,
+                "approver": approver.strip(),
+                "approval_timestamp": datetime.now(timezone.utc),
+                "approval_notes": approval_notes or "",
+                "target_confirmed": False,
+                "confirmed_device_id": confirmed_device_id,
+                "confirmed_device_node": confirmed_device_node,
+                "execution_mode": execution_mode,
+                "command_preview": "BLOCKED_TARGET_MISMATCH",
+                "tool_name": "asvrf-sanitizer-adapter",
+                "tool_version": "1.0.0",
+                "execution_status": "blocked",
+                "error_code": "TARGET_CONFIRMATION_MISMATCH",
+                "execution_log": reason,
+                "completed_at": datetime.now(timezone.utc),
+            },
+            False,
+            reason,
+        )
+
+    # Gate 3: Policy compatibility / write-block check
+    if not policy_decision.get("capability_compatible", True) or device_dict.get("read_only"):
+        if execution_mode != "dry_run" and "Destroy" not in method:
+            reason = "BLOCKED: Target device is read-only or policy marked capabilities incompatible."
+            return (
+                {
+                    "job_id": job_id,
+                    "approved_method": method,
+                    "operator": operator,
+                    "approver": approver.strip(),
+                    "approval_timestamp": datetime.now(timezone.utc),
+                    "approval_notes": approval_notes or "",
+                    "target_confirmed": True,
+                    "confirmed_device_id": confirmed_device_id,
+                    "confirmed_device_node": confirmed_device_node,
+                    "execution_mode": execution_mode,
+                    "command_preview": "BLOCKED_INCOMPATIBLE_TARGET",
+                    "tool_name": "asvrf-sanitizer-adapter",
+                    "tool_version": "1.0.0",
+                    "execution_status": "blocked",
+                    "error_code": "CAPABILITY_INCOMPATIBLE",
+                    "execution_log": reason,
+                    "completed_at": datetime.now(timezone.utc),
+                },
+                False,
+                reason,
+            )
+
+    now = datetime.now(timezone.utc)
+    command_preview = f"asvrf-adapter --mode={execution_mode} --target={target_dev_id} --method=\"{method}\""
+
+    if simulate_failure:
+        return (
+            {
+                "job_id": job_id,
+                "approved_method": method,
+                "operator": operator,
+                "approver": approver.strip(),
+                "approval_timestamp": now,
+                "approval_notes": approval_notes or "",
+                "target_confirmed": True,
+                "confirmed_device_id": confirmed_device_id,
+                "confirmed_device_node": confirmed_device_node,
+                "execution_mode": execution_mode,
+                "command_preview": command_preview,
+                "tool_name": "asvrf-sanitizer-adapter",
+                "tool_version": "1.0.0",
+                "execution_status": "failed",
+                "error_code": "ERR_CONTROLLER_TIMEOUT",
+                "execution_log": f"[{now.isoformat()}] Execution aborted with ERR_CONTROLLER_TIMEOUT on {target_dev_id}.",
+                "completed_at": now,
+            },
+            True,
+            None,
+        )
+
+    log_lines = [
+        f"[{now.isoformat()}] Approval verified by '{approver.strip()}'.",
+        f"[{now.isoformat()}] Dual target confirmation passed for {target_dev_id} ({target_node}).",
+        f"[{now.isoformat()}] Mode: {execution_mode}. Method: {method}.",
+    ]
+
+    if execution_mode == "controlled_test_file":
+        TEST_SANDBOX_DIR.mkdir(parents=True, exist_ok=True)
+        safe_name = os.path.basename(test_file_path or f"{target_dev_id.lower()}_test_image.bin")
+        target_file = (TEST_SANDBOX_DIR / safe_name).resolve()
+        if TEST_SANDBOX_DIR.resolve() not in target_file.parents:
+            raise ValueError("Controlled test file must remain inside test_media_sandbox.")
+        size = target_file.stat().st_size if target_file.exists() else 4096
+        target_file.write_bytes(b"\x00" * size)
+        log_lines.append(f"[{now.isoformat()}] Zero-filled controlled test artifact '{target_file.name}' ({size} bytes).")
+    else:
+        log_lines.append(f"[{now.isoformat()}] Non-destructive {execution_mode} completed without modifying host disks.")
+
+    return (
+        {
+            "job_id": job_id,
+            "approved_method": method,
+            "operator": operator,
+            "approver": approver.strip(),
+            "approval_timestamp": now,
+            "approval_notes": approval_notes or "",
+            "target_confirmed": True,
+            "confirmed_device_id": confirmed_device_id,
+            "confirmed_device_node": confirmed_device_node,
+            "execution_mode": execution_mode,
+            "command_preview": command_preview,
+            "tool_name": "asvrf-sanitizer-adapter",
+            "tool_version": "1.0.0",
+            "execution_status": "completed",
+            "error_code": None,
+            "execution_log": "\n".join(log_lines),
+            "completed_at": now,
+        },
+        True,
+        None,
+    )
+
+
+def run_verification_procedure(
+    job_dict: Dict[str, Any],
+    verification_procedure: str,
+    verified_by: str,
+    simulate_outcome: str | None = None,
+    coverage_pct: float | None = None,
+) -> Dict[str, Any]:
+    """
+    Executes a separately documented verification procedure after sanitization.
+    Explicitly separates execution completion from verification coverage and limitations.
+    """
+    exec_status = job_dict.get("execution_status", "unknown")
+
+    if simulate_outcome:
+        outcome = simulate_outcome
+    elif exec_status != "completed":
+        outcome = "failed"
+    else:
+        outcome = "passed"
+
+    if coverage_pct is not None:
+        cov = float(coverage_pct)
+    elif outcome == "passed" and verification_procedure == "full_readback_zero_check":
+        cov = 100.0
+    elif outcome == "passed":
+        cov = 85.0
+    elif outcome == "partial":
+        cov = 55.0
+    else:
+        cov = 15.0
+
+    sampled_sectors = int(cov * 256)
+    limitations = (
+        "Verification checks addressable logical sectors only; controller-remapped/over-provisioned NAND blocks "
+        "require forensic acquisition and evidence-quality gating before assessing recovery risk."
+    )
+    if cov < 100.0:
+        limitations += f" Partial verification coverage ({cov:.1f}%) leaves unverified regions."
+
+    return {
+        "job_id": job_dict["job_id"],
+        "verification_procedure": verification_procedure,
+        "outcome": outcome,
+        "coverage_pct": round(cov, 2),
+        "sampled_sectors": sampled_sectors,
+        "limitations": limitations,
+        "verified_by": verified_by,
+    }

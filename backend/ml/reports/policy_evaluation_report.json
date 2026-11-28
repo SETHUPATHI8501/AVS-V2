@@ -1,0 +1,15 @@
+{
+  "module": "M3 \u2014 Sanitization Policy Engine (NIST SP 800-88 Rev. 2)",
+  "policy_version": "ASVRF-POL-2026.1-NIST800-88r2",
+  "scenario_count": 80,
+  "device_aware_planner": {
+    "policy_agreement_rate": 0.9625,
+    "capability_compatibility_agreement": 1.0,
+    "unsafe_recommendation_rate": 0.0
+  },
+  "device_independent_baseline": {
+    "policy_agreement_rate": 0.7125,
+    "capability_compatibility_agreement": 0.9125,
+    "unsafe_recommendation_rate": 0.2125
+  }
+}

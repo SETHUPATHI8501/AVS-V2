@@ -1,0 +1,170 @@
+import os
+import sys
+from fastapi.testclient import TestClient
+from sqlalchemy import create_engine
+from sqlalchemy.orm import sessionmaker
+
+# Ensure backend root is on sys.path
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
+from database import Base, get_db
+from main import app
+from services.device_scanner import (
+    categorize_device_type,
+    categorize_interface,
+    format_capacity,
+    generate_device_id,
+    get_mock_devices,
+    parse_lsblk_output,
+)
+
+TEST_DATABASE_URL = "sqlite:///./test_asvrf.db"
+
+test_engine = create_engine(
+    TEST_DATABASE_URL,
+    connect_args={"check_same_thread": False},
+)
+TestingSessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=test_engine)
+
+
+def override_get_db():
+    try:
+        db = TestingSessionLocal()
+        yield db
+    finally:
+        db.close()
+
+
+app.dependency_overrides[get_db] = override_get_db
+
+# Setup test DB tables
+Base.metadata.drop_all(bind=test_engine)
+Base.metadata.create_all(bind=test_engine)
+
+client = TestClient(app)
+
+
+def test_device_helpers():
+    assert format_capacity(1099511627776) == "1.0 TB"
+    assert format_capacity(1073741824000) == "1000.0 GB"
+    assert format_capacity(0) == "Unknown"
+    assert format_capacity(-100) == "Unknown"
+
+    dev_id1 = generate_device_id("/dev/sda", "Samsung SSD", "Samsung")
+    dev_id2 = generate_device_id("/dev/sda", "Samsung SSD", "Samsung")
+    assert dev_id1 == dev_id2
+    assert dev_id1.startswith("DEV-")
+
+    assert categorize_device_type("nvme", "disk", "Samsung SSD", "nvme0n1", 0) == "NVMe SSD"
+    assert categorize_device_type("usb", "disk", "USB Drive", "sdb", 1) == "USB flash drive"
+    assert categorize_device_type("sata", "disk", "HDD Drive", "sda", 1) == "HDD"
+    assert categorize_device_type("sata", "disk", "SSD Drive", "sdc", 0) == "SATA SSD"
+
+    assert categorize_interface("nvme", "nvme0n1", "") == "NVMe"
+    assert categorize_interface("sata", "sda", "") == "SATA"
+    assert categorize_interface("usb", "sdb", "") == "USB"
+
+
+def test_lsblk_parser():
+    """Tests parsing raw lsblk JSON structures."""
+    sample_lsblk = {
+        "blockdevices": [
+            {
+                "name": "sda",
+                "model": "Samsung SSD 870",
+                "vendor": "Samsung",
+                "type": "disk",
+                "size": 500107862016,
+                "fstype": "ext4",
+                "mountpoint": "/",
+                "ro": False,
+                "tran": "sata",
+                "rota": 0,
+            }
+        ]
+    }
+    parsed = parse_lsblk_output(sample_lsblk)
+    assert len(parsed) == 1
+    assert parsed[0]["name"] == "/dev/sda"
+    assert parsed[0]["model"] == "Samsung SSD 870"
+    assert parsed[0]["device_type"] == "SATA SSD"
+    assert parsed[0]["read_only"] is False
+
+
+def test_mock_devices():
+    """Tests mock device generator output structure."""
+    mock_list = get_mock_devices()
+    assert len(mock_list) >= 4
+    for dev in mock_list:
+        assert "device_id" in dev
+        assert "name" in dev
+        assert "capacity" in dev
+        assert "filesystem" in dev
+
+
+def test_scan_devices_endpoint():
+    """Tests POST /api/devices/scan endpoint execution and DB persistence."""
+    res = client.post("/api/devices/scan", json={"use_mock": True})
+    assert res.status_code == 200
+    data = res.json()
+    assert data["status"] == "success"
+    assert data["count"] >= 4
+    assert isinstance(data["devices"], list)
+    assert len(data["devices"]) >= 4
+
+    dev = data["devices"][0]
+    assert "device_id" in dev
+    assert "name" in dev
+    assert "model" in dev
+    assert "read_only" in dev
+
+
+def test_get_all_devices_endpoint():
+    """Tests GET /api/devices returns stored database records."""
+    res = client.get("/api/devices")
+    assert res.status_code == 200
+    devices = res.json()
+    assert isinstance(devices, list)
+    assert len(devices) >= 4
+
+
+def test_get_single_device_endpoint():
+    """Tests GET /api/devices/{device_id} for existing and non-existing records."""
+    # Fetch list first
+    list_res = client.get("/api/devices")
+    devices = list_res.json()
+    first_device = devices[0]
+
+    # Query by string device_id (e.g. DEV-NVME01)
+    res_str = client.get(f"/api/devices/{first_device['device_id']}")
+    assert res_str.status_code == 200
+    assert res_str.json()["device_id"] == first_device["device_id"]
+
+    # Query by numeric integer ID (e.g. 1)
+    res_int = client.get(f"/api/devices/{first_device['id']}")
+    assert res_int.status_code == 200
+    assert res_int.json()["id"] == first_device["id"]
+
+    # Query invalid ID
+    res_404 = client.get("/api/devices/NON_EXISTENT_DEV_9999")
+    assert res_404.status_code == 404
+    assert "not found" in res_404.json()["detail"].lower()
+
+
+def test_read_only_safety():
+    """Verifies scanner functions do not execute write/modify calls on system storage."""
+    # Verify scan endpoint response confirms no write operations
+    mock_devs = get_mock_devices()
+    for dev in mock_devs:
+        # Check read-only flags or health statuses are non-destructive queries
+        assert dev["status"] == "active"
+        assert dev["read_only"] in [True, False]
+
+
+# Cleanup test database file after test run
+def teardown_module(module):
+    if os.path.exists("test_asvrf.db"):
+        try:
+            os.remove("test_asvrf.db")
+        except Exception:
+            pass

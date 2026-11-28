@@ -1,0 +1,57 @@
+{
+  "model_type": "RandomForestClassifier",
+  "n_estimators": 120,
+  "max_depth": 12,
+  "train_samples": 1050,
+  "validation_samples": 225,
+  "test_samples": 225,
+  "validation_accuracy": 1.0,
+  "test_accuracy": 1.0,
+  "precision_weighted": 1.0,
+  "recall_weighted": 1.0,
+  "f1_weighted": 1.0,
+  "confusion_matrix": {
+    "Legacy / Unknown Storage Device": {
+      "Legacy / Unknown Storage Device": 45,
+      "Mechanical Hard Disk Drive": 0,
+      "NVMe Solid-State Storage": 0,
+      "SATA Solid-State Drive": 0,
+      "USB Removable Flash Storage": 0
+    },
+    "Mechanical Hard Disk Drive": {
+      "Legacy / Unknown Storage Device": 0,
+      "Mechanical Hard Disk Drive": 45,
+      "NVMe Solid-State Storage": 0,
+      "SATA Solid-State Drive": 0,
+      "USB Removable Flash Storage": 0
+    },
+    "NVMe Solid-State Storage": {
+      "Legacy / Unknown Storage Device": 0,
+      "Mechanical Hard Disk Drive": 0,
+      "NVMe Solid-State Storage": 45,
+      "SATA Solid-State Drive": 0,
+      "USB Removable Flash Storage": 0
+    },
+    "SATA Solid-State Drive": {
+      "Legacy / Unknown Storage Device": 0,
+      "Mechanical Hard Disk Drive": 0,
+      "NVMe Solid-State Storage": 0,
+      "SATA Solid-State Drive": 45,
+      "USB Removable Flash Storage": 0
+    },
+    "USB Removable Flash Storage": {
+      "Legacy / Unknown Storage Device": 0,
+      "Mechanical Hard Disk Drive": 0,
+      "NVMe Solid-State Storage": 0,
+      "SATA Solid-State Drive": 0,
+      "USB Removable Flash Storage": 45
+    }
+  },
+  "categories": [
+    "Legacy / Unknown Storage Device",
+    "Mechanical Hard Disk Drive",
+    "NVMe Solid-State Storage",
+    "SATA Solid-State Drive",
+    "USB Removable Flash Storage"
+  ]
+}

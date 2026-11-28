@@ -1,0 +1,81 @@
+scenario_id,media_type,interface,supports_crypto_erase,supports_nvme_sanitize,supports_ata_secure_erase,supports_overwrite,write_blocked,smart_failed,data_sensitivity,disposition,encryption_status,expected_action,expected_capability_compatible,policy_standard,source_type,schema_version
+POL-D2-0001,NVMe SSD,NVMe,1,1,0,1,0,0,low,internal_reuse,none,Clear,1,NIST SP 800-88 Rev. 2,reviewed,ASVRF-DATASET-v2.1
+POL-D2-0002,NVMe SSD,NVMe,1,1,0,1,0,0,low,external_transfer,hardware_sed,Purge,1,NIST SP 800-88 Rev. 2,reviewed,ASVRF-DATASET-v2.1
+POL-D2-0003,NVMe SSD,NVMe,1,1,0,1,0,0,low,repair_rma,hardware_sed,Purge,1,NIST SP 800-88 Rev. 2,reviewed,ASVRF-DATASET-v2.1
+POL-D2-0004,NVMe SSD,NVMe,1,1,0,1,0,0,low,disposal_recycle,none,Destroy,1,NIST SP 800-88 Rev. 2,reviewed,ASVRF-DATASET-v2.1
+POL-D2-0005,NVMe SSD,NVMe,1,1,0,1,0,0,moderate,internal_reuse,software_fde,Clear,1,NIST SP 800-88 Rev. 2,reviewed,ASVRF-DATASET-v2.1
+POL-D2-0006,NVMe SSD,NVMe,1,1,0,1,0,0,moderate,external_transfer,none,Purge,1,NIST SP 800-88 Rev. 2,reviewed,ASVRF-DATASET-v2.1
+POL-D2-0007,NVMe SSD,NVMe,1,1,0,1,0,0,moderate,repair_rma,software_fde,Purge,1,NIST SP 800-88 Rev. 2,reviewed,ASVRF-DATASET-v2.1
+POL-D2-0008,NVMe SSD,NVMe,1,1,0,1,0,0,moderate,disposal_recycle,none,Destroy,1,NIST SP 800-88 Rev. 2,reviewed,ASVRF-DATASET-v2.1
+POL-D2-0009,NVMe SSD,NVMe,1,1,0,1,0,0,high,internal_reuse,software_fde,Purge,1,NIST SP 800-88 Rev. 2,reviewed,ASVRF-DATASET-v2.1
+POL-D2-0010,NVMe SSD,NVMe,1,1,0,1,0,0,high,external_transfer,hardware_sed,Purge,1,NIST SP 800-88 Rev. 2,reviewed,ASVRF-DATASET-v2.1
+POL-D2-0011,NVMe SSD,NVMe,1,1,0,1,0,0,high,repair_rma,none,Purge,1,NIST SP 800-88 Rev. 2,reviewed,ASVRF-DATASET-v2.1
+POL-D2-0012,NVMe SSD,NVMe,1,1,0,1,0,0,high,disposal_recycle,none,Destroy,1,NIST SP 800-88 Rev. 2,reviewed,ASVRF-DATASET-v2.1
+POL-D2-0013,NVMe SSD,NVMe,1,1,0,1,0,0,restricted,internal_reuse,none,Purge,1,NIST SP 800-88 Rev. 2,reviewed,ASVRF-DATASET-v2.1
+POL-D2-0014,NVMe SSD,NVMe,1,1,0,1,0,0,restricted,external_transfer,software_fde,Purge,1,NIST SP 800-88 Rev. 2,reviewed,ASVRF-DATASET-v2.1
+POL-D2-0015,NVMe SSD,NVMe,1,1,0,1,0,0,restricted,repair_rma,hardware_sed,Purge,1,NIST SP 800-88 Rev. 2,reviewed,ASVRF-DATASET-v2.1
+POL-D2-0016,NVMe SSD,NVMe,1,1,0,1,0,0,restricted,disposal_recycle,none,Destroy,1,NIST SP 800-88 Rev. 2,reviewed,ASVRF-DATASET-v2.1
+POL-D2-0017,SATA SSD,SATA,1,0,1,1,0,0,low,internal_reuse,hardware_sed,Clear,1,NIST SP 800-88 Rev. 2,reviewed,ASVRF-DATASET-v2.1
+POL-D2-0018,SATA SSD,SATA,1,0,1,1,0,0,low,external_transfer,hardware_sed,Purge,1,NIST SP 800-88 Rev. 2,reviewed,ASVRF-DATASET-v2.1
+POL-D2-0019,SATA SSD,SATA,1,0,1,1,0,0,low,repair_rma,hardware_sed,Purge,1,NIST SP 800-88 Rev. 2,reviewed,ASVRF-DATASET-v2.1
+POL-D2-0020,SATA SSD,SATA,1,0,1,1,0,0,low,disposal_recycle,none,Destroy,1,NIST SP 800-88 Rev. 2,reviewed,ASVRF-DATASET-v2.1
+POL-D2-0021,SATA SSD,SATA,1,0,1,1,0,0,moderate,internal_reuse,hardware_sed,Clear,1,NIST SP 800-88 Rev. 2,reviewed,ASVRF-DATASET-v2.1
+POL-D2-0022,SATA SSD,SATA,1,0,1,1,0,0,moderate,external_transfer,hardware_sed,Purge,1,NIST SP 800-88 Rev. 2,reviewed,ASVRF-DATASET-v2.1
+POL-D2-0023,SATA SSD,SATA,1,0,1,1,0,0,moderate,repair_rma,hardware_sed,Purge,1,NIST SP 800-88 Rev. 2,reviewed,ASVRF-DATASET-v2.1
+POL-D2-0024,SATA SSD,SATA,1,0,1,1,0,0,moderate,disposal_recycle,software_fde,Destroy,1,NIST SP 800-88 Rev. 2,reviewed,ASVRF-DATASET-v2.1
+POL-D2-0025,SATA SSD,SATA,1,0,1,1,0,0,high,internal_reuse,hardware_sed,Purge,1,NIST SP 800-88 Rev. 2,reviewed,ASVRF-DATASET-v2.1
+POL-D2-0026,SATA SSD,SATA,1,0,1,1,0,0,high,external_transfer,software_fde,Purge,1,NIST SP 800-88 Rev. 2,reviewed,ASVRF-DATASET-v2.1
+POL-D2-0027,SATA SSD,SATA,1,0,1,1,0,0,high,repair_rma,none,Purge,1,NIST SP 800-88 Rev. 2,reviewed,ASVRF-DATASET-v2.1
+POL-D2-0028,SATA SSD,SATA,1,0,1,1,0,0,high,disposal_recycle,software_fde,Destroy,1,NIST SP 800-88 Rev. 2,reviewed,ASVRF-DATASET-v2.1
+POL-D2-0029,SATA SSD,SATA,1,0,1,1,0,0,restricted,internal_reuse,none,Purge,1,NIST SP 800-88 Rev. 2,reviewed,ASVRF-DATASET-v2.1
+POL-D2-0030,SATA SSD,SATA,1,0,1,1,0,0,restricted,external_transfer,none,Purge,1,NIST SP 800-88 Rev. 2,reviewed,ASVRF-DATASET-v2.1
+POL-D2-0031,SATA SSD,SATA,1,0,1,1,0,0,restricted,repair_rma,hardware_sed,Purge,1,NIST SP 800-88 Rev. 2,reviewed,ASVRF-DATASET-v2.1
+POL-D2-0032,SATA SSD,SATA,1,0,1,1,0,0,restricted,disposal_recycle,software_fde,Destroy,1,NIST SP 800-88 Rev. 2,reviewed,ASVRF-DATASET-v2.1
+POL-D2-0033,HDD,SATA,0,0,1,1,0,0,low,internal_reuse,none,Clear,1,NIST SP 800-88 Rev. 2,reviewed,ASVRF-DATASET-v2.1
+POL-D2-0034,HDD,SATA,0,0,1,1,0,0,low,external_transfer,none,Purge,1,NIST SP 800-88 Rev. 2,reviewed,ASVRF-DATASET-v2.1
+POL-D2-0035,HDD,SATA,0,0,1,1,0,0,low,repair_rma,none,Purge,1,NIST SP 800-88 Rev. 2,reviewed,ASVRF-DATASET-v2.1
+POL-D2-0036,HDD,SATA,0,0,1,1,0,1,low,disposal_recycle,none,Destroy,1,NIST SP 800-88 Rev. 2,reviewed,ASVRF-DATASET-v2.1
+POL-D2-0037,HDD,SATA,0,0,1,1,0,0,moderate,internal_reuse,hardware_sed,Clear,1,NIST SP 800-88 Rev. 2,reviewed,ASVRF-DATASET-v2.1
+POL-D2-0038,HDD,SATA,0,0,1,1,0,0,moderate,external_transfer,software_fde,Purge,1,NIST SP 800-88 Rev. 2,reviewed,ASVRF-DATASET-v2.1
+POL-D2-0039,HDD,SATA,0,0,1,1,0,0,moderate,repair_rma,hardware_sed,Purge,1,NIST SP 800-88 Rev. 2,reviewed,ASVRF-DATASET-v2.1
+POL-D2-0040,HDD,SATA,0,0,1,1,0,0,moderate,disposal_recycle,none,Destroy,1,NIST SP 800-88 Rev. 2,reviewed,ASVRF-DATASET-v2.1
+POL-D2-0041,HDD,SATA,0,0,1,1,0,0,high,internal_reuse,none,Purge,1,NIST SP 800-88 Rev. 2,reviewed,ASVRF-DATASET-v2.1
+POL-D2-0042,HDD,SATA,0,0,1,1,0,0,high,external_transfer,hardware_sed,Purge,1,NIST SP 800-88 Rev. 2,reviewed,ASVRF-DATASET-v2.1
+POL-D2-0043,HDD,SATA,0,0,1,1,0,0,high,repair_rma,hardware_sed,Purge,1,NIST SP 800-88 Rev. 2,reviewed,ASVRF-DATASET-v2.1
+POL-D2-0044,HDD,SATA,0,0,1,1,0,0,high,disposal_recycle,hardware_sed,Destroy,1,NIST SP 800-88 Rev. 2,reviewed,ASVRF-DATASET-v2.1
+POL-D2-0045,HDD,SATA,0,0,1,1,0,1,restricted,internal_reuse,hardware_sed,Destroy,1,NIST SP 800-88 Rev. 2,reviewed,ASVRF-DATASET-v2.1
+POL-D2-0046,HDD,SATA,0,0,1,1,0,0,restricted,external_transfer,software_fde,Destroy,1,NIST SP 800-88 Rev. 2,reviewed,ASVRF-DATASET-v2.1
+POL-D2-0047,HDD,SATA,0,0,1,1,0,0,restricted,repair_rma,none,Destroy,1,NIST SP 800-88 Rev. 2,reviewed,ASVRF-DATASET-v2.1
+POL-D2-0048,HDD,SATA,0,0,1,1,0,0,restricted,disposal_recycle,hardware_sed,Destroy,1,NIST SP 800-88 Rev. 2,reviewed,ASVRF-DATASET-v2.1
+POL-D2-0049,USB flash drive,USB,0,0,0,1,1,0,low,internal_reuse,hardware_sed,Review Required,0,NIST SP 800-88 Rev. 2,reviewed,ASVRF-DATASET-v2.1
+POL-D2-0050,USB flash drive,USB,0,0,0,1,0,0,low,external_transfer,hardware_sed,Destroy,1,NIST SP 800-88 Rev. 2,reviewed,ASVRF-DATASET-v2.1
+POL-D2-0051,USB flash drive,USB,0,0,0,1,0,0,low,repair_rma,software_fde,Destroy,1,NIST SP 800-88 Rev. 2,reviewed,ASVRF-DATASET-v2.1
+POL-D2-0052,USB flash drive,USB,0,0,0,1,0,0,low,disposal_recycle,software_fde,Destroy,1,NIST SP 800-88 Rev. 2,reviewed,ASVRF-DATASET-v2.1
+POL-D2-0053,USB flash drive,USB,0,0,0,1,0,0,moderate,internal_reuse,hardware_sed,Clear,1,NIST SP 800-88 Rev. 2,reviewed,ASVRF-DATASET-v2.1
+POL-D2-0054,USB flash drive,USB,0,0,0,1,0,0,moderate,external_transfer,none,Destroy,1,NIST SP 800-88 Rev. 2,reviewed,ASVRF-DATASET-v2.1
+POL-D2-0055,USB flash drive,USB,0,0,0,1,0,0,moderate,repair_rma,software_fde,Destroy,1,NIST SP 800-88 Rev. 2,reviewed,ASVRF-DATASET-v2.1
+POL-D2-0056,USB flash drive,USB,0,0,0,1,1,0,moderate,disposal_recycle,software_fde,Destroy,1,NIST SP 800-88 Rev. 2,reviewed,ASVRF-DATASET-v2.1
+POL-D2-0057,USB flash drive,USB,0,0,0,1,0,0,high,internal_reuse,software_fde,Destroy,1,NIST SP 800-88 Rev. 2,reviewed,ASVRF-DATASET-v2.1
+POL-D2-0058,USB flash drive,USB,0,0,0,1,0,0,high,external_transfer,hardware_sed,Destroy,1,NIST SP 800-88 Rev. 2,reviewed,ASVRF-DATASET-v2.1
+POL-D2-0059,USB flash drive,USB,0,0,0,1,0,0,high,repair_rma,software_fde,Destroy,1,NIST SP 800-88 Rev. 2,reviewed,ASVRF-DATASET-v2.1
+POL-D2-0060,USB flash drive,USB,0,0,0,1,0,0,high,disposal_recycle,none,Destroy,1,NIST SP 800-88 Rev. 2,reviewed,ASVRF-DATASET-v2.1
+POL-D2-0061,USB flash drive,USB,0,0,0,1,0,0,restricted,internal_reuse,software_fde,Destroy,1,NIST SP 800-88 Rev. 2,reviewed,ASVRF-DATASET-v2.1
+POL-D2-0062,USB flash drive,USB,0,0,0,1,0,0,restricted,external_transfer,software_fde,Destroy,1,NIST SP 800-88 Rev. 2,reviewed,ASVRF-DATASET-v2.1
+POL-D2-0063,USB flash drive,USB,0,0,0,1,1,0,restricted,repair_rma,hardware_sed,Destroy,1,NIST SP 800-88 Rev. 2,reviewed,ASVRF-DATASET-v2.1
+POL-D2-0064,USB flash drive,USB,0,0,0,1,0,0,restricted,disposal_recycle,hardware_sed,Destroy,1,NIST SP 800-88 Rev. 2,reviewed,ASVRF-DATASET-v2.1
+POL-D2-0065,unknown,unknown,0,0,0,0,0,0,low,internal_reuse,none,Review Required,0,NIST SP 800-88 Rev. 2,reviewed,ASVRF-DATASET-v2.1
+POL-D2-0066,unknown,unknown,0,0,0,0,0,0,low,external_transfer,hardware_sed,Review Required,0,NIST SP 800-88 Rev. 2,reviewed,ASVRF-DATASET-v2.1
+POL-D2-0067,unknown,unknown,0,0,0,0,0,0,low,repair_rma,none,Review Required,0,NIST SP 800-88 Rev. 2,reviewed,ASVRF-DATASET-v2.1
+POL-D2-0068,unknown,unknown,0,0,0,0,0,0,low,disposal_recycle,software_fde,Destroy,1,NIST SP 800-88 Rev. 2,reviewed,ASVRF-DATASET-v2.1
+POL-D2-0069,unknown,unknown,0,0,0,0,0,0,moderate,internal_reuse,software_fde,Review Required,0,NIST SP 800-88 Rev. 2,reviewed,ASVRF-DATASET-v2.1
+POL-D2-0070,unknown,unknown,0,0,0,0,0,0,moderate,external_transfer,software_fde,Review Required,0,NIST SP 800-88 Rev. 2,reviewed,ASVRF-DATASET-v2.1
+POL-D2-0071,unknown,unknown,0,0,0,0,0,0,moderate,repair_rma,software_fde,Review Required,0,NIST SP 800-88 Rev. 2,reviewed,ASVRF-DATASET-v2.1
+POL-D2-0072,unknown,unknown,0,0,0,0,0,0,moderate,disposal_recycle,software_fde,Destroy,1,NIST SP 800-88 Rev. 2,reviewed,ASVRF-DATASET-v2.1
+POL-D2-0073,unknown,unknown,0,0,0,0,0,0,high,internal_reuse,hardware_sed,Review Required,0,NIST SP 800-88 Rev. 2,reviewed,ASVRF-DATASET-v2.1
+POL-D2-0074,unknown,unknown,0,0,0,0,0,0,high,external_transfer,none,Review Required,0,NIST SP 800-88 Rev. 2,reviewed,ASVRF-DATASET-v2.1
+POL-D2-0075,unknown,unknown,0,0,0,0,0,0,high,repair_rma,none,Review Required,0,NIST SP 800-88 Rev. 2,reviewed,ASVRF-DATASET-v2.1
+POL-D2-0076,unknown,unknown,0,0,0,0,0,0,high,disposal_recycle,hardware_sed,Destroy,1,NIST SP 800-88 Rev. 2,reviewed,ASVRF-DATASET-v2.1
+POL-D2-0077,unknown,unknown,0,0,0,0,0,0,restricted,internal_reuse,hardware_sed,Destroy,1,NIST SP 800-88 Rev. 2,reviewed,ASVRF-DATASET-v2.1
+POL-D2-0078,unknown,unknown,0,0,0,0,0,0,restricted,external_transfer,none,Destroy,1,NIST SP 800-88 Rev. 2,reviewed,ASVRF-DATASET-v2.1
+POL-D2-0079,unknown,unknown,0,0,0,0,0,0,restricted,repair_rma,none,Destroy,1,NIST SP 800-88 Rev. 2,reviewed,ASVRF-DATASET-v2.1
+POL-D2-0080,unknown,unknown,0,0,0,0,0,0,restricted,disposal_recycle,hardware_sed,Destroy,1,NIST SP 800-88 Rev. 2,reviewed,ASVRF-DATASET-v2.1

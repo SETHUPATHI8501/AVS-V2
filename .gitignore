@@ -1,0 +1,21 @@
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.env
+.venv/
+venv/
+backend/.env
+frontend/.env
+backend/.pytest_cache/
+frontend/node_modules/
+frontend/build/
+.DS_Store
+
+# Temporary databases
+backend/test_asvrf.db
+backend/test_asvrf_fp.db
+*.db-journal
+
+# Python test artifacts
+.pytest_cache/
