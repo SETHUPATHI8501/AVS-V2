@@ -319,14 +319,20 @@ def execute_sanitization(payload: SanitizationExecuteRequest, db: Session = Depe
     )
     db.add(job)
     if allowed:
-        case_obj.status = "executed" if job.execution_status == "completed" else "execution_failed"
+        if job.execution_status == "failed":
+            case_obj.status = "execution_failed"
     db.commit()
     db.refresh(job)
 
     record_audit_event(
         db=db,
         actor=payload.operator,
-        action="SANITIZATION_EXECUTED" if allowed else "SANITIZATION_BLOCKED",
+        action=(
+            "SANITIZATION_BLOCKED" if not allowed
+            else "SANITIZATION_DRY_RUN" if job.execution_mode == "dry_run"
+            else "SANITIZATION_SIMULATED" if job.execution_mode == "simulated_adapter"
+            else "SANITIZATION_TEST_ARTIFACT"
+        ),
         target_type="SanitizationJob",
         target_id=job.job_id,
         case_id=case_obj.case_id,
@@ -363,7 +369,7 @@ def verify_sanitization(payload: VerificationRunRequest, db: Session = Depends(g
         )
 
     verif_dict = run_verification_procedure(
-        job_dict={"job_id": job.job_id, "execution_status": job.execution_status},
+        job_dict={"job_id": job.job_id, "execution_status": job.execution_status, "execution_mode": job.execution_mode},
         verification_procedure=payload.verification_procedure,
         verified_by=payload.verified_by,
         simulate_outcome=payload.simulate_outcome,
@@ -382,7 +388,11 @@ def verify_sanitization(payload: VerificationRunRequest, db: Session = Depends(g
     record_audit_event(
         db=db,
         actor=payload.verified_by,
-        action="SANITIZATION_VERIFIED",
+        action=(
+            "SANITIZATION_VERIFIED" if verif.outcome == "passed"
+            else "SANITIZATION_VERIFICATION_UNKNOWN" if verif.outcome == "unknown"
+            else "SANITIZATION_VERIFICATION_FAILED"
+        ),
         target_type="VerificationRecord",
         target_id=str(verif.id),
         case_id=case_obj.case_id,

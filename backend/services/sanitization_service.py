@@ -91,32 +91,37 @@ def execute_sanitization_job(
         )
 
     # Gate 3: Policy compatibility / write-block check
-    if not policy_decision.get("capability_compatible", True) or device_dict.get("read_only"):
-        if execution_mode != "dry_run" and "Destroy" not in method:
-            reason = "BLOCKED: Target device is read-only or policy marked capabilities incompatible."
-            return (
-                {
-                    "job_id": job_id,
-                    "approved_method": method,
-                    "operator": operator,
-                    "approver": approver.strip(),
-                    "approval_timestamp": datetime.now(timezone.utc),
-                    "approval_notes": approval_notes or "",
-                    "target_confirmed": True,
-                    "confirmed_device_id": confirmed_device_id,
-                    "confirmed_device_node": confirmed_device_node,
-                    "execution_mode": execution_mode,
-                    "command_preview": "BLOCKED_INCOMPATIBLE_TARGET",
-                    "tool_name": "asvrf-sanitizer-adapter",
-                    "tool_version": "1.0.0",
-                    "execution_status": "blocked",
-                    "error_code": "CAPABILITY_INCOMPATIBLE",
-                    "execution_log": reason,
-                    "completed_at": datetime.now(timezone.utc),
-                },
-                False,
-                reason,
-            )
+    incompatible = not policy_decision.get("capability_compatible", True)
+    read_only_write_attempt = bool(device_dict.get("read_only")) and execution_mode != "dry_run"
+    if incompatible or read_only_write_attempt:
+        reason = (
+            "BLOCKED: Policy marks device capabilities incompatible."
+            if incompatible
+            else "BLOCKED: Write-capable execution is prohibited for a read-only device."
+        )
+        return (
+            {
+                "job_id": job_id,
+                "approved_method": method,
+                "operator": operator,
+                "approver": approver.strip(),
+                "approval_timestamp": datetime.now(timezone.utc),
+                "approval_notes": approval_notes or "",
+                "target_confirmed": True,
+                "confirmed_device_id": confirmed_device_id,
+                "confirmed_device_node": confirmed_device_node,
+                "execution_mode": execution_mode,
+                "command_preview": "BLOCKED_INCOMPATIBLE_TARGET",
+                "tool_name": "asvrf-sanitizer-adapter",
+                "tool_version": "1.0.0",
+                "execution_status": "blocked",
+                "error_code": "CAPABILITY_INCOMPATIBLE",
+                "execution_log": reason,
+                "completed_at": datetime.now(timezone.utc),
+            },
+            False,
+            reason,
+        )
 
     now = datetime.now(timezone.utc)
     command_preview = f"asvrf-adapter --mode={execution_mode} --target={target_dev_id} --method=\"{method}\""
@@ -179,7 +184,7 @@ def execute_sanitization_job(
             "command_preview": command_preview,
             "tool_name": "asvrf-sanitizer-adapter",
             "tool_version": "1.0.0",
-            "execution_status": "completed",
+            "execution_status": ("test_artifact_completed" if execution_mode == "controlled_test_file" else "dry_run_completed" if execution_mode == "dry_run" else "simulated_completed"),
             "error_code": None,
             "execution_log": "\n".join(log_lines),
             "completed_at": now,
@@ -201,30 +206,39 @@ def run_verification_procedure(
     Explicitly separates execution completion from verification coverage and limitations.
     """
     exec_status = job_dict.get("execution_status", "unknown")
+    execution_mode = job_dict.get("execution_mode", "unknown")
+    physical_completion = exec_status == "completed" and execution_mode == "physical"
 
-    if simulate_outcome:
-        outcome = simulate_outcome
-    elif exec_status != "completed":
-        outcome = "failed"
+    if not physical_completion:
+        # Dry-run, simulated, and test-artifact jobs cannot prove sanitization.
+        outcome = "unknown"
+        cov = 0.0
     else:
-        outcome = "passed"
+        if simulate_outcome:
+            outcome = simulate_outcome
+        else:
+            outcome = "passed"
 
-    if coverage_pct is not None:
-        cov = float(coverage_pct)
-    elif outcome == "passed" and verification_procedure == "full_readback_zero_check":
-        cov = 100.0
-    elif outcome == "passed":
-        cov = 85.0
-    elif outcome == "partial":
-        cov = 55.0
-    else:
-        cov = 15.0
-
+        if coverage_pct is not None:
+            cov = float(coverage_pct)
+        elif outcome == "passed" and verification_procedure == "full_readback_zero_check":
+            cov = 100.0
+        elif outcome == "passed":
+            cov = 85.0
+        elif outcome == "partial":
+            cov = 55.0
+        else:
+            cov = 15.0
     sampled_sectors = int(cov * 256)
     limitations = (
         "Verification checks addressable logical sectors only; controller-remapped/over-provisioned NAND blocks "
         "require forensic acquisition and evidence-quality gating before assessing recovery risk."
     )
+    if not physical_completion:
+        limitations = (
+            "No verified physical sanitization execution is recorded. Dry-run, simulated, and test-artifact "
+            "jobs cannot establish erasure; verification outcome is unknown and coverage is zero. "
+        ) + limitations
     if cov < 100.0:
         limitations += f" Partial verification coverage ({cov:.1f}%) leaves unverified regions."
 
