@@ -1,4 +1,4 @@
-import React from 'react';
+﻿import React from 'react';
 
 const cardStyle = {
   background: 'rgba(15, 23, 42, 0.85)',
@@ -75,8 +75,8 @@ export default function FingerprintResult({ result }) {
             {result.device_name}
           </h3>
           <div style={{ display: 'flex', gap: 10, alignItems: 'center', flexWrap: 'wrap' }}>
-            <span style={categoryBadgeStyle(result.predicted_category)}>{result.predicted_category}</span>
-            <span style={{ fontSize: '0.8rem', color: '#64748b' }}>ID: {result.device_id}</span>
+            <strong style={{ color: '#ef4444', fontSize: '0.75rem', letterSpacing: '0.06em' }}>WARNING</strong>
+            <strong style={{ color: '#ef4444', fontSize: '0.75rem', letterSpacing: '0.06em' }}>WARNING</strong>
           </div>
         </div>
 
@@ -103,7 +103,7 @@ export default function FingerprintResult({ result }) {
             gap: '12px',
           }}
         >
-          <span style={{ color: '#ef4444', fontSize: '1.2rem' }}>⚠️</span>
+          <strong style={{ color: '#ef4444', fontSize: '0.75rem', letterSpacing: '0.06em' }}>WARNING</strong>
           <div style={{ fontSize: '0.85rem', color: '#fca5a5' }}>
             <strong>Uncertainty Alert:</strong> {result.uncertainty_warning}
           </div>
@@ -163,3 +163,4 @@ function AttrTile({ label, value }) {
     </div>
   );
 }
+

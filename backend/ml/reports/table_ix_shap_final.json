@@ -1,0 +1,74 @@
+﻿{
+    "table":  "Table IX",
+    "analysis":  "Global SHAP feature contribution",
+    "model":  "ASVRF-ADFI-v2.2 ExtraTrees base estimators",
+    "evaluation_dataset":  "D5 independent synthetic evaluation cohort",
+    "observations":  525,
+    "fitted_estimators":  3,
+    "feature_count":  12,
+    "top_two_combined_contribution_pct":  55.88,
+    "interpretation":  "Mean absolute SHAP represents global contribution magnitude, not causal effect or direction.",
+    "limitation":  "Explanation covers the ExtraTrees base estimators, not the calibration layer. D1 and D5 are synthetic datasets.",
+    "features":  [
+                     {
+                         "mean_abs_shap":  0.16779024,
+                         "contribution_pct":  34.31,
+                         "feature":  "device_type"
+                     },
+                     {
+                         "mean_abs_shap":  0.10548755,
+                         "contribution_pct":  21.57,
+                         "feature":  "interface"
+                     },
+                     {
+                         "mean_abs_shap":  0.04607848,
+                         "contribution_pct":  9.42,
+                         "feature":  "health_status"
+                     },
+                     {
+                         "mean_abs_shap":  0.03279044,
+                         "contribution_pct":  6.7,
+                         "feature":  "smart_supported"
+                     },
+                     {
+                         "mean_abs_shap":  0.03084567,
+                         "contribution_pct":  6.31,
+                         "feature":  "removable_flag"
+                     },
+                     {
+                         "mean_abs_shap":  0.02598588,
+                         "contribution_pct":  5.31,
+                         "feature":  "filesystem"
+                     },
+                     {
+                         "mean_abs_shap":  0.01995738,
+                         "contribution_pct":  4.08,
+                         "feature":  "wear_level_pct"
+                     },
+                     {
+                         "mean_abs_shap":  0.01618999,
+                         "contribution_pct":  3.31,
+                         "feature":  "manufacturer_vendor"
+                     },
+                     {
+                         "mean_abs_shap":  0.01618616,
+                         "contribution_pct":  3.31,
+                         "feature":  "rota"
+                     },
+                     {
+                         "mean_abs_shap":  0.01550369,
+                         "contribution_pct":  3.17,
+                         "feature":  "power_on_hours"
+                     },
+                     {
+                         "mean_abs_shap":  0.01000225,
+                         "contribution_pct":  2.05,
+                         "feature":  "capacity_gb"
+                     },
+                     {
+                         "mean_abs_shap":  0.00223201,
+                         "contribution_pct":  0.46,
+                         "feature":  "read_only"
+                     }
+                 ]
+}

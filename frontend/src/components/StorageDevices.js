@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+﻿import React, { useEffect, useState } from 'react';
 import deviceService from '../services/deviceService';
 import DeviceTable from './DeviceTable';
 import DeviceDetails from './DeviceDetails';
@@ -132,10 +132,10 @@ export default function StorageDevices() {
           >
             {loading ? (
               <>
-                <span className="spinner" style={{ animation: 'spin 1s linear infinite' }}>⏳</span> Scanning Devices...
+                <span className="spinner" style={{ animation: 'spin 1s linear infinite' }} /> Scanning Devices...
               </>
             ) : (
-              <>🔍 Scan Devices</>
+              <>Scan Devices</>
             )}
           </button>
         </div>
@@ -174,10 +174,10 @@ export default function StorageDevices() {
           <div>
             <strong>
               {notification.type === 'success'
-                ? '✅ Scan Complete: '
+                ? 'Scan Complete: '
                 : notification.type === 'warning'
-                ? '⚠️ Hardware Note: '
-                : '❌ Error: '}
+                ? 'Hardware Note: '
+                : 'Error: '}
             </strong>
             {notification.message}
           </div>
@@ -218,3 +218,7 @@ function MetricCard({ label, value, subtext, color = '#f8fafc' }) {
     </div>
   );
 }
+
+
+
+

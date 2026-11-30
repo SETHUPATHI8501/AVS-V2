@@ -1,0 +1,38 @@
+{
+  "report_id": "ADFI-V22-UNSEEN-VENDOR-SUBGROUP-001",
+  "model_version": "ASVRF-ADFI-v2.2",
+  "evaluation_type": "Group-disjoint synthetic unseen-vendor evaluation",
+  "dataset": "d5_adfi_independent.csv",
+  "subgroup": "SATA Solid-State Drive",
+  "results": {
+    "SATA_interface": {
+      "records": 30,
+      "correct": 30,
+      "accuracy": 1.0
+    },
+    "USB_interface": {
+      "records": 7,
+      "correct": 5,
+      "accuracy": 0.7142857142857143
+    },
+    "overall": {
+      "records": 37,
+      "correct": 35,
+      "errors": 2,
+      "accuracy": 0.9459459459459459
+    }
+  },
+  "observations": {
+    "USB_interface_missing_smart_records": 6,
+    "USB_interface_zero_power_hours_records": 2,
+    "SATA_interface_missing_smart_records": 0
+  },
+  "interpretation": "Both misclassified SATA-labelled records were observed through USB interfaces with degraded device telemetry. This is consistent with the generator's intended observation-noise mechanism.",
+  "limitations": [
+    "Synthetic dataset; not independently collected real-world data.",
+    "USB-interface subgroup contains only seven records.",
+    "Subgroup result is exploratory.",
+    "No model retraining or test-set modification was performed."
+  ],
+  "generated_at_utc": "2026-11-29T07:24:46.169466+00:00"
+}

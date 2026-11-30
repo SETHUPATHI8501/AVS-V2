@@ -1,0 +1,2260 @@
+{
+  "module": "M2 \u2014 Adaptive Device Fingerprinting Intelligence",
+  "model_version": "ASVRF-ADFI-v2.2",
+  "selected_model": "ExtraTrees",
+  "calibrated": true,
+  "partitioning_protocol": {
+    "outer": "StratifiedGroupKFold, 5 folds, grouped by device_group_id",
+    "inner": "StratifiedGroupKFold, 3 folds, grouped by device_group_id",
+    "outer_shuffle": false,
+    "outer_random_state": null,
+    "inner_random_state_base": 100,
+    "final_inner_random_state": 2026,
+    "d5_role": "Independent synthetic evaluation cohort; not used for model selection"
+  },
+  "calibration_protocol": {
+    "method": "sigmoid",
+    "ensemble": true,
+    "preprocessing_inside_calibration_estimator": true,
+    "inner_group_overlap_allowed": false,
+    "inner_validation_partition_required": true,
+    "ensemble_training_note": "With ensemble=True, each calibrated estimator is fitted on its inner training partition and calibrated on its corresponding validation partition. The final model is an ensemble of these fitted estimators, not a single estimator trained on all D1 rows."
+  },
+  "dataset_audits": {
+    "d1_dev": {
+      "row_count": 1800,
+      "unique_groups": 450,
+      "class_balance": {
+        "SATA Solid-State Drive": 360,
+        "Mechanical Hard Disk Drive": 360,
+        "NVMe Solid-State Storage": 360,
+        "USB Removable Flash Storage": 360,
+        "Legacy / Unknown Storage Device": 360
+      },
+      "missing_rates": {
+        "interface": 0.0,
+        "device_type": 0.0,
+        "filesystem": 0.0,
+        "manufacturer_vendor": 0.0,
+        "health_status": 0.0,
+        "capacity_gb": 0.0,
+        "read_only": 0.0,
+        "rota": 0.0,
+        "power_on_hours": 0.0,
+        "wear_level_pct": 0.0,
+        "smart_supported": 0.0,
+        "removable_flag": 0.0
+      },
+      "unknown_value_rates": {},
+      "duplicate_feature_rows": 11
+    },
+    "d5_independent": {
+      "row_count": 525,
+      "unique_groups": 175,
+      "class_balance": {
+        "USB Removable Flash Storage": 105,
+        "SATA Solid-State Drive": 105,
+        "NVMe Solid-State Storage": 105,
+        "Mechanical Hard Disk Drive": 105,
+        "Legacy / Unknown Storage Device": 105
+      },
+      "missing_rates": {
+        "interface": 0.0,
+        "device_type": 0.0,
+        "filesystem": 0.0,
+        "manufacturer_vendor": 0.0,
+        "health_status": 0.0,
+        "capacity_gb": 0.0,
+        "read_only": 0.0,
+        "rota": 0.0,
+        "power_on_hours": 0.0,
+        "wear_level_pct": 0.0,
+        "smart_supported": 0.0,
+        "removable_flag": 0.0
+      },
+      "unknown_value_rates": {},
+      "duplicate_feature_rows": 3
+    }
+  },
+  "split_audits": {
+    "outer_fold_count": 5,
+    "outer_validation_each_sample_once": true,
+    "outer_fold_audit": [
+      {
+        "fold": 1,
+        "train_rows": 1440,
+        "validation_rows": 360,
+        "train_groups": 360,
+        "validation_groups": 90,
+        "group_overlap": 0
+      },
+      {
+        "fold": 2,
+        "train_rows": 1440,
+        "validation_rows": 360,
+        "train_groups": 360,
+        "validation_groups": 90,
+        "group_overlap": 0
+      },
+      {
+        "fold": 3,
+        "train_rows": 1440,
+        "validation_rows": 360,
+        "train_groups": 360,
+        "validation_groups": 90,
+        "group_overlap": 0
+      },
+      {
+        "fold": 4,
+        "train_rows": 1440,
+        "validation_rows": 360,
+        "train_groups": 360,
+        "validation_groups": 90,
+        "group_overlap": 0
+      },
+      {
+        "fold": 5,
+        "train_rows": 1440,
+        "validation_rows": 360,
+        "train_groups": 360,
+        "validation_groups": 90,
+        "group_overlap": 0
+      }
+    ],
+    "nested_group_split_audit": [
+      {
+        "model": "RandomForest",
+        "outer_fold": 1,
+        "outer_train_rows": 1440,
+        "outer_validation_rows": 360,
+        "outer_train_groups": 360,
+        "outer_validation_groups": 90,
+        "inner_calibration_splits": [
+          {
+            "fold": 1,
+            "train_rows": 960,
+            "validation_rows": 480,
+            "train_groups": 240,
+            "validation_groups": 120,
+            "group_overlap": 0,
+            "train_classes": 5,
+            "validation_classes": 5
+          },
+          {
+            "fold": 2,
+            "train_rows": 960,
+            "validation_rows": 480,
+            "train_groups": 240,
+            "validation_groups": 120,
+            "group_overlap": 0,
+            "train_classes": 5,
+            "validation_classes": 5
+          },
+          {
+            "fold": 3,
+            "train_rows": 960,
+            "validation_rows": 480,
+            "train_groups": 240,
+            "validation_groups": 120,
+            "group_overlap": 0,
+            "train_classes": 5,
+            "validation_classes": 5
+          }
+        ]
+      },
+      {
+        "model": "RandomForest",
+        "outer_fold": 2,
+        "outer_train_rows": 1440,
+        "outer_validation_rows": 360,
+        "outer_train_groups": 360,
+        "outer_validation_groups": 90,
+        "inner_calibration_splits": [
+          {
+            "fold": 1,
+            "train_rows": 960,
+            "validation_rows": 480,
+            "train_groups": 240,
+            "validation_groups": 120,
+            "group_overlap": 0,
+            "train_classes": 5,
+            "validation_classes": 5
+          },
+          {
+            "fold": 2,
+            "train_rows": 960,
+            "validation_rows": 480,
+            "train_groups": 240,
+            "validation_groups": 120,
+            "group_overlap": 0,
+            "train_classes": 5,
+            "validation_classes": 5
+          },
+          {
+            "fold": 3,
+            "train_rows": 960,
+            "validation_rows": 480,
+            "train_groups": 240,
+            "validation_groups": 120,
+            "group_overlap": 0,
+            "train_classes": 5,
+            "validation_classes": 5
+          }
+        ]
+      },
+      {
+        "model": "RandomForest",
+        "outer_fold": 3,
+        "outer_train_rows": 1440,
+        "outer_validation_rows": 360,
+        "outer_train_groups": 360,
+        "outer_validation_groups": 90,
+        "inner_calibration_splits": [
+          {
+            "fold": 1,
+            "train_rows": 960,
+            "validation_rows": 480,
+            "train_groups": 240,
+            "validation_groups": 120,
+            "group_overlap": 0,
+            "train_classes": 5,
+            "validation_classes": 5
+          },
+          {
+            "fold": 2,
+            "train_rows": 960,
+            "validation_rows": 480,
+            "train_groups": 240,
+            "validation_groups": 120,
+            "group_overlap": 0,
+            "train_classes": 5,
+            "validation_classes": 5
+          },
+          {
+            "fold": 3,
+            "train_rows": 960,
+            "validation_rows": 480,
+            "train_groups": 240,
+            "validation_groups": 120,
+            "group_overlap": 0,
+            "train_classes": 5,
+            "validation_classes": 5
+          }
+        ]
+      },
+      {
+        "model": "RandomForest",
+        "outer_fold": 4,
+        "outer_train_rows": 1440,
+        "outer_validation_rows": 360,
+        "outer_train_groups": 360,
+        "outer_validation_groups": 90,
+        "inner_calibration_splits": [
+          {
+            "fold": 1,
+            "train_rows": 960,
+            "validation_rows": 480,
+            "train_groups": 240,
+            "validation_groups": 120,
+            "group_overlap": 0,
+            "train_classes": 5,
+            "validation_classes": 5
+          },
+          {
+            "fold": 2,
+            "train_rows": 960,
+            "validation_rows": 480,
+            "train_groups": 240,
+            "validation_groups": 120,
+            "group_overlap": 0,
+            "train_classes": 5,
+            "validation_classes": 5
+          },
+          {
+            "fold": 3,
+            "train_rows": 960,
+            "validation_rows": 480,
+            "train_groups": 240,
+            "validation_groups": 120,
+            "group_overlap": 0,
+            "train_classes": 5,
+            "validation_classes": 5
+          }
+        ]
+      },
+      {
+        "model": "RandomForest",
+        "outer_fold": 5,
+        "outer_train_rows": 1440,
+        "outer_validation_rows": 360,
+        "outer_train_groups": 360,
+        "outer_validation_groups": 90,
+        "inner_calibration_splits": [
+          {
+            "fold": 1,
+            "train_rows": 960,
+            "validation_rows": 480,
+            "train_groups": 240,
+            "validation_groups": 120,
+            "group_overlap": 0,
+            "train_classes": 5,
+            "validation_classes": 5
+          },
+          {
+            "fold": 2,
+            "train_rows": 960,
+            "validation_rows": 480,
+            "train_groups": 240,
+            "validation_groups": 120,
+            "group_overlap": 0,
+            "train_classes": 5,
+            "validation_classes": 5
+          },
+          {
+            "fold": 3,
+            "train_rows": 960,
+            "validation_rows": 480,
+            "train_groups": 240,
+            "validation_groups": 120,
+            "group_overlap": 0,
+            "train_classes": 5,
+            "validation_classes": 5
+          }
+        ]
+      },
+      {
+        "model": "ExtraTrees",
+        "outer_fold": 1,
+        "outer_train_rows": 1440,
+        "outer_validation_rows": 360,
+        "outer_train_groups": 360,
+        "outer_validation_groups": 90,
+        "inner_calibration_splits": [
+          {
+            "fold": 1,
+            "train_rows": 960,
+            "validation_rows": 480,
+            "train_groups": 240,
+            "validation_groups": 120,
+            "group_overlap": 0,
+            "train_classes": 5,
+            "validation_classes": 5
+          },
+          {
+            "fold": 2,
+            "train_rows": 960,
+            "validation_rows": 480,
+            "train_groups": 240,
+            "validation_groups": 120,
+            "group_overlap": 0,
+            "train_classes": 5,
+            "validation_classes": 5
+          },
+          {
+            "fold": 3,
+            "train_rows": 960,
+            "validation_rows": 480,
+            "train_groups": 240,
+            "validation_groups": 120,
+            "group_overlap": 0,
+            "train_classes": 5,
+            "validation_classes": 5
+          }
+        ]
+      },
+      {
+        "model": "ExtraTrees",
+        "outer_fold": 2,
+        "outer_train_rows": 1440,
+        "outer_validation_rows": 360,
+        "outer_train_groups": 360,
+        "outer_validation_groups": 90,
+        "inner_calibration_splits": [
+          {
+            "fold": 1,
+            "train_rows": 960,
+            "validation_rows": 480,
+            "train_groups": 240,
+            "validation_groups": 120,
+            "group_overlap": 0,
+            "train_classes": 5,
+            "validation_classes": 5
+          },
+          {
+            "fold": 2,
+            "train_rows": 960,
+            "validation_rows": 480,
+            "train_groups": 240,
+            "validation_groups": 120,
+            "group_overlap": 0,
+            "train_classes": 5,
+            "validation_classes": 5
+          },
+          {
+            "fold": 3,
+            "train_rows": 960,
+            "validation_rows": 480,
+            "train_groups": 240,
+            "validation_groups": 120,
+            "group_overlap": 0,
+            "train_classes": 5,
+            "validation_classes": 5
+          }
+        ]
+      },
+      {
+        "model": "ExtraTrees",
+        "outer_fold": 3,
+        "outer_train_rows": 1440,
+        "outer_validation_rows": 360,
+        "outer_train_groups": 360,
+        "outer_validation_groups": 90,
+        "inner_calibration_splits": [
+          {
+            "fold": 1,
+            "train_rows": 960,
+            "validation_rows": 480,
+            "train_groups": 240,
+            "validation_groups": 120,
+            "group_overlap": 0,
+            "train_classes": 5,
+            "validation_classes": 5
+          },
+          {
+            "fold": 2,
+            "train_rows": 960,
+            "validation_rows": 480,
+            "train_groups": 240,
+            "validation_groups": 120,
+            "group_overlap": 0,
+            "train_classes": 5,
+            "validation_classes": 5
+          },
+          {
+            "fold": 3,
+            "train_rows": 960,
+            "validation_rows": 480,
+            "train_groups": 240,
+            "validation_groups": 120,
+            "group_overlap": 0,
+            "train_classes": 5,
+            "validation_classes": 5
+          }
+        ]
+      },
+      {
+        "model": "ExtraTrees",
+        "outer_fold": 4,
+        "outer_train_rows": 1440,
+        "outer_validation_rows": 360,
+        "outer_train_groups": 360,
+        "outer_validation_groups": 90,
+        "inner_calibration_splits": [
+          {
+            "fold": 1,
+            "train_rows": 960,
+            "validation_rows": 480,
+            "train_groups": 240,
+            "validation_groups": 120,
+            "group_overlap": 0,
+            "train_classes": 5,
+            "validation_classes": 5
+          },
+          {
+            "fold": 2,
+            "train_rows": 960,
+            "validation_rows": 480,
+            "train_groups": 240,
+            "validation_groups": 120,
+            "group_overlap": 0,
+            "train_classes": 5,
+            "validation_classes": 5
+          },
+          {
+            "fold": 3,
+            "train_rows": 960,
+            "validation_rows": 480,
+            "train_groups": 240,
+            "validation_groups": 120,
+            "group_overlap": 0,
+            "train_classes": 5,
+            "validation_classes": 5
+          }
+        ]
+      },
+      {
+        "model": "ExtraTrees",
+        "outer_fold": 5,
+        "outer_train_rows": 1440,
+        "outer_validation_rows": 360,
+        "outer_train_groups": 360,
+        "outer_validation_groups": 90,
+        "inner_calibration_splits": [
+          {
+            "fold": 1,
+            "train_rows": 960,
+            "validation_rows": 480,
+            "train_groups": 240,
+            "validation_groups": 120,
+            "group_overlap": 0,
+            "train_classes": 5,
+            "validation_classes": 5
+          },
+          {
+            "fold": 2,
+            "train_rows": 960,
+            "validation_rows": 480,
+            "train_groups": 240,
+            "validation_groups": 120,
+            "group_overlap": 0,
+            "train_classes": 5,
+            "validation_classes": 5
+          },
+          {
+            "fold": 3,
+            "train_rows": 960,
+            "validation_rows": 480,
+            "train_groups": 240,
+            "validation_groups": 120,
+            "group_overlap": 0,
+            "train_classes": 5,
+            "validation_classes": 5
+          }
+        ]
+      },
+      {
+        "model": "XGBoost",
+        "outer_fold": 1,
+        "outer_train_rows": 1440,
+        "outer_validation_rows": 360,
+        "outer_train_groups": 360,
+        "outer_validation_groups": 90,
+        "inner_calibration_splits": [
+          {
+            "fold": 1,
+            "train_rows": 960,
+            "validation_rows": 480,
+            "train_groups": 240,
+            "validation_groups": 120,
+            "group_overlap": 0,
+            "train_classes": 5,
+            "validation_classes": 5
+          },
+          {
+            "fold": 2,
+            "train_rows": 960,
+            "validation_rows": 480,
+            "train_groups": 240,
+            "validation_groups": 120,
+            "group_overlap": 0,
+            "train_classes": 5,
+            "validation_classes": 5
+          },
+          {
+            "fold": 3,
+            "train_rows": 960,
+            "validation_rows": 480,
+            "train_groups": 240,
+            "validation_groups": 120,
+            "group_overlap": 0,
+            "train_classes": 5,
+            "validation_classes": 5
+          }
+        ]
+      },
+      {
+        "model": "XGBoost",
+        "outer_fold": 2,
+        "outer_train_rows": 1440,
+        "outer_validation_rows": 360,
+        "outer_train_groups": 360,
+        "outer_validation_groups": 90,
+        "inner_calibration_splits": [
+          {
+            "fold": 1,
+            "train_rows": 960,
+            "validation_rows": 480,
+            "train_groups": 240,
+            "validation_groups": 120,
+            "group_overlap": 0,
+            "train_classes": 5,
+            "validation_classes": 5
+          },
+          {
+            "fold": 2,
+            "train_rows": 960,
+            "validation_rows": 480,
+            "train_groups": 240,
+            "validation_groups": 120,
+            "group_overlap": 0,
+            "train_classes": 5,
+            "validation_classes": 5
+          },
+          {
+            "fold": 3,
+            "train_rows": 960,
+            "validation_rows": 480,
+            "train_groups": 240,
+            "validation_groups": 120,
+            "group_overlap": 0,
+            "train_classes": 5,
+            "validation_classes": 5
+          }
+        ]
+      },
+      {
+        "model": "XGBoost",
+        "outer_fold": 3,
+        "outer_train_rows": 1440,
+        "outer_validation_rows": 360,
+        "outer_train_groups": 360,
+        "outer_validation_groups": 90,
+        "inner_calibration_splits": [
+          {
+            "fold": 1,
+            "train_rows": 960,
+            "validation_rows": 480,
+            "train_groups": 240,
+            "validation_groups": 120,
+            "group_overlap": 0,
+            "train_classes": 5,
+            "validation_classes": 5
+          },
+          {
+            "fold": 2,
+            "train_rows": 960,
+            "validation_rows": 480,
+            "train_groups": 240,
+            "validation_groups": 120,
+            "group_overlap": 0,
+            "train_classes": 5,
+            "validation_classes": 5
+          },
+          {
+            "fold": 3,
+            "train_rows": 960,
+            "validation_rows": 480,
+            "train_groups": 240,
+            "validation_groups": 120,
+            "group_overlap": 0,
+            "train_classes": 5,
+            "validation_classes": 5
+          }
+        ]
+      },
+      {
+        "model": "XGBoost",
+        "outer_fold": 4,
+        "outer_train_rows": 1440,
+        "outer_validation_rows": 360,
+        "outer_train_groups": 360,
+        "outer_validation_groups": 90,
+        "inner_calibration_splits": [
+          {
+            "fold": 1,
+            "train_rows": 960,
+            "validation_rows": 480,
+            "train_groups": 240,
+            "validation_groups": 120,
+            "group_overlap": 0,
+            "train_classes": 5,
+            "validation_classes": 5
+          },
+          {
+            "fold": 2,
+            "train_rows": 960,
+            "validation_rows": 480,
+            "train_groups": 240,
+            "validation_groups": 120,
+            "group_overlap": 0,
+            "train_classes": 5,
+            "validation_classes": 5
+          },
+          {
+            "fold": 3,
+            "train_rows": 960,
+            "validation_rows": 480,
+            "train_groups": 240,
+            "validation_groups": 120,
+            "group_overlap": 0,
+            "train_classes": 5,
+            "validation_classes": 5
+          }
+        ]
+      },
+      {
+        "model": "XGBoost",
+        "outer_fold": 5,
+        "outer_train_rows": 1440,
+        "outer_validation_rows": 360,
+        "outer_train_groups": 360,
+        "outer_validation_groups": 90,
+        "inner_calibration_splits": [
+          {
+            "fold": 1,
+            "train_rows": 960,
+            "validation_rows": 480,
+            "train_groups": 240,
+            "validation_groups": 120,
+            "group_overlap": 0,
+            "train_classes": 5,
+            "validation_classes": 5
+          },
+          {
+            "fold": 2,
+            "train_rows": 960,
+            "validation_rows": 480,
+            "train_groups": 240,
+            "validation_groups": 120,
+            "group_overlap": 0,
+            "train_classes": 5,
+            "validation_classes": 5
+          },
+          {
+            "fold": 3,
+            "train_rows": 960,
+            "validation_rows": 480,
+            "train_groups": 240,
+            "validation_groups": 120,
+            "group_overlap": 0,
+            "train_classes": 5,
+            "validation_classes": 5
+          }
+        ]
+      },
+      {
+        "model": "CalibratedEnsemble",
+        "outer_fold": 1,
+        "outer_train_rows": 1440,
+        "outer_validation_rows": 360,
+        "outer_train_groups": 360,
+        "outer_validation_groups": 90,
+        "inner_calibration_splits": [
+          {
+            "fold": 1,
+            "train_rows": 960,
+            "validation_rows": 480,
+            "train_groups": 240,
+            "validation_groups": 120,
+            "group_overlap": 0,
+            "train_classes": 5,
+            "validation_classes": 5
+          },
+          {
+            "fold": 2,
+            "train_rows": 960,
+            "validation_rows": 480,
+            "train_groups": 240,
+            "validation_groups": 120,
+            "group_overlap": 0,
+            "train_classes": 5,
+            "validation_classes": 5
+          },
+          {
+            "fold": 3,
+            "train_rows": 960,
+            "validation_rows": 480,
+            "train_groups": 240,
+            "validation_groups": 120,
+            "group_overlap": 0,
+            "train_classes": 5,
+            "validation_classes": 5
+          }
+        ]
+      },
+      {
+        "model": "CalibratedEnsemble",
+        "outer_fold": 2,
+        "outer_train_rows": 1440,
+        "outer_validation_rows": 360,
+        "outer_train_groups": 360,
+        "outer_validation_groups": 90,
+        "inner_calibration_splits": [
+          {
+            "fold": 1,
+            "train_rows": 960,
+            "validation_rows": 480,
+            "train_groups": 240,
+            "validation_groups": 120,
+            "group_overlap": 0,
+            "train_classes": 5,
+            "validation_classes": 5
+          },
+          {
+            "fold": 2,
+            "train_rows": 960,
+            "validation_rows": 480,
+            "train_groups": 240,
+            "validation_groups": 120,
+            "group_overlap": 0,
+            "train_classes": 5,
+            "validation_classes": 5
+          },
+          {
+            "fold": 3,
+            "train_rows": 960,
+            "validation_rows": 480,
+            "train_groups": 240,
+            "validation_groups": 120,
+            "group_overlap": 0,
+            "train_classes": 5,
+            "validation_classes": 5
+          }
+        ]
+      },
+      {
+        "model": "CalibratedEnsemble",
+        "outer_fold": 3,
+        "outer_train_rows": 1440,
+        "outer_validation_rows": 360,
+        "outer_train_groups": 360,
+        "outer_validation_groups": 90,
+        "inner_calibration_splits": [
+          {
+            "fold": 1,
+            "train_rows": 960,
+            "validation_rows": 480,
+            "train_groups": 240,
+            "validation_groups": 120,
+            "group_overlap": 0,
+            "train_classes": 5,
+            "validation_classes": 5
+          },
+          {
+            "fold": 2,
+            "train_rows": 960,
+            "validation_rows": 480,
+            "train_groups": 240,
+            "validation_groups": 120,
+            "group_overlap": 0,
+            "train_classes": 5,
+            "validation_classes": 5
+          },
+          {
+            "fold": 3,
+            "train_rows": 960,
+            "validation_rows": 480,
+            "train_groups": 240,
+            "validation_groups": 120,
+            "group_overlap": 0,
+            "train_classes": 5,
+            "validation_classes": 5
+          }
+        ]
+      },
+      {
+        "model": "CalibratedEnsemble",
+        "outer_fold": 4,
+        "outer_train_rows": 1440,
+        "outer_validation_rows": 360,
+        "outer_train_groups": 360,
+        "outer_validation_groups": 90,
+        "inner_calibration_splits": [
+          {
+            "fold": 1,
+            "train_rows": 960,
+            "validation_rows": 480,
+            "train_groups": 240,
+            "validation_groups": 120,
+            "group_overlap": 0,
+            "train_classes": 5,
+            "validation_classes": 5
+          },
+          {
+            "fold": 2,
+            "train_rows": 960,
+            "validation_rows": 480,
+            "train_groups": 240,
+            "validation_groups": 120,
+            "group_overlap": 0,
+            "train_classes": 5,
+            "validation_classes": 5
+          },
+          {
+            "fold": 3,
+            "train_rows": 960,
+            "validation_rows": 480,
+            "train_groups": 240,
+            "validation_groups": 120,
+            "group_overlap": 0,
+            "train_classes": 5,
+            "validation_classes": 5
+          }
+        ]
+      },
+      {
+        "model": "CalibratedEnsemble",
+        "outer_fold": 5,
+        "outer_train_rows": 1440,
+        "outer_validation_rows": 360,
+        "outer_train_groups": 360,
+        "outer_validation_groups": 90,
+        "inner_calibration_splits": [
+          {
+            "fold": 1,
+            "train_rows": 960,
+            "validation_rows": 480,
+            "train_groups": 240,
+            "validation_groups": 120,
+            "group_overlap": 0,
+            "train_classes": 5,
+            "validation_classes": 5
+          },
+          {
+            "fold": 2,
+            "train_rows": 960,
+            "validation_rows": 480,
+            "train_groups": 240,
+            "validation_groups": 120,
+            "group_overlap": 0,
+            "train_classes": 5,
+            "validation_classes": 5
+          },
+          {
+            "fold": 3,
+            "train_rows": 960,
+            "validation_rows": 480,
+            "train_groups": 240,
+            "validation_groups": 120,
+            "group_overlap": 0,
+            "train_classes": 5,
+            "validation_classes": 5
+          }
+        ]
+      }
+    ],
+    "final_fit_inner_audits": {
+      "RandomForest": [
+        {
+          "fold": 1,
+          "train_rows": 1200,
+          "validation_rows": 600,
+          "train_groups": 300,
+          "validation_groups": 150,
+          "group_overlap": 0,
+          "train_classes": 5,
+          "validation_classes": 5
+        },
+        {
+          "fold": 2,
+          "train_rows": 1200,
+          "validation_rows": 600,
+          "train_groups": 300,
+          "validation_groups": 150,
+          "group_overlap": 0,
+          "train_classes": 5,
+          "validation_classes": 5
+        },
+        {
+          "fold": 3,
+          "train_rows": 1200,
+          "validation_rows": 600,
+          "train_groups": 300,
+          "validation_groups": 150,
+          "group_overlap": 0,
+          "train_classes": 5,
+          "validation_classes": 5
+        }
+      ],
+      "ExtraTrees": [
+        {
+          "fold": 1,
+          "train_rows": 1200,
+          "validation_rows": 600,
+          "train_groups": 300,
+          "validation_groups": 150,
+          "group_overlap": 0,
+          "train_classes": 5,
+          "validation_classes": 5
+        },
+        {
+          "fold": 2,
+          "train_rows": 1200,
+          "validation_rows": 600,
+          "train_groups": 300,
+          "validation_groups": 150,
+          "group_overlap": 0,
+          "train_classes": 5,
+          "validation_classes": 5
+        },
+        {
+          "fold": 3,
+          "train_rows": 1200,
+          "validation_rows": 600,
+          "train_groups": 300,
+          "validation_groups": 150,
+          "group_overlap": 0,
+          "train_classes": 5,
+          "validation_classes": 5
+        }
+      ],
+      "XGBoost": [
+        {
+          "fold": 1,
+          "train_rows": 1200,
+          "validation_rows": 600,
+          "train_groups": 300,
+          "validation_groups": 150,
+          "group_overlap": 0,
+          "train_classes": 5,
+          "validation_classes": 5
+        },
+        {
+          "fold": 2,
+          "train_rows": 1200,
+          "validation_rows": 600,
+          "train_groups": 300,
+          "validation_groups": 150,
+          "group_overlap": 0,
+          "train_classes": 5,
+          "validation_classes": 5
+        },
+        {
+          "fold": 3,
+          "train_rows": 1200,
+          "validation_rows": 600,
+          "train_groups": 300,
+          "validation_groups": 150,
+          "group_overlap": 0,
+          "train_classes": 5,
+          "validation_classes": 5
+        }
+      ],
+      "CalibratedEnsemble": [
+        {
+          "fold": 1,
+          "train_rows": 1200,
+          "validation_rows": 600,
+          "train_groups": 300,
+          "validation_groups": 150,
+          "group_overlap": 0,
+          "train_classes": 5,
+          "validation_classes": 5
+        },
+        {
+          "fold": 2,
+          "train_rows": 1200,
+          "validation_rows": 600,
+          "train_groups": 300,
+          "validation_groups": 150,
+          "group_overlap": 0,
+          "train_classes": 5,
+          "validation_classes": 5
+        },
+        {
+          "fold": 3,
+          "train_rows": 1200,
+          "validation_rows": 600,
+          "train_groups": 300,
+          "validation_groups": 150,
+          "group_overlap": 0,
+          "train_classes": 5,
+          "validation_classes": 5
+        }
+      ]
+    }
+  },
+  "grouped_cv_comparison": {
+    "RuleBaseline": {
+      "accuracy": 0.7356,
+      "balanced_accuracy": 0.7356,
+      "macro_precision": 0.8195,
+      "macro_recall": 0.7356,
+      "macro_f1": 0.7012,
+      "per_class": {
+        "Legacy / Unknown Storage Device": {
+          "precision": 0.9828,
+          "recall": 0.1583,
+          "f1": 0.2727,
+          "support": 360
+        },
+        "Mechanical Hard Disk Drive": {
+          "precision": 0.7934,
+          "recall": 0.8639,
+          "f1": 0.8271,
+          "support": 360
+        },
+        "NVMe Solid-State Storage": {
+          "precision": 0.9582,
+          "recall": 0.9556,
+          "f1": 0.9569,
+          "support": 360
+        },
+        "SATA Solid-State Drive": {
+          "precision": 0.8428,
+          "recall": 0.7,
+          "f1": 0.7648,
+          "support": 360
+        },
+        "USB Removable Flash Storage": {
+          "precision": 0.5202,
+          "recall": 1.0,
+          "f1": 0.6844,
+          "support": 360
+        }
+      },
+      "confusion_matrix": {
+        "Legacy / Unknown Storage Device": {
+          "Legacy / Unknown Storage Device": 57,
+          "Mechanical Hard Disk Drive": 58,
+          "NVMe Solid-State Storage": 15,
+          "SATA Solid-State Drive": 31,
+          "USB Removable Flash Storage": 199
+        },
+        "Mechanical Hard Disk Drive": {
+          "Legacy / Unknown Storage Device": 1,
+          "Mechanical Hard Disk Drive": 311,
+          "NVMe Solid-State Storage": 0,
+          "SATA Solid-State Drive": 7,
+          "USB Removable Flash Storage": 41
+        },
+        "NVMe Solid-State Storage": {
+          "Legacy / Unknown Storage Device": 0,
+          "Mechanical Hard Disk Drive": 0,
+          "NVMe Solid-State Storage": 344,
+          "SATA Solid-State Drive": 9,
+          "USB Removable Flash Storage": 7
+        },
+        "SATA Solid-State Drive": {
+          "Legacy / Unknown Storage Device": 0,
+          "Mechanical Hard Disk Drive": 23,
+          "NVMe Solid-State Storage": 0,
+          "SATA Solid-State Drive": 252,
+          "USB Removable Flash Storage": 85
+        },
+        "USB Removable Flash Storage": {
+          "Legacy / Unknown Storage Device": 0,
+          "Mechanical Hard Disk Drive": 0,
+          "NVMe Solid-State Storage": 0,
+          "SATA Solid-State Drive": 0,
+          "USB Removable Flash Storage": 360
+        }
+      }
+    },
+    "RandomForest": {
+      "accuracy": 0.9828,
+      "balanced_accuracy": 0.9828,
+      "macro_precision": 0.9829,
+      "macro_recall": 0.9828,
+      "macro_f1": 0.9828,
+      "per_class": {
+        "Legacy / Unknown Storage Device": {
+          "precision": 0.9832,
+          "recall": 0.9778,
+          "f1": 0.9805,
+          "support": 360
+        },
+        "Mechanical Hard Disk Drive": {
+          "precision": 0.9889,
+          "recall": 0.9917,
+          "f1": 0.9903,
+          "support": 360
+        },
+        "NVMe Solid-State Storage": {
+          "precision": 0.9915,
+          "recall": 0.9694,
+          "f1": 0.9803,
+          "support": 360
+        },
+        "SATA Solid-State Drive": {
+          "precision": 0.9726,
+          "recall": 0.9861,
+          "f1": 0.9793,
+          "support": 360
+        },
+        "USB Removable Flash Storage": {
+          "precision": 0.978,
+          "recall": 0.9889,
+          "f1": 0.9834,
+          "support": 360
+        }
+      },
+      "confusion_matrix": {
+        "Legacy / Unknown Storage Device": {
+          "Legacy / Unknown Storage Device": 352,
+          "Mechanical Hard Disk Drive": 0,
+          "NVMe Solid-State Storage": 0,
+          "SATA Solid-State Drive": 0,
+          "USB Removable Flash Storage": 8
+        },
+        "Mechanical Hard Disk Drive": {
+          "Legacy / Unknown Storage Device": 1,
+          "Mechanical Hard Disk Drive": 357,
+          "NVMe Solid-State Storage": 1,
+          "SATA Solid-State Drive": 1,
+          "USB Removable Flash Storage": 0
+        },
+        "NVMe Solid-State Storage": {
+          "Legacy / Unknown Storage Device": 1,
+          "Mechanical Hard Disk Drive": 1,
+          "NVMe Solid-State Storage": 349,
+          "SATA Solid-State Drive": 9,
+          "USB Removable Flash Storage": 0
+        },
+        "SATA Solid-State Drive": {
+          "Legacy / Unknown Storage Device": 0,
+          "Mechanical Hard Disk Drive": 3,
+          "NVMe Solid-State Storage": 2,
+          "SATA Solid-State Drive": 355,
+          "USB Removable Flash Storage": 0
+        },
+        "USB Removable Flash Storage": {
+          "Legacy / Unknown Storage Device": 4,
+          "Mechanical Hard Disk Drive": 0,
+          "NVMe Solid-State Storage": 0,
+          "SATA Solid-State Drive": 0,
+          "USB Removable Flash Storage": 356
+        }
+      },
+      "calibration": {
+        "brier_score": 0.0265,
+        "log_loss": 0.0662,
+        "ece": 0.0191,
+        "reliability_bins": [
+          {
+            "bin": "0.3-0.4",
+            "count": 4,
+            "avg_confidence": 0.3693,
+            "empirical_accuracy": 0.25
+          },
+          {
+            "bin": "0.4-0.5",
+            "count": 2,
+            "avg_confidence": 0.4516,
+            "empirical_accuracy": 1.0
+          },
+          {
+            "bin": "0.5-0.6",
+            "count": 7,
+            "avg_confidence": 0.561,
+            "empirical_accuracy": 0.4286
+          },
+          {
+            "bin": "0.6-0.7",
+            "count": 15,
+            "avg_confidence": 0.6424,
+            "empirical_accuracy": 0.5333
+          },
+          {
+            "bin": "0.7-0.8",
+            "count": 23,
+            "avg_confidence": 0.7606,
+            "empirical_accuracy": 0.7826
+          },
+          {
+            "bin": "0.8-0.9",
+            "count": 34,
+            "avg_confidence": 0.8626,
+            "empirical_accuracy": 0.9118
+          },
+          {
+            "bin": "0.9-1.0",
+            "count": 1715,
+            "avg_confidence": 0.9784,
+            "empirical_accuracy": 0.9948
+          }
+        ]
+      }
+    },
+    "ExtraTrees": {
+      "accuracy": 0.9844,
+      "balanced_accuracy": 0.9844,
+      "macro_precision": 0.9845,
+      "macro_recall": 0.9844,
+      "macro_f1": 0.9844,
+      "per_class": {
+        "Legacy / Unknown Storage Device": {
+          "precision": 0.9915,
+          "recall": 0.975,
+          "f1": 0.9832,
+          "support": 360
+        },
+        "Mechanical Hard Disk Drive": {
+          "precision": 0.9862,
+          "recall": 0.9944,
+          "f1": 0.9903,
+          "support": 360
+        },
+        "NVMe Solid-State Storage": {
+          "precision": 0.9915,
+          "recall": 0.9722,
+          "f1": 0.9818,
+          "support": 360
+        },
+        "SATA Solid-State Drive": {
+          "precision": 0.9726,
+          "recall": 0.9861,
+          "f1": 0.9793,
+          "support": 360
+        },
+        "USB Removable Flash Storage": {
+          "precision": 0.9808,
+          "recall": 0.9944,
+          "f1": 0.9876,
+          "support": 360
+        }
+      },
+      "confusion_matrix": {
+        "Legacy / Unknown Storage Device": {
+          "Legacy / Unknown Storage Device": 351,
+          "Mechanical Hard Disk Drive": 1,
+          "NVMe Solid-State Storage": 1,
+          "SATA Solid-State Drive": 0,
+          "USB Removable Flash Storage": 7
+        },
+        "Mechanical Hard Disk Drive": {
+          "Legacy / Unknown Storage Device": 0,
+          "Mechanical Hard Disk Drive": 358,
+          "NVMe Solid-State Storage": 1,
+          "SATA Solid-State Drive": 1,
+          "USB Removable Flash Storage": 0
+        },
+        "NVMe Solid-State Storage": {
+          "Legacy / Unknown Storage Device": 0,
+          "Mechanical Hard Disk Drive": 1,
+          "NVMe Solid-State Storage": 350,
+          "SATA Solid-State Drive": 9,
+          "USB Removable Flash Storage": 0
+        },
+        "SATA Solid-State Drive": {
+          "Legacy / Unknown Storage Device": 1,
+          "Mechanical Hard Disk Drive": 3,
+          "NVMe Solid-State Storage": 1,
+          "SATA Solid-State Drive": 355,
+          "USB Removable Flash Storage": 0
+        },
+        "USB Removable Flash Storage": {
+          "Legacy / Unknown Storage Device": 2,
+          "Mechanical Hard Disk Drive": 0,
+          "NVMe Solid-State Storage": 0,
+          "SATA Solid-State Drive": 0,
+          "USB Removable Flash Storage": 358
+        }
+      },
+      "calibration": {
+        "brier_score": 0.0268,
+        "log_loss": 0.0712,
+        "ece": 0.0188,
+        "reliability_bins": [
+          {
+            "bin": "0.4-0.5",
+            "count": 2,
+            "avg_confidence": 0.4694,
+            "empirical_accuracy": 0.5
+          },
+          {
+            "bin": "0.5-0.6",
+            "count": 15,
+            "avg_confidence": 0.5673,
+            "empirical_accuracy": 0.5333
+          },
+          {
+            "bin": "0.6-0.7",
+            "count": 18,
+            "avg_confidence": 0.6541,
+            "empirical_accuracy": 0.7778
+          },
+          {
+            "bin": "0.7-0.8",
+            "count": 20,
+            "avg_confidence": 0.7578,
+            "empirical_accuracy": 0.9
+          },
+          {
+            "bin": "0.8-0.9",
+            "count": 29,
+            "avg_confidence": 0.8575,
+            "empirical_accuracy": 0.8966
+          },
+          {
+            "bin": "0.9-1.0",
+            "count": 1716,
+            "avg_confidence": 0.9778,
+            "empirical_accuracy": 0.9936
+          }
+        ]
+      }
+    },
+    "XGBoost": {
+      "accuracy": 0.9744,
+      "balanced_accuracy": 0.9744,
+      "macro_precision": 0.9748,
+      "macro_recall": 0.9744,
+      "macro_f1": 0.9744,
+      "per_class": {
+        "Legacy / Unknown Storage Device": {
+          "precision": 0.9884,
+          "recall": 0.9472,
+          "f1": 0.9674,
+          "support": 360
+        },
+        "Mechanical Hard Disk Drive": {
+          "precision": 0.9861,
+          "recall": 0.9861,
+          "f1": 0.9861,
+          "support": 360
+        },
+        "NVMe Solid-State Storage": {
+          "precision": 0.9858,
+          "recall": 0.9667,
+          "f1": 0.9762,
+          "support": 360
+        },
+        "SATA Solid-State Drive": {
+          "precision": 0.962,
+          "recall": 0.9833,
+          "f1": 0.9725,
+          "support": 360
+        },
+        "USB Removable Flash Storage": {
+          "precision": 0.9519,
+          "recall": 0.9889,
+          "f1": 0.97,
+          "support": 360
+        }
+      },
+      "confusion_matrix": {
+        "Legacy / Unknown Storage Device": {
+          "Legacy / Unknown Storage Device": 341,
+          "Mechanical Hard Disk Drive": 0,
+          "NVMe Solid-State Storage": 2,
+          "SATA Solid-State Drive": 0,
+          "USB Removable Flash Storage": 17
+        },
+        "Mechanical Hard Disk Drive": {
+          "Legacy / Unknown Storage Device": 0,
+          "Mechanical Hard Disk Drive": 355,
+          "NVMe Solid-State Storage": 2,
+          "SATA Solid-State Drive": 3,
+          "USB Removable Flash Storage": 0
+        },
+        "NVMe Solid-State Storage": {
+          "Legacy / Unknown Storage Device": 0,
+          "Mechanical Hard Disk Drive": 0,
+          "NVMe Solid-State Storage": 348,
+          "SATA Solid-State Drive": 11,
+          "USB Removable Flash Storage": 1
+        },
+        "SATA Solid-State Drive": {
+          "Legacy / Unknown Storage Device": 0,
+          "Mechanical Hard Disk Drive": 5,
+          "NVMe Solid-State Storage": 1,
+          "SATA Solid-State Drive": 354,
+          "USB Removable Flash Storage": 0
+        },
+        "USB Removable Flash Storage": {
+          "Legacy / Unknown Storage Device": 4,
+          "Mechanical Hard Disk Drive": 0,
+          "NVMe Solid-State Storage": 0,
+          "SATA Solid-State Drive": 0,
+          "USB Removable Flash Storage": 356
+        }
+      },
+      "calibration": {
+        "brier_score": 0.0424,
+        "log_loss": 0.112,
+        "ece": 0.0221,
+        "reliability_bins": [
+          {
+            "bin": "0.3-0.4",
+            "count": 2,
+            "avg_confidence": 0.3426,
+            "empirical_accuracy": 0.5
+          },
+          {
+            "bin": "0.4-0.5",
+            "count": 4,
+            "avg_confidence": 0.4576,
+            "empirical_accuracy": 0.25
+          },
+          {
+            "bin": "0.5-0.6",
+            "count": 9,
+            "avg_confidence": 0.5649,
+            "empirical_accuracy": 0.5556
+          },
+          {
+            "bin": "0.6-0.7",
+            "count": 26,
+            "avg_confidence": 0.6492,
+            "empirical_accuracy": 0.6923
+          },
+          {
+            "bin": "0.7-0.8",
+            "count": 12,
+            "avg_confidence": 0.7739,
+            "empirical_accuracy": 0.5
+          },
+          {
+            "bin": "0.8-0.9",
+            "count": 21,
+            "avg_confidence": 0.8574,
+            "empirical_accuracy": 0.8095
+          },
+          {
+            "bin": "0.9-1.0",
+            "count": 1726,
+            "avg_confidence": 0.9693,
+            "empirical_accuracy": 0.9884
+          }
+        ]
+      }
+    },
+    "CalibratedEnsemble": {
+      "accuracy": 0.98,
+      "balanced_accuracy": 0.98,
+      "macro_precision": 0.9802,
+      "macro_recall": 0.98,
+      "macro_f1": 0.98,
+      "per_class": {
+        "Legacy / Unknown Storage Device": {
+          "precision": 0.9886,
+          "recall": 0.9611,
+          "f1": 0.9746,
+          "support": 360
+        },
+        "Mechanical Hard Disk Drive": {
+          "precision": 0.9889,
+          "recall": 0.9917,
+          "f1": 0.9903,
+          "support": 360
+        },
+        "NVMe Solid-State Storage": {
+          "precision": 0.9915,
+          "recall": 0.9722,
+          "f1": 0.9818,
+          "support": 360
+        },
+        "SATA Solid-State Drive": {
+          "precision": 0.9699,
+          "recall": 0.9861,
+          "f1": 0.978,
+          "support": 360
+        },
+        "USB Removable Flash Storage": {
+          "precision": 0.9622,
+          "recall": 0.9889,
+          "f1": 0.9753,
+          "support": 360
+        }
+      },
+      "confusion_matrix": {
+        "Legacy / Unknown Storage Device": {
+          "Legacy / Unknown Storage Device": 346,
+          "Mechanical Hard Disk Drive": 0,
+          "NVMe Solid-State Storage": 0,
+          "SATA Solid-State Drive": 0,
+          "USB Removable Flash Storage": 14
+        },
+        "Mechanical Hard Disk Drive": {
+          "Legacy / Unknown Storage Device": 0,
+          "Mechanical Hard Disk Drive": 357,
+          "NVMe Solid-State Storage": 1,
+          "SATA Solid-State Drive": 2,
+          "USB Removable Flash Storage": 0
+        },
+        "NVMe Solid-State Storage": {
+          "Legacy / Unknown Storage Device": 0,
+          "Mechanical Hard Disk Drive": 1,
+          "NVMe Solid-State Storage": 350,
+          "SATA Solid-State Drive": 9,
+          "USB Removable Flash Storage": 0
+        },
+        "SATA Solid-State Drive": {
+          "Legacy / Unknown Storage Device": 0,
+          "Mechanical Hard Disk Drive": 3,
+          "NVMe Solid-State Storage": 2,
+          "SATA Solid-State Drive": 355,
+          "USB Removable Flash Storage": 0
+        },
+        "USB Removable Flash Storage": {
+          "Legacy / Unknown Storage Device": 4,
+          "Mechanical Hard Disk Drive": 0,
+          "NVMe Solid-State Storage": 0,
+          "SATA Solid-State Drive": 0,
+          "USB Removable Flash Storage": 356
+        }
+      },
+      "calibration": {
+        "brier_score": 0.0311,
+        "log_loss": 0.0788,
+        "ece": 0.0201,
+        "reliability_bins": [
+          {
+            "bin": "0.2-0.3",
+            "count": 1,
+            "avg_confidence": 0.277,
+            "empirical_accuracy": 0.0
+          },
+          {
+            "bin": "0.4-0.5",
+            "count": 8,
+            "avg_confidence": 0.4722,
+            "empirical_accuracy": 0.5
+          },
+          {
+            "bin": "0.5-0.6",
+            "count": 11,
+            "avg_confidence": 0.5483,
+            "empirical_accuracy": 0.3636
+          },
+          {
+            "bin": "0.6-0.7",
+            "count": 9,
+            "avg_confidence": 0.6483,
+            "empirical_accuracy": 0.6667
+          },
+          {
+            "bin": "0.7-0.8",
+            "count": 10,
+            "avg_confidence": 0.7434,
+            "empirical_accuracy": 0.9
+          },
+          {
+            "bin": "0.8-0.9",
+            "count": 31,
+            "avg_confidence": 0.8488,
+            "empirical_accuracy": 0.7419
+          },
+          {
+            "bin": "0.9-1.0",
+            "count": 1730,
+            "avg_confidence": 0.9766,
+            "empirical_accuracy": 0.9931
+          }
+        ]
+      }
+    }
+  },
+  "independent_test_comparison": {
+    "RuleBaseline": {
+      "accuracy": 0.7619,
+      "balanced_accuracy": 0.7619,
+      "macro_precision": 0.8422,
+      "macro_recall": 0.7619,
+      "macro_f1": 0.7393,
+      "per_class": {
+        "Legacy / Unknown Storage Device": {
+          "precision": 0.96,
+          "recall": 0.2286,
+          "f1": 0.3692,
+          "support": 105
+        },
+        "Mechanical Hard Disk Drive": {
+          "precision": 0.8679,
+          "recall": 0.8762,
+          "f1": 0.872,
+          "support": 105
+        },
+        "NVMe Solid-State Storage": {
+          "precision": 0.9364,
+          "recall": 0.981,
+          "f1": 0.9581,
+          "support": 105
+        },
+        "SATA Solid-State Drive": {
+          "precision": 0.9268,
+          "recall": 0.7238,
+          "f1": 0.8128,
+          "support": 105
+        },
+        "USB Removable Flash Storage": {
+          "precision": 0.5198,
+          "recall": 1.0,
+          "f1": 0.684,
+          "support": 105
+        }
+      },
+      "confusion_matrix": {
+        "Legacy / Unknown Storage Device": {
+          "Legacy / Unknown Storage Device": 24,
+          "Mechanical Hard Disk Drive": 9,
+          "NVMe Solid-State Storage": 7,
+          "SATA Solid-State Drive": 3,
+          "USB Removable Flash Storage": 62
+        },
+        "Mechanical Hard Disk Drive": {
+          "Legacy / Unknown Storage Device": 1,
+          "Mechanical Hard Disk Drive": 92,
+          "NVMe Solid-State Storage": 0,
+          "SATA Solid-State Drive": 3,
+          "USB Removable Flash Storage": 9
+        },
+        "NVMe Solid-State Storage": {
+          "Legacy / Unknown Storage Device": 0,
+          "Mechanical Hard Disk Drive": 0,
+          "NVMe Solid-State Storage": 103,
+          "SATA Solid-State Drive": 0,
+          "USB Removable Flash Storage": 2
+        },
+        "SATA Solid-State Drive": {
+          "Legacy / Unknown Storage Device": 0,
+          "Mechanical Hard Disk Drive": 5,
+          "NVMe Solid-State Storage": 0,
+          "SATA Solid-State Drive": 76,
+          "USB Removable Flash Storage": 24
+        },
+        "USB Removable Flash Storage": {
+          "Legacy / Unknown Storage Device": 0,
+          "Mechanical Hard Disk Drive": 0,
+          "NVMe Solid-State Storage": 0,
+          "SATA Solid-State Drive": 0,
+          "USB Removable Flash Storage": 105
+        }
+      },
+      "macro_f1_ci95": {
+        "point": 0.7393,
+        "ci_95_low": 0.6846,
+        "ci_95_high": 0.7918
+      }
+    },
+    "RandomForest": {
+      "accuracy": 0.9905,
+      "balanced_accuracy": 0.9905,
+      "macro_precision": 0.9906,
+      "macro_recall": 0.9905,
+      "macro_f1": 0.9905,
+      "per_class": {
+        "Legacy / Unknown Storage Device": {
+          "precision": 0.972,
+          "recall": 0.9905,
+          "f1": 0.9811,
+          "support": 105
+        },
+        "Mechanical Hard Disk Drive": {
+          "precision": 0.9906,
+          "recall": 1.0,
+          "f1": 0.9953,
+          "support": 105
+        },
+        "NVMe Solid-State Storage": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 105
+        },
+        "SATA Solid-State Drive": {
+          "precision": 1.0,
+          "recall": 0.9714,
+          "f1": 0.9855,
+          "support": 105
+        },
+        "USB Removable Flash Storage": {
+          "precision": 0.9905,
+          "recall": 0.9905,
+          "f1": 0.9905,
+          "support": 105
+        }
+      },
+      "confusion_matrix": {
+        "Legacy / Unknown Storage Device": {
+          "Legacy / Unknown Storage Device": 104,
+          "Mechanical Hard Disk Drive": 0,
+          "NVMe Solid-State Storage": 0,
+          "SATA Solid-State Drive": 0,
+          "USB Removable Flash Storage": 1
+        },
+        "Mechanical Hard Disk Drive": {
+          "Legacy / Unknown Storage Device": 0,
+          "Mechanical Hard Disk Drive": 105,
+          "NVMe Solid-State Storage": 0,
+          "SATA Solid-State Drive": 0,
+          "USB Removable Flash Storage": 0
+        },
+        "NVMe Solid-State Storage": {
+          "Legacy / Unknown Storage Device": 0,
+          "Mechanical Hard Disk Drive": 0,
+          "NVMe Solid-State Storage": 105,
+          "SATA Solid-State Drive": 0,
+          "USB Removable Flash Storage": 0
+        },
+        "SATA Solid-State Drive": {
+          "Legacy / Unknown Storage Device": 2,
+          "Mechanical Hard Disk Drive": 1,
+          "NVMe Solid-State Storage": 0,
+          "SATA Solid-State Drive": 102,
+          "USB Removable Flash Storage": 0
+        },
+        "USB Removable Flash Storage": {
+          "Legacy / Unknown Storage Device": 1,
+          "Mechanical Hard Disk Drive": 0,
+          "NVMe Solid-State Storage": 0,
+          "SATA Solid-State Drive": 0,
+          "USB Removable Flash Storage": 104
+        }
+      },
+      "calibration": {
+        "brier_score": 0.0161,
+        "log_loss": 0.0462,
+        "ece": 0.0242,
+        "reliability_bins": [
+          {
+            "bin": "0.3-0.4",
+            "count": 1,
+            "avg_confidence": 0.3872,
+            "empirical_accuracy": 0.0
+          },
+          {
+            "bin": "0.4-0.5",
+            "count": 1,
+            "avg_confidence": 0.4847,
+            "empirical_accuracy": 0.0
+          },
+          {
+            "bin": "0.5-0.6",
+            "count": 3,
+            "avg_confidence": 0.5309,
+            "empirical_accuracy": 0.6667
+          },
+          {
+            "bin": "0.6-0.7",
+            "count": 7,
+            "avg_confidence": 0.6529,
+            "empirical_accuracy": 0.8571
+          },
+          {
+            "bin": "0.7-0.8",
+            "count": 4,
+            "avg_confidence": 0.7551,
+            "empirical_accuracy": 1.0
+          },
+          {
+            "bin": "0.8-0.9",
+            "count": 6,
+            "avg_confidence": 0.8577,
+            "empirical_accuracy": 0.8333
+          },
+          {
+            "bin": "0.9-1.0",
+            "count": 503,
+            "avg_confidence": 0.9823,
+            "empirical_accuracy": 1.0
+          }
+        ]
+      },
+      "macro_f1_ci95": {
+        "point": 0.9905,
+        "ci_95_low": 0.9791,
+        "ci_95_high": 0.9981
+      },
+      "unknown_device_detection_recall": 0.9905
+    },
+    "ExtraTrees": {
+      "accuracy": 0.9829,
+      "balanced_accuracy": 0.9829,
+      "macro_precision": 0.983,
+      "macro_recall": 0.9829,
+      "macro_f1": 0.9828,
+      "per_class": {
+        "Legacy / Unknown Storage Device": {
+          "precision": 0.9712,
+          "recall": 0.9619,
+          "f1": 0.9665,
+          "support": 105
+        },
+        "Mechanical Hard Disk Drive": {
+          "precision": 0.9906,
+          "recall": 1.0,
+          "f1": 0.9953,
+          "support": 105
+        },
+        "NVMe Solid-State Storage": {
+          "precision": 0.9906,
+          "recall": 1.0,
+          "f1": 0.9953,
+          "support": 105
+        },
+        "SATA Solid-State Drive": {
+          "precision": 1.0,
+          "recall": 0.9619,
+          "f1": 0.9806,
+          "support": 105
+        },
+        "USB Removable Flash Storage": {
+          "precision": 0.963,
+          "recall": 0.9905,
+          "f1": 0.9765,
+          "support": 105
+        }
+      },
+      "confusion_matrix": {
+        "Legacy / Unknown Storage Device": {
+          "Legacy / Unknown Storage Device": 101,
+          "Mechanical Hard Disk Drive": 0,
+          "NVMe Solid-State Storage": 0,
+          "SATA Solid-State Drive": 0,
+          "USB Removable Flash Storage": 4
+        },
+        "Mechanical Hard Disk Drive": {
+          "Legacy / Unknown Storage Device": 0,
+          "Mechanical Hard Disk Drive": 105,
+          "NVMe Solid-State Storage": 0,
+          "SATA Solid-State Drive": 0,
+          "USB Removable Flash Storage": 0
+        },
+        "NVMe Solid-State Storage": {
+          "Legacy / Unknown Storage Device": 0,
+          "Mechanical Hard Disk Drive": 0,
+          "NVMe Solid-State Storage": 105,
+          "SATA Solid-State Drive": 0,
+          "USB Removable Flash Storage": 0
+        },
+        "SATA Solid-State Drive": {
+          "Legacy / Unknown Storage Device": 2,
+          "Mechanical Hard Disk Drive": 1,
+          "NVMe Solid-State Storage": 1,
+          "SATA Solid-State Drive": 101,
+          "USB Removable Flash Storage": 0
+        },
+        "USB Removable Flash Storage": {
+          "Legacy / Unknown Storage Device": 1,
+          "Mechanical Hard Disk Drive": 0,
+          "NVMe Solid-State Storage": 0,
+          "SATA Solid-State Drive": 0,
+          "USB Removable Flash Storage": 104
+        }
+      },
+      "calibration": {
+        "brier_score": 0.0227,
+        "log_loss": 0.0539,
+        "ece": 0.0242,
+        "reliability_bins": [
+          {
+            "bin": "0.4-0.5",
+            "count": 2,
+            "avg_confidence": 0.4782,
+            "empirical_accuracy": 0.0
+          },
+          {
+            "bin": "0.5-0.6",
+            "count": 3,
+            "avg_confidence": 0.5677,
+            "empirical_accuracy": 0.3333
+          },
+          {
+            "bin": "0.6-0.7",
+            "count": 7,
+            "avg_confidence": 0.6554,
+            "empirical_accuracy": 0.7143
+          },
+          {
+            "bin": "0.7-0.8",
+            "count": 4,
+            "avg_confidence": 0.7398,
+            "empirical_accuracy": 0.75
+          },
+          {
+            "bin": "0.8-0.9",
+            "count": 6,
+            "avg_confidence": 0.8712,
+            "empirical_accuracy": 0.6667
+          },
+          {
+            "bin": "0.9-1.0",
+            "count": 503,
+            "avg_confidence": 0.9814,
+            "empirical_accuracy": 1.0
+          }
+        ]
+      },
+      "macro_f1_ci95": {
+        "point": 0.9828,
+        "ci_95_low": 0.9666,
+        "ci_95_high": 0.9948
+      },
+      "unknown_device_detection_recall": 0.9619
+    },
+    "XGBoost": {
+      "accuracy": 0.9867,
+      "balanced_accuracy": 0.9867,
+      "macro_precision": 0.9867,
+      "macro_recall": 0.9867,
+      "macro_f1": 0.9866,
+      "per_class": {
+        "Legacy / Unknown Storage Device": {
+          "precision": 0.9904,
+          "recall": 0.981,
+          "f1": 0.9856,
+          "support": 105
+        },
+        "Mechanical Hard Disk Drive": {
+          "precision": 0.9906,
+          "recall": 1.0,
+          "f1": 0.9953,
+          "support": 105
+        },
+        "NVMe Solid-State Storage": {
+          "precision": 0.9811,
+          "recall": 0.9905,
+          "f1": 0.9858,
+          "support": 105
+        },
+        "SATA Solid-State Drive": {
+          "precision": 0.9903,
+          "recall": 0.9714,
+          "f1": 0.9808,
+          "support": 105
+        },
+        "USB Removable Flash Storage": {
+          "precision": 0.9811,
+          "recall": 0.9905,
+          "f1": 0.9858,
+          "support": 105
+        }
+      },
+      "confusion_matrix": {
+        "Legacy / Unknown Storage Device": {
+          "Legacy / Unknown Storage Device": 103,
+          "Mechanical Hard Disk Drive": 0,
+          "NVMe Solid-State Storage": 0,
+          "SATA Solid-State Drive": 0,
+          "USB Removable Flash Storage": 2
+        },
+        "Mechanical Hard Disk Drive": {
+          "Legacy / Unknown Storage Device": 0,
+          "Mechanical Hard Disk Drive": 105,
+          "NVMe Solid-State Storage": 0,
+          "SATA Solid-State Drive": 0,
+          "USB Removable Flash Storage": 0
+        },
+        "NVMe Solid-State Storage": {
+          "Legacy / Unknown Storage Device": 0,
+          "Mechanical Hard Disk Drive": 0,
+          "NVMe Solid-State Storage": 104,
+          "SATA Solid-State Drive": 1,
+          "USB Removable Flash Storage": 0
+        },
+        "SATA Solid-State Drive": {
+          "Legacy / Unknown Storage Device": 0,
+          "Mechanical Hard Disk Drive": 1,
+          "NVMe Solid-State Storage": 2,
+          "SATA Solid-State Drive": 102,
+          "USB Removable Flash Storage": 0
+        },
+        "USB Removable Flash Storage": {
+          "Legacy / Unknown Storage Device": 1,
+          "Mechanical Hard Disk Drive": 0,
+          "NVMe Solid-State Storage": 0,
+          "SATA Solid-State Drive": 0,
+          "USB Removable Flash Storage": 104
+        }
+      },
+      "calibration": {
+        "brier_score": 0.0257,
+        "log_loss": 0.0717,
+        "ece": 0.027,
+        "reliability_bins": [
+          {
+            "bin": "0.3-0.4",
+            "count": 2,
+            "avg_confidence": 0.3775,
+            "empirical_accuracy": 0.5
+          },
+          {
+            "bin": "0.4-0.5",
+            "count": 2,
+            "avg_confidence": 0.4933,
+            "empirical_accuracy": 0.5
+          },
+          {
+            "bin": "0.5-0.6",
+            "count": 3,
+            "avg_confidence": 0.5528,
+            "empirical_accuracy": 0.6667
+          },
+          {
+            "bin": "0.6-0.7",
+            "count": 9,
+            "avg_confidence": 0.6558,
+            "empirical_accuracy": 0.8889
+          },
+          {
+            "bin": "0.7-0.8",
+            "count": 7,
+            "avg_confidence": 0.7409,
+            "empirical_accuracy": 0.8571
+          },
+          {
+            "bin": "0.8-0.9",
+            "count": 2,
+            "avg_confidence": 0.8407,
+            "empirical_accuracy": 1.0
+          },
+          {
+            "bin": "0.9-1.0",
+            "count": 500,
+            "avg_confidence": 0.9753,
+            "empirical_accuracy": 0.996
+          }
+        ]
+      },
+      "macro_f1_ci95": {
+        "point": 0.9866,
+        "ci_95_low": 0.9743,
+        "ci_95_high": 0.9962
+      },
+      "unknown_device_detection_recall": 0.981
+    },
+    "CalibratedEnsemble": {
+      "accuracy": 0.9886,
+      "balanced_accuracy": 0.9886,
+      "macro_precision": 0.9886,
+      "macro_recall": 0.9886,
+      "macro_f1": 0.9886,
+      "per_class": {
+        "Legacy / Unknown Storage Device": {
+          "precision": 0.9811,
+          "recall": 0.9905,
+          "f1": 0.9858,
+          "support": 105
+        },
+        "Mechanical Hard Disk Drive": {
+          "precision": 0.9906,
+          "recall": 1.0,
+          "f1": 0.9953,
+          "support": 105
+        },
+        "NVMe Solid-State Storage": {
+          "precision": 0.9905,
+          "recall": 0.9905,
+          "f1": 0.9905,
+          "support": 105
+        },
+        "SATA Solid-State Drive": {
+          "precision": 0.9903,
+          "recall": 0.9714,
+          "f1": 0.9808,
+          "support": 105
+        },
+        "USB Removable Flash Storage": {
+          "precision": 0.9905,
+          "recall": 0.9905,
+          "f1": 0.9905,
+          "support": 105
+        }
+      },
+      "confusion_matrix": {
+        "Legacy / Unknown Storage Device": {
+          "Legacy / Unknown Storage Device": 104,
+          "Mechanical Hard Disk Drive": 0,
+          "NVMe Solid-State Storage": 0,
+          "SATA Solid-State Drive": 0,
+          "USB Removable Flash Storage": 1
+        },
+        "Mechanical Hard Disk Drive": {
+          "Legacy / Unknown Storage Device": 0,
+          "Mechanical Hard Disk Drive": 105,
+          "NVMe Solid-State Storage": 0,
+          "SATA Solid-State Drive": 0,
+          "USB Removable Flash Storage": 0
+        },
+        "NVMe Solid-State Storage": {
+          "Legacy / Unknown Storage Device": 0,
+          "Mechanical Hard Disk Drive": 0,
+          "NVMe Solid-State Storage": 104,
+          "SATA Solid-State Drive": 1,
+          "USB Removable Flash Storage": 0
+        },
+        "SATA Solid-State Drive": {
+          "Legacy / Unknown Storage Device": 1,
+          "Mechanical Hard Disk Drive": 1,
+          "NVMe Solid-State Storage": 1,
+          "SATA Solid-State Drive": 102,
+          "USB Removable Flash Storage": 0
+        },
+        "USB Removable Flash Storage": {
+          "Legacy / Unknown Storage Device": 1,
+          "Mechanical Hard Disk Drive": 0,
+          "NVMe Solid-State Storage": 0,
+          "SATA Solid-State Drive": 0,
+          "USB Removable Flash Storage": 104
+        }
+      },
+      "calibration": {
+        "brier_score": 0.0191,
+        "log_loss": 0.0517,
+        "ece": 0.0253,
+        "reliability_bins": [
+          {
+            "bin": "0.4-0.5",
+            "count": 3,
+            "avg_confidence": 0.4603,
+            "empirical_accuracy": 0.6667
+          },
+          {
+            "bin": "0.5-0.6",
+            "count": 2,
+            "avg_confidence": 0.5322,
+            "empirical_accuracy": 0.0
+          },
+          {
+            "bin": "0.6-0.7",
+            "count": 4,
+            "avg_confidence": 0.6338,
+            "empirical_accuracy": 1.0
+          },
+          {
+            "bin": "0.7-0.8",
+            "count": 6,
+            "avg_confidence": 0.7654,
+            "empirical_accuracy": 0.8333
+          },
+          {
+            "bin": "0.8-0.9",
+            "count": 10,
+            "avg_confidence": 0.8456,
+            "empirical_accuracy": 0.8
+          },
+          {
+            "bin": "0.9-1.0",
+            "count": 500,
+            "avg_confidence": 0.9814,
+            "empirical_accuracy": 1.0
+          }
+        ]
+      },
+      "macro_f1_ci95": {
+        "point": 0.9886,
+        "ci_95_low": 0.9762,
+        "ci_95_high": 0.9975
+      },
+      "unknown_device_detection_recall": 0.9905
+    }
+  },
+  "statistical_tests": {
+    "ExtraTrees_vs_RuleBaseline_mcnemar": {
+      "b_only_correct": 117,
+      "c_only_correct": 1,
+      "statistic": 112.0763,
+      "p_value": 0.0
+    }
+  },
+  "feature_importance": {
+    "device_type": 0.36056,
+    "interface": 0.216467,
+    "health_status": 0.078,
+    "filesystem": 0.057845,
+    "removable_flag": 0.051823,
+    "smart_supported": 0.050171,
+    "manufacturer_vendor": 0.045265,
+    "wear_level_pct": 0.038978,
+    "rota": 0.038927,
+    "power_on_hours": 0.031653,
+    "capacity_gb": 0.026425,
+    "read_only": 0.003886
+  },
+  "artifact_sha256": {
+    "adfi_v2_2_model.joblib": "f32407fe69b8d5f515e85f6f9895949e9b11c8e1dd6d2573fbfe7d24e03f5183",
+    "d1_adfi_dev.csv": "50b75caf96bcbf8e2ddd8d203d05f98599ab24c0eb241ed349a59a7c93d5c853",
+    "d5_adfi_independent.csv": "7415e2de674a6bf2afc937b15f775003e4624c34a212166c315398a110184243"
+  },
+  "limitations": [
+    "D1 and D5 are synthetic datasets.",
+    "Independent synthetic evaluation does not establish generalization to real physical storage devices.",
+    "Group-aware calibration reduces device-group leakage within calibration folds but does not establish real-world validity.",
+    "Feature importance is descriptive and not causal evidence.",
+    "D5 results are reported for candidate comparison; model selection is performed using D1 grouped OOF metrics.",
+    "With ensemble=True, final calibrated estimators are trained on inner training partitions rather than one estimator trained on the entire D1 dataset."
+  ],
+  "trained_at": "2026-11-29T05:42:40.163180+00:00"
+}

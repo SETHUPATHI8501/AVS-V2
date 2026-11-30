@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback } from 'react';
+﻿import React, { useState, useEffect, useCallback } from 'react';
 import workflowService from '../services/workflowService';
 
 const panelStyle = {
@@ -35,13 +35,13 @@ const inputStyle = {
 };
 
 const STEPS = [
-  { key: 'create', label: '1. Create Case', icon: '📂' },
-  { key: 'policy', label: '2. Policy Plan', icon: '📋' },
-  { key: 'sanitize', label: '3. Execute Sanitization', icon: '🧹' },
-  { key: 'verify', label: '4. Verify', icon: '✅' },
-  { key: 'forensics', label: '5. Forensic Acquisition', icon: '🔬' },
-  { key: 'risk', label: '6. Risk Assessment', icon: '⚠️' },
-  { key: 'certificate', label: '7. Issue Certificate', icon: '📜' },
+  { key: 'create', label: '1. Create Case' },
+  { key: 'policy', label: '2. Policy Plan' },
+  { key: 'sanitize', label: '3. Execute Sanitization' },
+  { key: 'verify', label: '4. Verify' },
+  { key: 'forensics', label: '5. Forensic Acquisition' },
+  { key: 'risk', label: '6. Risk Assessment' },
+  { key: 'certificate', label: '7. Issue Certificate' },
 ];
 
 export default function CaseWorkflow() {
@@ -173,19 +173,19 @@ export default function CaseWorkflow() {
               style={{ ...stepBadge(stepStatus(s.key)), cursor: stepStatus(s.key) === 'completed' ? 'pointer' : 'default' }}
               onClick={() => stepStatus(s.key) === 'completed' && setStep(s.key)}
             >
-              {s.icon} {s.label}
+              {s.label}
             </span>
-            {i < STEPS.length - 1 && <span style={{ color: '#475569' }}>→</span>}
+            
           </React.Fragment>
         ))}
       </div>
 
-      {error && <div style={{ ...panelStyle, background: 'rgba(127, 29, 29, 0.4)', color: '#fca5a5' }}>⚠️ {error}</div>}
+      {error && <div style={{ ...panelStyle, background: 'rgba(127, 29, 29, 0.4)', color: '#fca5a5' }}>{error}</div>}
 
       {/* Step 1: Create Case */}
       {step === 'create' && (
         <div style={panelStyle}>
-          <h3 style={{ marginTop: 0 }}>📂 Create Sanitization Case</h3>
+          <h3 style={{ marginTop: 0 }}>Create Sanitization Case</h3>
           <div style={{ display: 'grid', gap: 14, gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))' }}>
             <label>Case Name<input style={inputStyle} value={form.case_name} onChange={e => handleField('case_name', e.target.value)} placeholder="e.g. Laptop SSD Disposal" /></label>
             <label>Device ID<input style={inputStyle} value={form.device_id} onChange={e => handleField('device_id', e.target.value)} placeholder="1" /></label>
@@ -209,7 +209,7 @@ export default function CaseWorkflow() {
             </label>
           </div>
           <button style={{ ...btnStyle(loading || !form.case_name), marginTop: 16 }} disabled={loading || !form.case_name} onClick={handleCreateCase}>
-            {loading ? 'Creating...' : 'Create Case →'}
+            {loading ? 'Creating...' : 'Create Case '}
           </button>
         </div>
       )}
@@ -217,20 +217,20 @@ export default function CaseWorkflow() {
       {/* Step 2: Policy Plan */}
       {step === 'policy' && (
         <div style={panelStyle}>
-          <h3 style={{ marginTop: 0 }}>📋 Policy Plan — NIST SP 800-88 Rev. 2</h3>
+          <h3 style={{ marginTop: 0 }}>Policy Plan - NIST SP 800-88 Rev. 2</h3>
           {policyResult ? <PolicyDisplay data={policyResult} /> : (
             <button style={btnStyle(loading)} disabled={loading} onClick={handlePolicyPlan}>
-              {loading ? 'Planning...' : 'Generate Policy Plan →'}
+              {loading ? 'Planning...' : 'Generate Policy Plan '}
             </button>
           )}
-          {policyResult && <button style={{ ...btnStyle(false), marginTop: 12, background: '#34d399' }} onClick={() => setStep('sanitize')}>Proceed to Sanitization →</button>}
+          {policyResult && <button style={{ ...btnStyle(false), marginTop: 12, background: '#34d399' }} onClick={() => setStep('sanitize')}>Proceed to Sanitization </button>}
         </div>
       )}
 
       {/* Step 3: Sanitization */}
       {step === 'sanitize' && (
         <div style={panelStyle}>
-          <h3 style={{ marginTop: 0 }}>🧹 Execute Sanitization</h3>
+          <h3 style={{ marginTop: 0 }}>Execute Sanitization</h3>
           <div style={{ display: 'grid', gap: 14, gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))' }}>
             <label>Approval Code<input style={inputStyle} value={form.approval_code} onChange={e => handleField('approval_code', e.target.value)} /></label>
             <label>Target Confirmation<input style={inputStyle} value={form.target_confirmation} onChange={e => handleField('target_confirmation', e.target.value)} placeholder={`DEVICE-${form.device_id}`} /></label>
@@ -243,56 +243,56 @@ export default function CaseWorkflow() {
           </div>
           {sanitizeResult ? <ResultCard title="Sanitization Result" data={sanitizeResult} /> : (
             <button style={{ ...btnStyle(loading), marginTop: 16 }} disabled={loading} onClick={handleSanitize}>
-              {loading ? 'Executing...' : 'Execute Sanitization →'}
+              {loading ? 'Executing...' : 'Execute Sanitization '}
             </button>
           )}
-          {sanitizeResult && <button style={{ ...btnStyle(false), marginTop: 12, background: '#34d399' }} onClick={() => setStep('verify')}>Proceed to Verification →</button>}
+          {sanitizeResult && <button style={{ ...btnStyle(false), marginTop: 12, background: '#34d399' }} onClick={() => setStep('verify')}>Proceed to Verification </button>}
         </div>
       )}
 
       {/* Step 4: Verify */}
       {step === 'verify' && (
         <div style={panelStyle}>
-          <h3 style={{ marginTop: 0 }}>✅ Verification</h3>
+          <h3 style={{ marginTop: 0 }}>Verification</h3>
           {verifyResult ? <ResultCard title="Verification Result" data={verifyResult} /> : (
             <button style={btnStyle(loading)} disabled={loading} onClick={handleVerify}>
-              {loading ? 'Verifying...' : 'Run Verification →'}
+              {loading ? 'Verifying...' : 'Run Verification '}
             </button>
           )}
-          {verifyResult && <button style={{ ...btnStyle(false), marginTop: 12, background: '#34d399' }} onClick={() => setStep('forensics')}>Proceed to Forensics →</button>}
+          {verifyResult && <button style={{ ...btnStyle(false), marginTop: 12, background: '#34d399' }} onClick={() => setStep('forensics')}>Proceed to Forensics </button>}
         </div>
       )}
 
       {/* Step 5: Forensics */}
       {step === 'forensics' && (
         <div style={panelStyle}>
-          <h3 style={{ marginTop: 0 }}>🔬 Forensic Acquisition</h3>
+          <h3 style={{ marginTop: 0 }}>Forensic Acquisition</h3>
           {forensicResult ? <ForensicDisplay data={forensicResult} /> : (
             <button style={btnStyle(loading)} disabled={loading} onClick={handleForensics}>
-              {loading ? 'Acquiring...' : 'Start Forensic Acquisition →'}
+              {loading ? 'Acquiring...' : 'Start Forensic Acquisition '}
             </button>
           )}
-          {forensicResult && <button style={{ ...btnStyle(false), marginTop: 12, background: '#34d399' }} onClick={() => setStep('risk')}>Proceed to Risk Assessment →</button>}
+          {forensicResult && <button style={{ ...btnStyle(false), marginTop: 12, background: '#34d399' }} onClick={() => setStep('risk')}>Proceed to Risk Assessment </button>}
         </div>
       )}
 
       {/* Step 6: Risk Assessment */}
       {step === 'risk' && (
         <div style={panelStyle}>
-          <h3 style={{ marginTop: 0 }}>⚠️ EAFRA Risk Assessment</h3>
+          <h3 style={{ marginTop: 0 }}>EAFRA Risk Assessment</h3>
           {riskResult ? <RiskDisplay data={riskResult} /> : (
             <button style={btnStyle(loading)} disabled={loading} onClick={handleRisk}>
-              {loading ? 'Assessing...' : 'Run Risk Assessment →'}
+              {loading ? 'Assessing...' : 'Run Risk Assessment '}
             </button>
           )}
-          {riskResult && <button style={{ ...btnStyle(false), marginTop: 12, background: '#34d399' }} onClick={() => setStep('certificate')}>Proceed to Certificate →</button>}
+          {riskResult && <button style={{ ...btnStyle(false), marginTop: 12, background: '#34d399' }} onClick={() => setStep('certificate')}>Proceed to Certificate </button>}
         </div>
       )}
 
       {/* Step 7: Certificate */}
       {step === 'certificate' && (
         <div style={panelStyle}>
-          <h3 style={{ marginTop: 0 }}>📜 Governance Certificate</h3>
+          <h3 style={{ marginTop: 0 }}>Governance Certificate</h3>
           {certResult ? (
             <>
               <ResultCard title="Certificate Issued" data={certResult} />
@@ -316,14 +316,14 @@ function PolicyDisplay({ data }) {
       <div style={{ padding: 16, borderRadius: 14, background: 'rgba(6, 95, 70, 0.3)', border: '1px solid #065f46' }}>
         <div style={{ color: '#94a3b8', fontSize: 11, textTransform: 'uppercase' }}>Device-Aware Recommendation</div>
         <div style={{ fontSize: '1.5rem', fontWeight: 700, color: riskColor[data.recommended_action] || '#38bdf8', marginTop: 4 }}>{data.recommended_action}</div>
-        <div style={{ color: '#94a3b8', fontSize: 13, marginTop: 4 }}>Compatible: {data.capability_compatible ? '✅ Yes' : '❌ No'}</div>
+        <div style={{ color: '#94a3b8', fontSize: 13, marginTop: 4 }}>Compatible: {data.capability_compatible ? 'Yes' : 'No'}</div>
       </div>
       <div style={{ padding: 16, borderRadius: 14, background: 'rgba(30, 41, 59, 0.6)', border: '1px solid #334155' }}>
         <div style={{ color: '#94a3b8', fontSize: 11, textTransform: 'uppercase' }}>Baseline (Device-Independent)</div>
         <div style={{ fontSize: '1.5rem', fontWeight: 700, color: '#94a3b8', marginTop: 4 }}>{data.baseline_action}</div>
-        <div style={{ color: '#94a3b8', fontSize: 13, marginTop: 4 }}>Compatible: {data.baseline_compatible ? '✅ Yes' : '❌ No'}</div>
+        <div style={{ color: '#94a3b8', fontSize: 13, marginTop: 4 }}>Compatible: {data.baseline_compatible ? 'Yes' : 'No'}</div>
       </div>
-      {data.rationale && <div style={{ gridColumn: '1/-1', color: '#cbd5e1', fontSize: 13, padding: '8px 12px', background: 'rgba(30,41,59,0.5)', borderRadius: 10 }}>💡 {data.rationale}</div>}
+      {data.rationale && <div style={{ gridColumn: '1/-1', color: '#cbd5e1', fontSize: 13, padding: '8px 12px', background: 'rgba(30,41,59,0.5)', borderRadius: 10 }}>{data.rationale}</div>}
     </div>
   );
 }
@@ -332,10 +332,10 @@ function ForensicDisplay({ data }) {
   return (
     <div style={{ marginTop: 12 }}>
       <div style={{ display: 'grid', gap: 10, gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))' }}>
-        <MiniStat label="Artifacts Found" value={data.recovered_artifact_count ?? data.artifacts_found ?? '—'} />
-        <MiniStat label="Signature Hits" value={data.signature_hit_count ?? '—'} />
-        <MiniStat label="Residual Ratio" value={data.residual_nonzero_ratio != null ? `${(data.residual_nonzero_ratio * 100).toFixed(1)}%` : '—'} />
-        <MiniStat label="SHA-256 Hash" value={data.acquisition_hash ? data.acquisition_hash.substring(0, 16) + '...' : '—'} />
+        <MiniStat label="Artifacts Found" value={data.recovered_artifact_count ?? data.artifacts_found ?? '-'} />
+        <MiniStat label="Signature Hits" value={data.signature_hit_count ?? '-'} />
+        <MiniStat label="Residual Ratio" value={data.residual_nonzero_ratio != null ? `${(data.residual_nonzero_ratio * 100).toFixed(1)}%` : '-'} />
+        <MiniStat label="SHA-256 Hash" value={data.acquisition_hash ? data.acquisition_hash.substring(0, 16) + '...' : '-'} />
       </div>
     </div>
   );
@@ -377,7 +377,7 @@ function RiskDisplay({ data }) {
 function AuditTrail({ events }) {
   return (
     <div style={{ marginTop: 16 }}>
-      <h4 style={{ marginBottom: 8 }}>🔗 Audit Trail</h4>
+      <h4 style={{ marginBottom: 8 }}> Audit Trail</h4>
       <div style={{ maxHeight: 300, overflowY: 'auto', display: 'grid', gap: 6 }}>
         {events.map((e, i) => (
           <div key={i} style={{ padding: 10, borderRadius: 10, background: 'rgba(30,41,59,0.6)', fontSize: 13 }}>
@@ -410,3 +410,5 @@ function MiniStat({ label, value }) {
     </div>
   );
 }
+
+

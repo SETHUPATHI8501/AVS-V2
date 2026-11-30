@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+﻿import React, { useState } from 'react';
 
 const tableHeaderStyle = {
   padding: '12px 16px',
@@ -88,9 +88,9 @@ export default function FingerprintHistory({ history = [] }) {
                     <td style={{ ...tableCellStyle, color: '#94a3b8', fontSize: '0.8rem' }}>{item.model_version}</td>
                     <td style={tableCellStyle}>
                       {item.uncertainty_warning ? (
-                        <span style={{ color: '#fca5a5', fontSize: '0.75rem' }}>⚠️ Warning</span>
+                        <span style={{ color: '#fca5a5', fontSize: '0.75rem' }}>Warning</span>
                       ) : (
-                        <span style={{ color: '#34d399', fontSize: '0.75rem' }}>✓ High Confidence</span>
+                        <span style={{ color: '#34d399', fontSize: '0.75rem' }}>High Confidence</span>
                       )}
                     </td>
                     <td style={{ ...tableCellStyle, color: '#94a3b8', fontSize: '0.8rem' }}>
@@ -114,3 +114,4 @@ export default function FingerprintHistory({ history = [] }) {
     </div>
   );
 }
+

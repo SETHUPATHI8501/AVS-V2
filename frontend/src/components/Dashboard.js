@@ -1,12 +1,12 @@
-import React, { useEffect, useState } from 'react';
+﻿import React, { useEffect, useState } from 'react';
 import api from '../api';
 
 const panelStyle = {
-  background: 'rgba(15, 23, 42, 0.72)',
-  border: '1px solid rgba(148, 163, 184, 0.18)',
+  background: 'var(--asvrf-surface)',
+  border: '1px solid var(--asvrf-line)',
   borderRadius: 20,
   padding: 24,
-  boxShadow: '0 20px 60px rgba(0, 0, 0, 0.35)',
+  boxShadow: 'var(--asvrf-shadow)',
   backdropFilter: 'blur(12px)',
 };
 
@@ -48,9 +48,9 @@ export default function Dashboard({ onVerified }) {
       <div>
         <h2 style={{ marginTop: 0 }}>Dashboard</h2>
         <div style={{ display: 'grid', gap: 12, gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))' }}>
-          <Metric label="API" value={health} />
-          <Metric label="Case Pipeline" value="ready" />
-          <Metric label="Risk Engine" value="heuristic" />
+          <Metric label="API" value={health === "offline" ? "Offline" : health} />
+          <Metric label="Case Pipeline" value="Ready" />
+          <Metric label="Risk Engine" value="Heuristic" />
         </div>
       </div>
 
@@ -69,7 +69,7 @@ export default function Dashboard({ onVerified }) {
             placeholder="C:/evidence/sample.img"
           />
         </div>
-        {error ? <div style={{ color: '#fca5a5' }}>{error}</div> : null}
+        {error ? <div style={{ color: 'var(--asvrf-danger)' }}>{error}</div> : null}
         <button
           type="submit"
           disabled={loading || !form.case_name || !form.target_path}
@@ -100,8 +100,8 @@ export default function Dashboard({ onVerified }) {
 
 function Metric({ label, value }) {
   return (
-    <div style={{ padding: 16, borderRadius: 16, background: 'rgba(30, 41, 59, 0.8)' }}>
-      <div style={{ color: '#94a3b8', fontSize: 12, textTransform: 'uppercase', letterSpacing: '0.16em' }}>{label}</div>
+    <div style={{ padding: 16, borderRadius: 16, background: 'var(--asvrf-panel)' }}>
+      <div style={{ color: 'var(--asvrf-muted)', fontSize: 12, textTransform: 'uppercase', letterSpacing: '0.16em' }}>{label}</div>
       <div style={{ fontSize: '1.5rem', marginTop: 8 }}>{value}</div>
     </div>
   );
@@ -110,16 +110,16 @@ function Metric({ label, value }) {
 function Field({ label, value, onChange, placeholder }) {
   return (
     <label style={{ display: 'grid', gap: 8 }}>
-      <span style={{ color: '#94a3b8', fontSize: 12, textTransform: 'uppercase', letterSpacing: '0.16em' }}>{label}</span>
+      <span style={{ color: 'var(--asvrf-muted)', fontSize: 12, textTransform: 'uppercase', letterSpacing: '0.16em' }}>{label}</span>
       <input
         value={value}
         onChange={(event) => onChange(event.target.value)}
         placeholder={placeholder}
         style={{
           borderRadius: 12,
-          border: '1px solid rgba(148, 163, 184, 0.28)',
-          background: 'rgba(15, 23, 42, 0.9)',
-          color: '#e2e8f0',
+          border: '1px solid var(--asvrf-line)',
+          background: 'var(--asvrf-input)',
+          color: 'var(--asvrf-ink)',
           padding: '12px 14px',
         }}
       />
@@ -129,14 +129,16 @@ function Field({ label, value, onChange, placeholder }) {
 
 function CaseRow({ item }) {
   return (
-    <div style={{ padding: 14, borderRadius: 14, background: 'rgba(30, 41, 59, 0.8)' }}>
+    <div style={{ padding: 14, borderRadius: 14, background: 'var(--asvrf-panel)' }}>
       <div style={{ fontWeight: 700 }}>{item.case_name}</div>
-      <div style={{ color: '#94a3b8', fontSize: 14 }}>{item.target_path}</div>
+      <div style={{ color: 'var(--asvrf-muted)', fontSize: 14 }}>{item.target_path}</div>
       <div style={{ color: '#38bdf8', fontSize: 12, marginTop: 6, textTransform: 'uppercase', letterSpacing: '0.12em' }}>{item.status}</div>
     </div>
   );
 }
 
 function EmptyState() {
-  return <div style={{ color: '#94a3b8' }}>No cases have been run yet.</div>;
+  return <div style={{ color: 'var(--asvrf-muted)' }}>No cases have been run yet.</div>;
 }
+
+

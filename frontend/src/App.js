@@ -1,83 +1,519 @@
-import React, { useState } from 'react';
+﻿import React, { useEffect, useState } from 'react';
+
+import LandingPage from './components/LandingPage';
 import Dashboard from './components/Dashboard';
 import RiskReport from './components/RiskReport';
 import StorageDevices from './components/StorageDevices';
 import DeviceFingerprinting from './components/DeviceFingerprinting';
+import CaseWorkflow from './components/CaseWorkflow';
+import ResearchBenchmarks from './components/ResearchBenchmarks';
 
-const appStyles = {
-  minHeight: '100vh',
-  background: 'radial-gradient(circle at top, #172554 0%, #020617 45%, #000000 100%)',
-  color: '#e2e8f0',
-  fontFamily: 'Inter, ui-sans-serif, system-ui, sans-serif',
-  padding: '32px',
+import workflowService from './services/workflowService';
+
+const MODULES = [
+  { id: 'dashboard', number: '01', label: 'Dashboard', group: 'OPERATIONS' },
+  { id: 'devices', number: '02', label: 'Device Management', group: 'OPERATIONS' },
+  { id: 'fingerprinting', number: '03', label: 'Forensic Fingerprinting', group: 'ANALYSIS' },
+  { id: 'workflow', number: '04', label: 'Case Workflow', group: 'ANALYSIS' },
+  { id: 'risk', number: '05', label: 'Risk Assessment', group: 'ANALYSIS' },
+  { id: 'research', number: '06', label: 'Research & Benchmarks', group: 'GOVERNANCE' },
+  { id: 'certificates', number: '07', label: 'Certificates', group: 'GOVERNANCE' },
+  { id: 'settings', number: '08', label: 'Settings & Audit Logs', group: 'GOVERNANCE' },
+];
+
+const moduleDescriptions = {
+  dashboard: 'Platform overview and verification activity.',
+  devices: 'Storage device inventory and device inspection.',
+  fingerprinting: 'Device intelligence, predictions and fingerprint history.',
+  workflow: 'Case creation, policy planning, sanitization and verification.',
+  risk: 'Recovery-risk results and verification evidence.',
+  research: 'Research metrics, model comparisons and dataset provenance.',
+  certificates: 'Issued governance certificates and case records.',
+  settings: 'Interface preferences and recorded audit events.',
 };
 
-const tabButtonStyle = (isActive, activeColor = '#38bdf8') => ({
-  padding: '12px 24px',
-  borderRadius: '9999px',
-  border: 'none',
-  background: isActive ? activeColor : 'rgba(30, 41, 59, 0.7)',
-  color: isActive ? '#020617' : '#94a3b8',
-  fontWeight: 700,
-  fontSize: '0.95rem',
-  cursor: 'pointer',
-  transition: 'all 0.2s ease',
-  boxShadow: isActive ? `0 4px 14px ${activeColor}50` : 'none',
-});
+function collectionFrom(response) {
+  if (Array.isArray(response)) return response;
+  if (Array.isArray(response?.items)) return response.items;
+  if (Array.isArray(response?.cases)) return response.cases;
+  if (Array.isArray(response?.events)) return response.events;
+  if (Array.isArray(response?.data)) return response.data;
+  return [];
+}
 
-export default function App() {
-  const [activeTab, setActiveTab] = useState('fingerprinting'); // Default to AI Fingerprinting module
+function readable(value) {
+  if (value === null || value === undefined || value === '') return 'Not available';
+  if (typeof value === 'object') return JSON.stringify(value, null, 2);
+  return String(value);
+}
+
+function App() {
+  const [showLanding, setShowLanding] = useState(true);
+  const [activeTab, setActiveTab] = useState('dashboard');
   const [latestResult, setLatestResult] = useState(null);
+  const [compactMode, setCompactMode] = useState(false);
+  const [theme, setTheme] = useState(() => {
+    try {
+      return localStorage.getItem('asvrf-theme') || 'dark';
+    } catch {
+      return 'dark';
+    }
+  });
 
-  return (
-    <div style={appStyles}>
-      <div style={{ maxWidth: 1200, margin: '0 auto' }}>
-        <header style={{ marginBottom: 24 }}>
-          <p style={{ letterSpacing: '0.2em', textTransform: 'uppercase', color: '#38bdf8', margin: 0 }}>
-            ASVRF Platform
-          </p>
-          <h1 style={{ fontSize: 'clamp(2.2rem, 5vw, 4.5rem)', lineHeight: 1.05, margin: '12px 0' }}>
-            Storage verification, AI fingerprinting, and risk in one console.
-          </h1>
-          <p style={{ maxWidth: 720, color: '#cbd5e1', fontSize: '1.05rem' }}>
-            Adaptive Storage Verification & Recovery Framework console for device detection, AI classification, and verification.
-          </p>
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', theme);
+    try {
+      localStorage.setItem('asvrf-theme', theme);
+    } catch {
+      // Theme remains available for the current session.
+    }
+  }, [theme]);
 
-          {/* Module Navigation Tabs */}
-          <div style={{ display: 'flex', gap: 12, marginTop: 24, flexWrap: 'wrap' }}>
-            <button
-              onClick={() => setActiveTab('fingerprinting')}
-              style={tabButtonStyle(activeTab === 'fingerprinting', '#c084fc')}
-            >
-              🤖 AI Fingerprinting (Module 2)
-            </button>
-            <button
-              onClick={() => setActiveTab('devices')}
-              style={tabButtonStyle(activeTab === 'devices', '#38bdf8')}
-            >
-              💻 Storage Devices (Module 1)
-            </button>
-            <button
-              onClick={() => setActiveTab('dashboard')}
-              style={tabButtonStyle(activeTab === 'dashboard', '#34d399')}
-            >
-              📊 Verification Dashboard
-            </button>
-          </div>
-        </header>
+  const toggleTheme = () => {
+    setTheme((current) => current === 'dark' ? 'light' : 'dark');
+  };
 
-        {activeTab === 'fingerprinting' && <DeviceFingerprinting />}
+  const [cases, setCases] = useState([]);
+  const [selectedCaseId, setSelectedCaseId] = useState('');
+  const [caseBundle, setCaseBundle] = useState(null);
+  const [auditEvents, setAuditEvents] = useState([]);
 
-        {activeTab === 'devices' && <StorageDevices />}
+  const [recordsLoading, setRecordsLoading] = useState(false);
+  const [recordsError, setRecordsError] = useState('');
 
-        {activeTab === 'dashboard' && (
+  const activeModule = MODULES.find((item) => item.id === activeTab);
+
+  useEffect(() => {
+    if (showLanding) return;
+
+    if (activeTab !== 'certificates' && activeTab !== 'settings') return;
+
+    let cancelled = false;
+
+    async function loadCases() {
+      setRecordsLoading(true);
+      setRecordsError('');
+
+      try {
+        const response = await workflowService.listCases();
+        if (cancelled) return;
+
+        const rows = collectionFrom(response);
+        setCases(rows);
+
+        if (!selectedCaseId && rows.length > 0) {
+          setSelectedCaseId(String(rows[0].id));
+        }
+      } catch (error) {
+        if (!cancelled) {
+          setRecordsError(
+            error?.response?.data?.detail || 'Unable to retrieve case records.'
+          );
+        }
+      } finally {
+        if (!cancelled) setRecordsLoading(false);
+      }
+    }
+
+    loadCases();
+
+    return () => {
+      cancelled = true;
+    };
+  }, [showLanding, activeTab]);
+
+  useEffect(() => {
+    if (showLanding || activeTab !== 'certificates' || !selectedCaseId) {
+      setCaseBundle(null);
+      return;
+    }
+
+    let cancelled = false;
+
+    async function loadCertificate() {
+      setRecordsLoading(true);
+      setRecordsError('');
+      setCaseBundle(null);
+
+      try {
+        const response = await workflowService.getCaseBundle(selectedCaseId);
+        if (!cancelled) setCaseBundle(response);
+      } catch (error) {
+        if (!cancelled) {
+          setRecordsError(
+            error?.response?.data?.detail || 'Unable to retrieve this case bundle.'
+          );
+        }
+      } finally {
+        if (!cancelled) setRecordsLoading(false);
+      }
+    }
+
+    loadCertificate();
+
+    return () => {
+      cancelled = true;
+    };
+  }, [showLanding, activeTab, selectedCaseId]);
+
+  useEffect(() => {
+    if (showLanding || activeTab !== 'settings') return;
+
+    let cancelled = false;
+
+    async function loadAuditEvents() {
+      setRecordsLoading(true);
+      setRecordsError('');
+
+      try {
+        const response = await workflowService.getAuditEvents();
+        if (!cancelled) setAuditEvents(collectionFrom(response));
+      } catch (error) {
+        if (!cancelled) {
+          setRecordsError(
+            error?.response?.data?.detail || 'Unable to retrieve audit events.'
+          );
+        }
+      } finally {
+        if (!cancelled) setRecordsLoading(false);
+      }
+    }
+
+    loadAuditEvents();
+
+    return () => {
+      cancelled = true;
+    };
+  }, [showLanding, activeTab]);
+
+  if (showLanding) {
+    return <LandingPage onEnter={() => setShowLanding(false)} />;
+  }
+
+  function navigateTo(moduleId) {
+    setActiveTab(moduleId);
+    setRecordsError('');
+  }
+
+  function renderModule() {
+    switch (activeTab) {
+      case 'dashboard':
+        return (
           <>
             <Dashboard onVerified={setLatestResult} />
             <div style={{ height: 20 }} />
             <RiskReport result={latestResult} />
           </>
+        );
+
+      case 'devices':
+        return <StorageDevices />;
+
+      case 'fingerprinting':
+        return <DeviceFingerprinting />;
+
+      case 'workflow':
+        return <CaseWorkflow />;
+
+      case 'risk':
+        return (
+          <section className="workspace-panel">
+            <div className="panel-heading">
+              <div>
+                <h2>Risk Assessment</h2>
+                <p className="muted-text">
+                  Latest dashboard verification result
+                </p>
+              </div>
+              <span className="status-pill">Evidence view</span>
+            </div>
+            <RiskReport result={latestResult} />
+            {!latestResult && (
+              <p className="muted-text">
+                No dashboard verification result is available in this session.
+                Run a verification from the Dashboard to populate this view.
+              </p>
+            )}
+          </section>
+        );
+
+      case 'research':
+        return <ResearchBenchmarks />;
+
+      case 'certificates':
+        return renderCertificates();
+
+      case 'settings':
+        return renderSettings();
+
+      default:
+        return <Dashboard onVerified={setLatestResult} />;
+    }
+  }
+
+  function renderCertificates() {
+    const certificate = caseBundle?.certificate;
+
+    return (
+      <section className="workspace-panel">
+        <div className="panel-heading">
+          <div>
+            <h2>Certificate Records</h2>
+            <p className="muted-text">
+              Certificates retrieved from existing case records.
+            </p>
+          </div>
+          <span className="status-pill">Read only</span>
+        </div>
+
+        <label className="record-selector">
+          <span>Select case</span>
+          <select
+            className="form-control"
+            value={selectedCaseId}
+            onChange={(event) => setSelectedCaseId(event.target.value)}
+          >
+            <option value="">Choose a case</option>
+            {cases.map((item) => (
+              <option key={item.id} value={String(item.id)}>
+                {item.case_name || item.name || `Case ${item.id}`} — ID {item.id}
+              </option>
+            ))}
+          </select>
+        </label>
+
+        {recordsLoading && <p className="muted-text">Loading case records...</p>}
+        {recordsError && <p className="module-error">{recordsError}</p>}
+
+        {!recordsLoading && selectedCaseId && caseBundle && (
+          certificate ? (
+            <div className="record-detail">
+              <div className="record-status">
+                <span className="status-pill">Certificate record found</span>
+                <span className="muted-text">
+                  {certificate.certificate_id || certificate.id || 'Certificate'}
+                </span>
+              </div>
+
+              <div className="record-grid">
+                <RecordField label="Certificate ID" value={certificate.certificate_id} />
+                <RecordField label="Case ID" value={certificate.case_id} />
+                <RecordField label="Device ID" value={certificate.device_id} />
+                <RecordField label="Issued By" value={certificate.issued_by} />
+                <RecordField label="Issued At" value={certificate.issued_at} />
+                <RecordField label="Model Version" value={certificate.model_version} />
+                <RecordField label="Policy Version" value={certificate.policy_version} />
+                <RecordField label="Snapshot Hash" value={certificate.snapshot_hash} />
+              </div>
+
+              <JsonRecord title="Execution Summary" value={certificate.execution_summary} />
+              <JsonRecord title="Verification Summary" value={certificate.verification_summary} />
+              <JsonRecord title="Forensic Summary" value={certificate.forensic_summary} />
+              <JsonRecord title="AI Risk Summary" value={certificate.ai_risk_summary} />
+              <JsonRecord title="Limitations" value={certificate.limitations} />
+              <JsonRecord title="Evidence References" value={certificate.evidence_refs_json} />
+            </div>
+          ) : (
+            <div className="empty-record">
+              No certificate is recorded in the selected case bundle.
+              Certificate issuance remains part of the Case Workflow.
+            </div>
+          )
         )}
+
+        {!recordsLoading && !selectedCaseId && !recordsError && (
+          <div className="empty-record">No case records are available to select.</div>
+        )}
+      </section>
+    );
+  }
+
+  function renderSettings() {
+    return (
+      <div className="settings-layout">
+        <section className="workspace-panel">
+          <div className="panel-heading">
+            <div>
+              <h2>Interface Preferences</h2>
+              <p className="muted-text">
+                These preferences affect only the current frontend session.
+              </p>
+            </div>
+          </div>
+
+          <div className="preference-row">
+            <div>
+              <strong>Compact workspace spacing</strong>
+              <p className="muted-text">
+                Reduce spacing in the application workspace.
+              </p>
+            </div>
+            <label className="toggle-control">
+              <input
+                type="checkbox"
+                checked={compactMode}
+                onChange={(event) => setCompactMode(event.target.checked)}
+              />
+              <span>{compactMode ? 'Enabled' : 'Disabled'}</span>
+            </label>
+          </div>
+
+          <p className="preference-note">
+            These are presentation preferences only. They do not change
+            backend policies, sanitization settings, model parameters, or
+            storage-device behavior.
+          </p>
+        </section>
+
+        <section className="workspace-panel">
+          <div className="panel-heading">
+            <div>
+              <h2>Audit Logs</h2>
+              <p className="muted-text">
+                Events returned by the backend audit endpoint.
+              </p>
+            </div>
+            <span className="status-pill">Backend records</span>
+          </div>
+
+          {recordsLoading && <p className="muted-text">Loading audit events...</p>}
+          {recordsError && <p className="module-error">{recordsError}</p>}
+
+          {!recordsLoading && !recordsError && auditEvents.length === 0 && (
+            <div className="empty-record">No audit events were returned.</div>
+          )}
+
+          {auditEvents.length > 0 && (
+            <div className="audit-list">
+              {auditEvents.map((event, index) => (
+                <article className="audit-entry" key={event.event_id || event.id || index}>
+                  <div className="audit-entry-heading">
+                    <strong>{event.action || event.event_type || 'Recorded event'}</strong>
+                    <span>{event.created_at || event.timestamp || 'Time unavailable'}</span>
+                  </div>
+                  <div className="audit-entry-meta">
+                    Actor: {readable(event.actor)} · Target: {readable(event.target_type)}
+                    {' / '}{readable(event.target_id)}
+                  </div>
+                  <div className="audit-hash">
+                    Event ID: {readable(event.event_id)}
+                  </div>
+                  <div className="audit-hash">
+                    Event hash: {readable(event.event_hash || event.chain_hash)}
+                  </div>
+                  {event.details_json && (
+                    <JsonRecord title="Event Details" value={event.details_json} />
+                  )}
+                </article>
+              ))}
+            </div>
+          )}
+        </section>
       </div>
+    );
+  }
+
+  return (
+    <div className={`app-shell${compactMode ? ' compact-workspace' : ''}`}>
+      <aside className="app-sidebar">
+        <button className="sidebar-brand" onClick={() => setShowLanding(true)}>
+          <span className="sidebar-brand-mark">A</span>
+          <span>
+            <strong>ASVRF</strong>
+            <small>FORENSIC PLATFORM</small>
+          </span>
+        </button>
+
+        <div className="sidebar-section-label">WORKSPACE</div>
+
+        {['OPERATIONS', 'ANALYSIS', 'GOVERNANCE'].map((group) => (
+          <div className="sidebar-group" key={group}>
+            <div className="sidebar-group-label">{group}</div>
+            {MODULES.filter((item) => item.group === group).map((item) => (
+              <button
+                key={item.id}
+                className={`sidebar-link${activeTab === item.id ? ' active' : ''}`}
+                onClick={() => navigateTo(item.id)}
+              >
+                <span className="sidebar-link-number">{item.number}</span>
+                <span>{item.label}</span>
+              </button>
+            ))}
+          </div>
+        ))}
+
+        <div className="sidebar-footer">
+          <span className="sidebar-footer-dot" />
+          <span>ASVRF workspace</span>
+          <small>Research interface</small>
+        </div>
+      </aside>
+
+      <main className="app-main">
+        <header className="app-topbar">
+          <div>
+            <div className="breadcrumb">ASVRF / WORKSPACE / {activeModule?.label}</div>
+            <h1>{activeModule?.label || 'Workspace'}</h1>
+            <p className="topbar-description">
+              {moduleDescriptions[activeTab]}
+            </p>
+          </div>
+
+          <div className="topbar-actions">
+            <span className="workspace-indicator">
+              <span className="status-dot" />
+              WORKSPACE
+            </span>
+            <button
+              type="button"
+              className="button button-secondary theme-toggle"
+              onClick={toggleTheme}
+              aria-label={`Switch to ${theme === 'dark' ? 'bright' : 'night'} mode`}
+              title={`Switch to ${theme === 'dark' ? 'bright' : 'night'} mode`}
+            >
+              <span className={`theme-toggle-glyph ${theme === "dark" ? "glyph-sun" : "glyph-moon"}`} aria-hidden="true" />
+              {theme === 'dark' ? 'Bright mode' : 'Night mode'}
+            </button>
+            <button className="button button-secondary" onClick={() => setShowLanding(true)}>
+              Platform home
+            </button>
+          </div>
+        </header>
+
+        <div className="module-content">
+          {renderModule()}
+        </div>
+
+        <footer className="app-footer">
+          <span>ASVRF · Adaptive Storage Verification &amp; Recovery Framework</span>
+          <span>Evidence-led research workspace</span>
+        </footer>
+      </main>
     </div>
   );
+
+  function RecordField({ label, value }) {
+    return (
+      <div className="record-field">
+        <span>{label}</span>
+        <strong>{readable(value)}</strong>
+      </div>
+    );
+  }
+
+  function JsonRecord({ title, value }) {
+    if (value === null || value === undefined || value === '') return null;
+
+    return (
+      <details className="json-record">
+        <summary>{title}</summary>
+        <pre>{readable(value)}</pre>
+      </details>
+    );
+  }
 }
+
+export default App;
+
+
+

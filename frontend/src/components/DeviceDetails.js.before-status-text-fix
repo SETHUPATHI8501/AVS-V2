@@ -1,0 +1,217 @@
+﻿import React from 'react';
+
+const modalOverlayStyle = {
+  position: 'fixed',
+  top: 0,
+  left: 0,
+  right: 0,
+  bottom: 0,
+  backgroundColor: 'rgba(2, 6, 23, 0.85)',
+  backdropFilter: 'blur(8px)',
+  display: 'flex',
+  justifyContent: 'center',
+  alignItems: 'center',
+  zIndex: 1000,
+  padding: '20px',
+};
+
+const modalContentStyle = {
+  background: '#0f172a',
+  border: '1px solid rgba(56, 189, 248, 0.25)',
+  borderRadius: '24px',
+  width: '100%',
+  maxWidth: '720px',
+  maxHeight: '90vh',
+  overflowY: 'auto',
+  boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.7)',
+  padding: '32px',
+  color: '#e2e8f0',
+};
+
+const badgeStyle = (type) => {
+  let bg = '#1e293b';
+  let color = '#94a3b8';
+  if (type === 'NVMe SSD' || type === 'SATA SSD') {
+    bg = 'rgba(56, 189, 248, 0.15)';
+    color = '#38bdf8';
+  } else if (type === 'HDD') {
+    bg = 'rgba(251, 146, 60, 0.15)';
+    color = '#fb923c';
+  } else if (type === 'USB flash drive') {
+    bg = 'rgba(168, 85, 247, 0.15)';
+    color = '#c084fc';
+  }
+  return {
+    display: 'inline-block',
+    padding: '4px 12px',
+    borderRadius: '9999px',
+    fontSize: '0.8rem',
+    fontWeight: 600,
+    background: bg,
+    color: color,
+    border: `1px solid ${color}40`,
+  };
+};
+
+export default function DeviceDetails({ device, onClose }) {
+  if (!device) return null;
+
+  let parsedMetadata = null;
+  if (device.raw_metadata) {
+    try {
+      parsedMetadata = typeof device.raw_metadata === 'string' ? JSON.parse(device.raw_metadata) : device.raw_metadata;
+    } catch (e) {
+      parsedMetadata = device.raw_metadata;
+    }
+  }
+
+  return (
+    <div style={modalOverlayStyle} onClick={onClose}>
+      <div style={modalContentStyle} onClick={(e) => e.stopPropagation()}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 24 }}>
+          <div>
+            <div style={{ fontSize: '0.8rem', color: '#38bdf8', textTransform: 'uppercase', letterSpacing: '0.15em' }}>
+              Storage Device Characteristics
+            </div>
+            <h2 style={{ fontSize: '1.75rem', margin: '4px 0 8px 0', color: '#f8fafc' }}>
+              {device.model && device.model !== 'Unknown' ? device.model : device.name}
+            </h2>
+            <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
+              <span style={badgeStyle(device.device_type)}>{device.device_type || 'Unknown'}</span>
+              <span style={{ fontSize: '0.85rem', color: '#64748b' }}>ID: {device.device_id}</span>
+            </div>
+          </div>
+          <button
+            onClick={onClose}
+            style={{
+              background: 'transparent',
+              border: '1px solid rgba(148, 163, 184, 0.2)',
+              color: '#94a3b8',
+              borderRadius: '50%',
+              width: '36px',
+              height: '36px',
+              fontSize: '1.2rem',
+              cursor: 'pointer',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+            }}
+          >
+            Ã—
+          </button>
+        </div>
+
+        {/* Safety Banner */}
+        <div
+          style={{
+            background: 'rgba(16, 185, 129, 0.1)',
+            border: '1px solid rgba(16, 185, 129, 0.3)',
+            borderRadius: '12px',
+            padding: '12px 16px',
+            marginBottom: '24px',
+            display: 'flex',
+            alignItems: 'center',
+            gap: '12px',
+          }}
+        >
+          <span style={{ color: '#10b981', fontSize: '1.2rem' }}>ðŸ›¡ï¸</span>
+          <div style={{ fontSize: '0.85rem', color: '#a7f3d0' }}>
+            <strong>Read-Only Inspection:</strong> Device metadata was safely extracted using system queries. No write, mount, or partition operations were performed.
+          </div>
+        </div>
+
+        {/* Characteristics Grid */}
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 16, marginBottom: 24 }}>
+          <DetailItem label="Device Node Name" value={device.name} />
+          <DetailItem label="Manufacturer" value={device.manufacturer || 'Unknown'} />
+          <DetailItem label="Capacity" value={device.capacity || 'Unknown'} highlight />
+          <DetailItem label="Bus / Interface" value={device.interface || 'Unknown'} />
+          <DetailItem label="Filesystem" value={device.filesystem || 'Unknown'} />
+          <DetailItem label="Mount Point" value={device.mount_point || 'Unmounted'} />
+          <DetailItem
+            label="Read-Only Status"
+            value={device.read_only ? 'ðŸ”’ Read-Only (RO)' : 'ðŸ”“ Read-Write (RW)'}
+          />
+          <DetailItem
+            label="Health / SMART Status"
+            value={device.health_info || 'Unknown'}
+            statusColor={device.health_info?.includes('PASSED') || device.health_info?.includes('GOOD') ? '#34d399' : '#fbbf24'}
+          />
+        </div>
+
+        {/* Technical Timestamps */}
+        <div style={{ background: 'rgba(30, 41, 59, 0.5)', padding: '16px', borderRadius: '12px', marginBottom: '24px' }}>
+          <div style={{ fontSize: '0.75rem', color: '#94a3b8', textTransform: 'uppercase', letterSpacing: '0.12em', marginBottom: '8px' }}>
+            System Audit Log
+          </div>
+          <div style={{ fontSize: '0.85rem', color: '#cbd5e1' }}>
+            Internal ID: <code style={{ color: '#38bdf8' }}>{device.device_id}</code>
+          </div>
+          <div style={{ fontSize: '0.85rem', color: '#cbd5e1', marginTop: '4px' }}>
+            Scanned At: {device.scanned_at ? new Date(device.scanned_at).toLocaleString() : 'Just now'}
+          </div>
+        </div>
+
+        {/* Raw Metadata JSON View */}
+        {parsedMetadata && (
+          <div>
+            <div style={{ fontSize: '0.75rem', color: '#94a3b8', textTransform: 'uppercase', letterSpacing: '0.12em', marginBottom: '8px' }}>
+              Raw Hardware Attributes
+            </div>
+            <pre
+              style={{
+                background: '#020617',
+                border: '1px solid rgba(148, 163, 184, 0.15)',
+                borderRadius: '12px',
+                padding: '16px',
+                fontSize: '0.8rem',
+                color: '#38bdf8',
+                overflowX: 'auto',
+                maxHeight: '200px',
+              }}
+            >
+              {JSON.stringify(parsedMetadata, null, 2)}
+            </pre>
+          </div>
+        )}
+
+        <div style={{ marginTop: 24, textAlign: 'right' }}>
+          <button
+            onClick={onClose}
+            style={{
+              background: '#38bdf8',
+              color: '#020617',
+              border: 'none',
+              borderRadius: '9999px',
+              padding: '10px 24px',
+              fontWeight: 700,
+              cursor: 'pointer',
+            }}
+          >
+            Close Details
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function DetailItem({ label, value, highlight, statusColor }) {
+  return (
+    <div style={{ background: 'rgba(30, 41, 59, 0.6)', padding: '14px', borderRadius: '12px', border: '1px solid rgba(148, 163, 184, 0.1)' }}>
+      <div style={{ fontSize: '0.75rem', color: '#94a3b8', textTransform: 'uppercase', letterSpacing: '0.1em' }}>{label}</div>
+      <div
+        style={{
+          fontSize: highlight ? '1.2rem' : '0.95rem',
+          fontWeight: highlight ? 700 : 500,
+          color: statusColor || (highlight ? '#38bdf8' : '#f1f5f9'),
+          marginTop: '4px',
+          wordBreak: 'break-word',
+        }}
+      >
+        {value || 'Unknown'}
+      </div>
+    </div>
+  );
+}
+

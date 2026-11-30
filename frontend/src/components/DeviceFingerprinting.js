@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+﻿import React, { useEffect, useState } from 'react';
 import deviceService from '../services/deviceService';
 import fingerprintService from '../services/fingerprintService';
 import FingerprintResult from './FingerprintResult';
@@ -135,7 +135,7 @@ export default function DeviceFingerprinting() {
               gap: 8,
             }}
           >
-            {loading ? '🤖 Classifying Features...' : '🤖 Run AI Fingerprint'}
+            {loading ? 'Classifying Features...' : 'Run AI Fingerprint'}
           </button>
         </div>
 
@@ -152,7 +152,7 @@ export default function DeviceFingerprinting() {
       {/* Error state */}
       {error && (
         <div style={{ background: 'rgba(239, 68, 68, 0.15)', border: '1px solid rgba(239, 68, 68, 0.4)', color: '#fca5a5', padding: '12px 16px', borderRadius: 12 }}>
-          ❌ {error}
+          Error: {error}
         </div>
       )}
 
@@ -164,3 +164,5 @@ export default function DeviceFingerprinting() {
     </section>
   );
 }
+
+

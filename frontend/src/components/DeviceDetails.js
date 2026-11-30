@@ -1,4 +1,4 @@
-import React from 'react';
+﻿import React from 'react';
 
 const modalOverlayStyle = {
   position: 'fixed',
@@ -97,7 +97,7 @@ export default function DeviceDetails({ device, onClose }) {
               justifyContent: 'center',
             }}
           >
-            ×
+            Ã—
           </button>
         </div>
 
@@ -114,7 +114,7 @@ export default function DeviceDetails({ device, onClose }) {
             gap: '12px',
           }}
         >
-          <span style={{ color: '#10b981', fontSize: '1.2rem' }}>🛡️</span>
+          <span style={{ color: '#10b981', fontSize: '1.2rem' }}>ðŸ›¡ï¸</span>
           <div style={{ fontSize: '0.85rem', color: '#a7f3d0' }}>
             <strong>Read-Only Inspection:</strong> Device metadata was safely extracted using system queries. No write, mount, or partition operations were performed.
           </div>
@@ -130,7 +130,7 @@ export default function DeviceDetails({ device, onClose }) {
           <DetailItem label="Mount Point" value={device.mount_point || 'Unmounted'} />
           <DetailItem
             label="Read-Only Status"
-            value={device.read_only ? '🔒 Read-Only (RO)' : '🔓 Read-Write (RW)'}
+            value={device.read_only ? 'Read-Only (RO)' : 'Read-Write (RW)'}
           />
           <DetailItem
             label="Health / SMART Status"
@@ -214,3 +214,5 @@ function DetailItem({ label, value, highlight, statusColor }) {
     </div>
   );
 }
+
+

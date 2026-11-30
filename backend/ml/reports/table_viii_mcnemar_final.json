@@ -1,0 +1,15 @@
+﻿{
+    "table":  "Table VIII",
+    "analysis":  "Paired McNemar significance test",
+    "model_comparison":  "ExtraTrees vs RuleBaseline",
+    "evaluation_dataset":  "D5 independent synthetic evaluation cohort",
+    "b_only_correct":  117,
+    "c_only_correct":  1,
+    "mcnemar_statistic":  112.0763,
+    "exact_two_sided_p_value_approx":  7.16E-34,
+    "significance":  "p \u003c 0.001",
+    "correction":  "Holm correction not performed",
+    "comparisons_completed":  1,
+    "limitation":  "Only one paired model comparison is currently verified. Additional pairwise tests and Holm correction were not performed.",
+    "data_limitation":  "D1 and D5 are synthetic datasets; results do not establish real-world hardware generalization."
+}

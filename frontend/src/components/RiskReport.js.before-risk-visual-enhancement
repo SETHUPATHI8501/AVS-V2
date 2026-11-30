@@ -1,0 +1,32 @@
+﻿import React from 'react';
+
+export default function RiskReport({ result }) {
+  const score = result?.risk_assessment?.risk_score;
+  const explanation = result?.risk_assessment?.explanation;
+
+  return (
+    <section
+      style={{
+        background: 'var(--asvrf-surface)',
+        border: '1px solid var(--asvrf-line)',
+        borderRadius: 20,
+        padding: 24,
+      }}
+    >
+      <h2 style={{ marginTop: 0 }}>Risk Report</h2>
+      {result ? (
+        <div style={{ display: 'grid', gap: 10 }}>
+          <div style={{ fontSize: '2rem', fontWeight: 800 }}>{typeof score === 'number' ? `${Math.round(score * 100)}%` : 'N/A'}</div>
+          <p style={{ color: 'var(--asvrf-ink)', margin: 0 }}>{explanation}</p>
+          <div style={{ color: 'var(--asvrf-muted)', fontSize: 14 }}>Case: {result.case.case_name}</div>
+          <div style={{ color: 'var(--asvrf-muted)', fontSize: 14 }}>Fingerprint: {result.fingerprints?.[0]?.hash_value}</div>
+        </div>
+      ) : (
+        <p style={{ color: 'var(--asvrf-ink)', marginBottom: 0 }}>
+          Verification results will appear here once the backend records a completed case and risk assessment.
+        </p>
+      )}
+    </section>
+  );
+}
+
