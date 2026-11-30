@@ -16,6 +16,7 @@ from services.device_scanner import (
     generate_device_id,
     get_mock_devices,
     parse_lsblk_output,
+    parse_windows_disk_output,
 )
 
 TEST_DATABASE_URL = "sqlite:///./test_asvrf.db"
@@ -61,6 +62,7 @@ def test_device_helpers():
     assert categorize_device_type("sata", "disk", "SSD Drive", "sdc", 0) == "SATA SSD"
 
     assert categorize_interface("nvme", "nvme0n1", "") == "NVMe"
+    assert categorize_interface("raid", "PhysicalDrive0", "NVMe SSD") == "NVMe"
     assert categorize_interface("sata", "sda", "") == "SATA"
     assert categorize_interface("usb", "sdb", "") == "USB"
 
@@ -89,6 +91,36 @@ def test_lsblk_parser():
     assert parsed[0]["model"] == "Samsung SSD 870"
     assert parsed[0]["device_type"] == "SATA SSD"
     assert parsed[0]["read_only"] is False
+
+
+def test_windows_disk_parser():
+    """Normalizes live Windows disk metadata without issuing any write operations."""
+    parsed = parse_windows_disk_output({
+        "DeviceID": r"\\.\PHYSICALDRIVE2",
+        "Model": "Samsung 980 PRO SSD",
+        "Manufacturer": "Samsung",
+        "SerialNumber": "TEST-SERIAL",
+        "Size": 1000204886016,
+        "BusType": "NVMe",
+        "MediaType": "SSD",
+        "IsReadOnly": True,
+        "IsOffline": False,
+        "HealthStatus": "Healthy",
+        "OperationalStatus": ["Online"],
+        "DriveLetters": ["E:"],
+        "FileSystems": ["NTFS"],
+    })
+
+    assert len(parsed) == 1
+    device = parsed[0]
+    assert device["name"] == r"\\.\PHYSICALDRIVE2"
+    assert device["device_type"] == "NVMe SSD"
+    assert device["interface"] == "NVMe"
+    assert device["filesystem"] == "NTFS"
+    assert device["mount_point"] == "E:"
+    assert device["read_only"] is True
+    assert device["discovery_source"] == "windows_powershell"
+    assert device["status"] == "active"
 
 
 def test_mock_devices():

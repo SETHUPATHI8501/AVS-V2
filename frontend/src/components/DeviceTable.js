@@ -162,6 +162,7 @@ export default function DeviceTable({ devices = [], onSelectDevice }) {
               <th style={tableHeaderStyle} onClick={() => handleSort('filesystem')}>Filesystem{getSortIndicator('filesystem')}</th>
               <th style={tableHeaderStyle} onClick={() => handleSort('mount_point')}>Mount Point{getSortIndicator('mount_point')}</th>
               <th style={tableHeaderStyle} onClick={() => handleSort('health_info')}>Health{getSortIndicator('health_info')}</th>
+              <th style={tableHeaderStyle} onClick={() => handleSort('discovery_source')}>Source{getSortIndicator('discovery_source')}</th>
               <th style={{ ...tableHeaderStyle, cursor: 'default' }}>Action</th>
             </tr>
           </thead>
@@ -188,9 +189,18 @@ export default function DeviceTable({ devices = [], onSelectDevice }) {
                   </td>
                   <td style={tableCellStyle}>{device.mount_point || 'Unmounted'}</td>
                   <td style={tableCellStyle}>
-                    <span style={{ color: device.health_info?.includes('PASSED') || device.health_info?.includes('GOOD') ? '#34d399' : '#94a3b8', fontSize: '0.85rem' }}>
+                    <span style={{ color: /PASSED|GOOD|Health:\s*Healthy/i.test(device.health_info || '') ? '#34d399' : '#94a3b8', fontSize: '0.85rem' }}>
                       {device.health_info || 'Unknown'}
                     </span>
+                  </td>
+                  <td style={tableCellStyle}>
+                    {device.discovery_source === 'windows_powershell'
+                      ? 'Live · Windows'
+                      : device.discovery_source === 'lsblk'
+                        ? 'Live · Linux'
+                        : device.discovery_source === 'mock'
+                          ? 'Mock'
+                          : device.discovery_source || 'Unknown'}
                   </td>
                   <td style={tableCellStyle}>
                     <button
@@ -213,9 +223,9 @@ export default function DeviceTable({ devices = [], onSelectDevice }) {
               ))
             ) : (
               <tr>
-                <td colSpan={9} style={{ ...tableCellStyle, textAlign: 'center', padding: '40px 16px', color: '#94a3b8' }}>
+                <td colSpan={10} style={{ ...tableCellStyle, textAlign: 'center', padding: '40px 16px', color: '#94a3b8' }}>
                   {devices.length === 0
-                    ? 'No storage devices scanned yet. Click "Scan Devices" to begin detection.'
+                    ? 'No storage devices scanned yet. Click "Scan Connected Devices" to begin detection.'
                     : 'No devices match your search filter criteria.'}
                 </td>
               </tr>

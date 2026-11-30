@@ -6,6 +6,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from database import Base, engine, ensure_schema_columns
 from routers.cases import router as cases_router
+from routers.dashboard import router as dashboard_router
 from routers.devices import router as devices_router
 from routers.fingerprinting import router as fingerprinting_router
 from routers.verification import router as verification_router
@@ -42,6 +43,7 @@ app.include_router(verification_router, prefix="/api", tags=["verification"])
 app.include_router(devices_router, prefix="/api")
 app.include_router(fingerprinting_router, prefix="/api")
 app.include_router(cases_router, prefix="/api")
+app.include_router(dashboard_router, prefix="/api")
 
 
 @app.get("/")

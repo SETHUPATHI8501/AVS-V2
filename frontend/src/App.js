@@ -102,7 +102,7 @@ function App() {
         setCases(rows);
 
         if (!selectedCaseId && rows.length > 0) {
-          setSelectedCaseId(String(rows[0].id));
+          setSelectedCaseId(String(rows[0].case_id));
         }
       } catch (error) {
         if (!cancelled) {
@@ -198,13 +198,7 @@ function App() {
   function renderModule() {
     switch (activeTab) {
       case 'dashboard':
-        return (
-          <>
-            <Dashboard onVerified={setLatestResult} />
-            <div style={{ height: 20 }} />
-            <RiskReport result={latestResult} />
-          </>
-        );
+        return <Dashboard onVerified={setLatestResult} />;
 
       case 'devices':
         return <StorageDevices />;
@@ -275,8 +269,8 @@ function App() {
           >
             <option value="">Choose a case</option>
             {cases.map((item) => (
-              <option key={item.id} value={String(item.id)}>
-                {item.case_name || item.name || `Case ${item.id}`} — ID {item.id}
+              <option key={item.case_id} value={item.case_id}>
+                {item.title || `Case ${item.case_id}`} — ID {item.case_id}
               </option>
             ))}
           </select>
@@ -466,7 +460,7 @@ function App() {
             </span>
             <button
               type="button"
-              className="button button-secondary theme-toggle"
+              className="button button-secondary theme-toggle workflow-action-button"
               onClick={toggleTheme}
               aria-label={`Switch to ${theme === 'dark' ? 'bright' : 'night'} mode`}
               title={`Switch to ${theme === 'dark' ? 'bright' : 'night'} mode`}
@@ -474,7 +468,7 @@ function App() {
               <span className={`theme-toggle-glyph ${theme === "dark" ? "glyph-sun" : "glyph-moon"}`} aria-hidden="true" />
               {theme === 'dark' ? 'Bright mode' : 'Night mode'}
             </button>
-            <button className="button button-secondary" onClick={() => setShowLanding(true)}>
+            <button className="button button-secondary workflow-action-button" onClick={() => setShowLanding(true)}>
               Platform home
             </button>
           </div>

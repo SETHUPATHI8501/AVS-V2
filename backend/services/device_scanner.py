@@ -59,7 +59,7 @@ def categorize_interface(tran: str, name: str, model: str) -> str:
     model_str = (model or "").lower()
     name_str = (name or "").lower()
 
-    if "nvme" in tran_str or "nvme" in name_str:
+    if "nvme" in tran_str or "nvme" in name_str or "nvme" in model_str:
         return "NVMe"
     if "sata" in tran_str or "sata" in model_str:
         return "SATA"
@@ -173,17 +173,139 @@ def parse_lsblk_output(lsblk_data: Dict[str, Any]) -> List[Dict[str, Any]]:
     return devices
 
 
+WINDOWS_SCAN_SCRIPT = r"""
+$ErrorActionPreference = 'Stop'
+$disks = @(Get-Disk | ForEach-Object {
+    $disk = $_
+    $physical = Get-CimInstance -ClassName Win32_DiskDrive -Filter "Index = $($disk.Number)" -ErrorAction SilentlyContinue | Select-Object -First 1
+    $volumes = @(Get-Partition -DiskNumber $disk.Number -ErrorAction SilentlyContinue | Get-Volume -ErrorAction SilentlyContinue)
+    $model = if ($physical -and $physical.Model) { $physical.Model.Trim() } else { $disk.FriendlyName }
+    $manufacturer = if ($physical -and $physical.Manufacturer) { $physical.Manufacturer.Trim() } else { 'Unknown' }
+    $serial = if ($physical -and $physical.SerialNumber) { $physical.SerialNumber.Trim() } else { $disk.SerialNumber }
+    [PSCustomObject]@{
+        DeviceID = "\\.\PHYSICALDRIVE$($disk.Number)"
+        Model = $model
+        Manufacturer = $manufacturer
+        SerialNumber = $serial
+        Size = [long]$disk.Size
+        BusType = [string]$disk.BusType
+        MediaType = [string]$disk.MediaType
+        IsReadOnly = [bool]$disk.IsReadOnly
+        IsOffline = [bool]$disk.IsOffline
+        HealthStatus = [string]$disk.HealthStatus
+        OperationalStatus = @($disk.OperationalStatus | ForEach-Object { [string]$_ })
+        DriveLetters = @($volumes | Where-Object DriveLetter | ForEach-Object { "$($_.DriveLetter):" })
+        FileSystems = @($volumes | Where-Object FileSystem | ForEach-Object { [string]$_.FileSystem } | Select-Object -Unique)
+    }
+})
+ConvertTo-Json -InputObject $disks -Depth 4 -Compress
+"""
+
+
+def parse_windows_disk_output(windows_data: Any) -> List[Dict[str, Any]]:
+    """Normalizes read-only Get-Disk output into the common storage-device schema."""
+    if isinstance(windows_data, dict):
+        windows_disks = [windows_data]
+    elif isinstance(windows_data, list):
+        windows_disks = windows_data
+    else:
+        return []
+
+    devices: List[Dict[str, Any]] = []
+    for disk in windows_disks:
+        if not isinstance(disk, dict):
+            continue
+
+        name = str(disk.get("DeviceID") or "").strip()
+        if not name:
+            continue
+        model = str(disk.get("Model") or "Unknown").strip()
+        vendor = str(disk.get("Manufacturer") or "Unknown").strip()
+        serial = str(disk.get("SerialNumber") or "Unknown").strip() or "Unknown"
+        bus_type = str(disk.get("BusType") or "unknown").strip()
+        media_type = str(disk.get("MediaType") or "").strip().lower()
+        rota = 0 if media_type in {"ssd", "scm"} else 1 if media_type == "hdd" else None
+        size_bytes = int(disk.get("Size") or 0)
+        filesystems = disk.get("FileSystems") or []
+        if isinstance(filesystems, str):
+            filesystems = [filesystems]
+        filesystems = [str(item).strip() for item in filesystems if str(item).strip()]
+        drive_letters = disk.get("DriveLetters") or []
+        if isinstance(drive_letters, str):
+            drive_letters = [drive_letters]
+        drive_letters = [str(item).strip() for item in drive_letters if str(item).strip()]
+        statuses = disk.get("OperationalStatus") or []
+        if isinstance(statuses, str):
+            statuses = [statuses]
+        status_text = ", ".join(str(item).strip() for item in statuses if str(item).strip())
+        health_status = str(disk.get("HealthStatus") or "Unknown").strip()
+        health_info = f"Health: {health_status}"
+        if status_text:
+            health_info = f"{health_info}; Status: {status_text}"
+
+        item: Dict[str, Any] = {
+            "device_id": generate_device_id(name, model, vendor),
+            "name": name,
+            "model": model,
+            "manufacturer": vendor,
+            "device_type": categorize_device_type(bus_type, "disk", model, name, rota),
+            "capacity": format_capacity(size_bytes),
+            "interface": categorize_interface(bus_type, name, model),
+            "filesystem": ", ".join(filesystems) if filesystems else "unknown",
+            "mount_point": ", ".join(drive_letters) if drive_letters else "Unmounted",
+            "read_only": bool(disk.get("IsReadOnly", False)),
+            "health_info": health_info,
+            "raw_metadata": json.dumps(disk),
+            "status": "inactive" if disk.get("IsOffline") else "active",
+            "serial_number": serial,
+            "discovery_source": "windows_powershell",
+        }
+        item["metadata_completeness"] = compute_metadata_completeness(item)
+        item["capabilities_json"] = json.dumps(infer_device_capabilities(item))
+        devices.append(item)
+
+    return devices
+
+
 def scan_system_devices() -> Tuple[List[Dict[str, Any]], bool, str]:
     """
-    Executes read-only system device scanning using lsblk.
+    Executes read-only system device scanning using native platform utilities.
     Returns tuple of (detected_devices_list, platform_supported_flag, message).
     """
-    if not is_linux_supported():
-        current_os = platform.system()
+    current_os = platform.system()
+    if current_os == "Windows":
+        powershell_path = shutil.which("powershell.exe") or shutil.which("powershell")
+        if not powershell_path:
+            return [], False, "Windows PowerShell is unavailable; no native storage devices were scanned."
+        try:
+            result = subprocess.run(
+                [
+                    powershell_path,
+                    "-NoProfile",
+                    "-NonInteractive",
+                    "-Command",
+                    WINDOWS_SCAN_SCRIPT,
+                ],
+                stdin=subprocess.DEVNULL,
+                capture_output=True,
+                text=True,
+                timeout=30,
+                creationflags=subprocess.CREATE_NO_WINDOW,
+            )
+            if result.returncode:
+                error = result.stderr.strip() or f"PowerShell exited with status {result.returncode}."
+                return [], False, f"Failed to execute native Windows storage scan: {error}"
+            windows_data = json.loads(result.stdout) if result.stdout.strip() else []
+            devices = parse_windows_disk_output(windows_data)
+            return devices, True, f"Successfully scanned {len(devices)} storage device(s) via Windows Storage."
+        except (OSError, subprocess.SubprocessError, json.JSONDecodeError, ValueError) as err:
+            return [], False, f"Failed to execute native Windows storage scan: {err}"
+
+    if current_os != "Linux" or not is_linux_supported():
         return (
             [],
             False,
-            f"Native hardware scan utility (lsblk) is not available on platform '{current_os}'. Operating in mock hardware mode.",
+            f"Native storage scanning is not supported on platform '{current_os}'. No mock devices were substituted.",
         )
 
     try:

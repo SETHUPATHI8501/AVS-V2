@@ -123,6 +123,16 @@ export default function DeviceDetails({ device, onClose }) {
         {/* Characteristics Grid */}
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 16, marginBottom: 24 }}>
           <DetailItem label="Device Node Name" value={device.name} />
+          <DetailItem
+            label="Discovery Source"
+            value={device.discovery_source === 'windows_powershell'
+              ? 'Live Windows scan'
+              : device.discovery_source === 'lsblk'
+                ? 'Live Linux scan'
+                : device.discovery_source === 'mock'
+                  ? 'Mock data'
+                  : device.discovery_source || 'Unknown'}
+          />
           <DetailItem label="Manufacturer" value={device.manufacturer || 'Unknown'} />
           <DetailItem label="Capacity" value={device.capacity || 'Unknown'} highlight />
           <DetailItem label="Bus / Interface" value={device.interface || 'Unknown'} />
@@ -133,9 +143,9 @@ export default function DeviceDetails({ device, onClose }) {
             value={device.read_only ? 'Read-Only (RO)' : 'Read-Write (RW)'}
           />
           <DetailItem
-            label="Health / SMART Status"
+            label="Reported Device Health"
             value={device.health_info || 'Unknown'}
-            statusColor={device.health_info?.includes('PASSED') || device.health_info?.includes('GOOD') ? '#34d399' : '#fbbf24'}
+            statusColor={/PASSED|GOOD|Health:\s*Healthy/i.test(device.health_info || '') ? '#34d399' : '#fbbf24'}
           />
         </div>
 

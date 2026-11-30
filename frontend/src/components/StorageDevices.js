@@ -49,7 +49,7 @@ export default function StorageDevices() {
       if (!response.platform_supported) {
         setNotification({
           type: 'warning',
-          message: response.message || 'Host platform does not support lsblk. Scanned using mock hardware engine.',
+          message: response.message || 'Native storage scanning is unavailable on this host. No mock devices were substituted.',
         });
       } else {
         setNotification({
@@ -70,7 +70,7 @@ export default function StorageDevices() {
   // Metrics summary
   const totalCount = devices.length;
   const activeCount = devices.filter((d) => d.status === 'active').length;
-  const healthyCount = devices.filter((d) => d.health_info?.includes('PASSED') || d.health_info?.includes('GOOD')).length;
+  const healthyCount = devices.filter((d) => /PASSED|GOOD|Health:\s*Healthy/i.test(d.health_info || '')).length;
   const readOnlyCount = devices.filter((d) => d.read_only).length;
 
   return (
@@ -135,7 +135,7 @@ export default function StorageDevices() {
                 <span className="spinner" style={{ animation: 'spin 1s linear infinite' }} /> Scanning Devices...
               </>
             ) : (
-              <>Scan Devices</>
+              <>Scan Connected Devices</>
             )}
           </button>
         </div>
@@ -194,7 +194,7 @@ export default function StorageDevices() {
       <div style={{ display: 'grid', gap: 12, gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))' }}>
         <MetricCard label="Total Devices" value={initialLoading ? '...' : totalCount} subtext="Stored in Database" />
         <MetricCard label="Active Status" value={initialLoading ? '...' : activeCount} subtext="Connected Targets" color="#38bdf8" />
-        <MetricCard label="Healthy Status" value={initialLoading ? '...' : healthyCount} subtext="SMART Verified" color="#34d399" />
+        <MetricCard label="Healthy Status" value={initialLoading ? '...' : healthyCount} subtext="Reported device health" color="#34d399" />
         <MetricCard label="Read-Only Targets" value={initialLoading ? '...' : readOnlyCount} subtext="Protected Write-Block" color="#c084fc" />
       </div>
 

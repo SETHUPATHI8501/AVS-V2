@@ -381,3 +381,27 @@ class CaseBundleResponse(BaseModel):
 class GenericInfoResponse(BaseModel):
     status: str
     data: dict[str, Any]
+
+
+class DashboardMediaMatrixRow(BaseModel):
+    media_type: str
+    registered_devices: int
+    cases: int
+    sanitization_runs: int
+    trust_certificates: int
+
+
+class DashboardFlowStage(BaseModel):
+    key: str
+    label: str
+    count: int
+
+
+class DashboardSummaryResponse(BaseModel):
+    registered_devices: int
+    sanitization_runs: int
+    trust_certificates: int
+    average_recovery_risk: float | None = None
+    risk_assessments_in_average: int
+    media_matrix: list[DashboardMediaMatrixRow]
+    flowchart: list[DashboardFlowStage]

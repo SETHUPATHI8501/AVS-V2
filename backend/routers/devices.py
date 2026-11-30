@@ -13,7 +13,6 @@ from schemas import (
 )
 from services.device_scanner import (
     get_mock_devices,
-    is_linux_supported,
     scan_system_devices,
 )
 
@@ -37,20 +36,13 @@ def scan_devices(
     """
     force_mock = payload.use_mock if payload else False
     current_os = platform.system()
-    native_supported = is_linux_supported()
 
-    if force_mock or not native_supported:
+    if force_mock:
         detected_list = get_mock_devices()
         platform_supported = False
-        scan_msg = (
-            "Scan executed using mock hardware mode (requested or unsupported host OS)."
-            if force_mock
-            else f"Native utility (lsblk) not available on platform '{current_os}'. Operating in mock hardware mode."
-        )
+        scan_msg = "Scan executed using mock hardware mode (explicitly requested)."
     else:
         detected_list, platform_supported, scan_msg = scan_system_devices()
-        if not detected_list and not platform_supported:
-            detected_list = get_mock_devices()
 
     saved_devices: List[StorageDevice] = []
 
