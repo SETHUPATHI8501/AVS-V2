@@ -1,10 +1,16 @@
+import hashlib
+import json
+from datetime import datetime, timezone
 from typing import List
+
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session
 
 from database import get_db
 from models import DeviceFingerprint, StorageDevice
 from schemas import (
+    DeviceMetadataProfileRead,
+    DeviceMetadataProfileRequest,
     DeviceFingerprintPredictRequest,
     DeviceFingerprintRead,
     FingerprintHistoryResponse,
@@ -14,15 +20,75 @@ from services.fingerprint_service import predict_device_fingerprint
 router = APIRouter(prefix="/fingerprinting", tags=["fingerprinting"])
 
 
+@router.post("/metadata-profile", response_model=DeviceMetadataProfileRead)
+def create_metadata_profile(
+    payload: DeviceMetadataProfileRequest,
+    db: Session = Depends(get_db),
+):
+    """Hashes the latest live inventory metadata; it does not inspect media contents."""
+    device_id = payload.device_id.strip()
+    device = db.query(StorageDevice).filter(StorageDevice.device_id == device_id).first()
+    if not device:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail=f"Storage device '{device_id}' was not found. Scan live devices first.",
+        )
+    if device.discovery_source not in {"windows_powershell", "lsblk"}:
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT,
+            detail="Metadata profiles require a device from a live operating-system scan; mock records are not accepted.",
+        )
+    if device.scanned_at is None:
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT,
+            detail="The live device record has no scan timestamp. Scan devices again before creating a profile.",
+        )
+
+    attributes = {
+        "device_id": device.device_id,
+        "device_node": device.name,
+        "model": device.model,
+        "manufacturer": device.manufacturer,
+        "device_type": device.device_type,
+        "capacity": device.capacity,
+        "interface": device.interface,
+        "filesystem": device.filesystem,
+        "mount_point": device.mount_point,
+        "read_only": device.read_only,
+        "health_info": device.health_info,
+        "serial_number": device.serial_number,
+        "discovery_source": device.discovery_source,
+        "captured_at": device.scanned_at.isoformat(),
+    }
+    canonical_record = json.dumps(
+        {"profile_type": "live_device_metadata", "attributes": attributes},
+        sort_keys=True,
+        ensure_ascii=False,
+        separators=(",", ":"),
+    ).encode("utf-8")
+
+    return {
+        "profile_type": "live_device_metadata",
+        "device_id": device.device_id,
+        "metadata_sha256": hashlib.sha256(canonical_record).hexdigest(),
+        "hash_scope": "normalized_inventory_metadata",
+        "captured_at": device.scanned_at,
+        "generated_at": datetime.now(timezone.utc),
+        "attributes": attributes,
+        "limitations": [
+            "The digest covers normalized inventory metadata only; it is not a hash of storage-media contents.",
+            "Operating-system metadata can be incomplete or altered and does not prove device authenticity.",
+            f"Values reflect the last live scan at {device.scanned_at.isoformat()}.",
+        ],
+    }
+
+
 @router.post("/predict", response_model=DeviceFingerprintRead)
 def predict_fingerprint(
     payload: DeviceFingerprintPredictRequest,
     db: Session = Depends(get_db),
 ):
-    """
-    Executes AI device fingerprinting prediction for a selected storage device.
-    Saves prediction record in database and returns calibrated classification result.
-    """
+    """Legacy experimental classifier; predictions are not validated forensic conclusions."""
     device_id_str = payload.device_id.strip()
 
     device = None

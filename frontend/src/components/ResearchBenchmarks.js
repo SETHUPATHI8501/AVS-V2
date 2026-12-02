@@ -18,7 +18,7 @@ export default function ResearchBenchmarks() {
 
   useEffect(() => {
     workflowService.getResearchBenchmarks()
-      .then(setData)
+      .then((response) => setData(response?.data || response))
       .catch(e => setError(e?.response?.data?.detail || 'Failed to load benchmarks'))
       .finally(() => setLoading(false));
   }, []);
@@ -36,6 +36,11 @@ export default function ResearchBenchmarks() {
     }}>{label}</button>
   );
 
+  const adfiReport = data.adfi_report || data.adfi_evaluation;
+  const eafraReport = data.eafra_report || data.eafra_evaluation;
+  const policyReport = data.policy_report || data.policy_evaluation;
+  const datasetProvenance = data.dataset_provenance || data.provenance_manifest;
+
   return (
     <section style={panelStyle}>
       <h2 style={{ marginTop: 0 }}>Research Benchmarks (M10)</h2>
@@ -46,10 +51,16 @@ export default function ResearchBenchmarks() {
         {tabBtn('provenance', 'Dataset Provenance')}
       </div>
 
-      {activeTab === 'adfi' && data.adfi_report && <ADFITable report={data.adfi_report} />}
-      {activeTab === 'eafra' && data.eafra_report && <EAFRATable report={data.eafra_report} />}
-      {activeTab === 'policy' && data.policy_report && <PolicyTable report={data.policy_report} />}
-      {activeTab === 'provenance' && data.dataset_provenance && <ProvenanceTable manifest={data.dataset_provenance} />}
+      {activeTab === 'adfi' && adfiReport && <ADFITable report={adfiReport} />}
+      {activeTab === 'eafra' && eafraReport && <EAFRATable report={eafraReport} />}
+      {activeTab === 'policy' && policyReport && <PolicyTable report={policyReport} />}
+      {activeTab === 'provenance' && datasetProvenance && <ProvenanceTable manifest={datasetProvenance} />}
+      {(
+        (activeTab === 'adfi' && !adfiReport) ||
+        (activeTab === 'eafra' && !eafraReport) ||
+        (activeTab === 'policy' && !policyReport) ||
+        (activeTab === 'provenance' && !datasetProvenance)
+      ) && <p className="empty-record">No data is available for this benchmark section.</p>}
     </section>
   );
 }

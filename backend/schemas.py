@@ -86,6 +86,21 @@ class DeviceFingerprintPredictRequest(BaseModel):
     device_id: str
 
 
+class DeviceMetadataProfileRequest(BaseModel):
+    device_id: str = Field(min_length=1, max_length=64)
+
+
+class DeviceMetadataProfileRead(BaseModel):
+    profile_type: Literal["live_device_metadata"]
+    device_id: str
+    metadata_sha256: str
+    hash_scope: Literal["normalized_inventory_metadata"]
+    captured_at: datetime
+    generated_at: datetime
+    attributes: dict[str, Any]
+    limitations: list[str]
+
+
 class DeviceFingerprintRead(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
@@ -175,7 +190,10 @@ class SanitizationExecuteRequest(BaseModel):
     approval_notes: str | None = ""
     confirmed_device_id: str | None = None
     confirmed_device_node: str | None = None
-    execution_mode: Literal["dry_run", "controlled_test_file", "simulated_adapter"] = "dry_run"
+    confirmed_device_serial: str | None = None
+    erase_confirmation: str | None = None
+    acknowledge_data_loss: bool = False
+    execution_mode: Literal["dry_run", "controlled_test_file", "simulated_adapter", "physical"] = "dry_run"
     test_file_path: str | None = None
     simulate_failure: bool = False
 

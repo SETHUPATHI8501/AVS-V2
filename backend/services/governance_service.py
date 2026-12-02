@@ -81,11 +81,22 @@ def generate_case_certificate(
         else "Sanitization verification has not been recorded."
     )
     if evidence_objs:
-        forensic_summary = (
-            f"{len(evidence_objs)} evidence item(s) acquired; "
-            f"total_recovered_artifacts={sum(e.recovered_artifact_count for e in evidence_objs)}; "
-            f"hard_gate_status={quality_obj.hard_gate_status if quality_obj else 'NOT_EVALUATED'}."
-        )
+        simulated_manifests = [
+            item for item in evidence_objs if item.tool_name == "asvrf-simulated-manifest"
+        ]
+        acquired_items = [item for item in evidence_objs if item not in simulated_manifests]
+        if simulated_manifests and not acquired_items:
+            forensic_summary = (
+                f"{len(simulated_manifests)} simulated evidence manifest(s) recorded; no source media was read; "
+                f"hard_gate_status={quality_obj.hard_gate_status if quality_obj else 'NOT_EVALUATED'}."
+            )
+        else:
+            forensic_summary = (
+                f"{len(acquired_items)} evidence item(s) acquired and "
+                f"{len(simulated_manifests)} simulated manifest(s) recorded; "
+                f"total_recovered_artifacts={sum(e.recovered_artifact_count for e in evidence_objs)}; "
+                f"hard_gate_status={quality_obj.hard_gate_status if quality_obj else 'NOT_EVALUATED'}."
+            )
     else:
         forensic_summary = "No forensic evidence items acquired."
 
@@ -109,10 +120,21 @@ def generate_case_certificate(
         "does NOT constitute third-party NIST SP 800-88 Rev. 2 or ISO/IEC 27040:2024 compliance certification, "
         "nor an absolute guarantee of physical non-recoverability. "
         + (quality_obj.limitations if quality_obj else "")
+        + " "
+        + " ".join(
+            item.limitations for item in evidence_objs
+            if item.tool_name == "asvrf-simulated-manifest"
+        )
     ).strip()
 
     evidence_refs = [
-        {"evidence_id": e.evidence_id, "sha256": e.sha256_hash, "hash_verified": e.hash_verified, "scope": e.acquisition_scope}
+        {
+            "evidence_id": e.evidence_id,
+            "sha256": e.sha256_hash,
+            "hash_verified": e.hash_verified,
+            "scope": e.acquisition_scope,
+            "simulated_manifest": e.tool_name == "asvrf-simulated-manifest",
+        }
         for e in evidence_objs
     ]
     snapshot_payload = json.dumps(

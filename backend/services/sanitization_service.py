@@ -5,6 +5,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Dict
 
+from services.physical_sanitization import run_windows_hdd_clear
+
 TEST_SANDBOX_DIR = Path(__file__).resolve().parent.parent / "test_media_sandbox"
 
 
@@ -17,13 +19,16 @@ def execute_sanitization_job(
     approval_notes: str | None,
     confirmed_device_id: str | None,
     confirmed_device_node: str | None,
+    confirmed_device_serial: str | None = None,
+    erase_confirmation: str | None = None,
+    acknowledge_data_loss: bool = False,
     execution_mode: str = "dry_run",
     test_file_path: str | None = None,
     simulate_failure: bool = False,
 ) -> tuple[Dict[str, Any], bool, str | None]:
     """
-    Executes an approved sanitization plan behind strict authorization and dual target-confirmation gates.
-    NEVER issues raw block-device erase commands on host OS storage.
+    Executes an approved plan behind authorization and target-confirmation gates.
+    Physical mode is restricted to guarded Windows HDD Clear; it never claims read-back verification.
     Returns (job_record_dict, allowed_flag, block_reason).
     """
     job_id = f"JOB-{uuid.uuid4().hex[:10].upper()}"
@@ -124,6 +129,92 @@ def execute_sanitization_job(
         )
 
     now = datetime.now(timezone.utc)
+    if execution_mode == "physical":
+        if simulate_failure:
+            reason = "BLOCKED: Physical Clear cannot be combined with the simulation-only failure flag."
+            return (
+                {
+                    "job_id": job_id,
+                    "approved_method": method,
+                    "operator": operator,
+                    "approver": approver.strip(),
+                    "approval_timestamp": now,
+                    "approval_notes": approval_notes or "",
+                    "target_confirmed": True,
+                    "confirmed_device_id": confirmed_device_id,
+                    "confirmed_device_node": confirmed_device_node,
+                    "execution_mode": execution_mode,
+                    "command_preview": "BLOCKED_SIMULATION_FLAG",
+                    "tool_name": "asvrf-sanitizer-adapter",
+                    "tool_version": "1.0.0",
+                    "execution_status": "blocked",
+                    "error_code": "SIMULATION_FLAG_NOT_ALLOWED",
+                    "execution_log": reason,
+                    "completed_at": now,
+                },
+                False,
+                reason,
+            )
+
+        physical_result, physical_code, physical_reason = run_windows_hdd_clear(
+            device=device_dict,
+            policy=policy_decision,
+            operator=operator,
+            approver=approver.strip(),
+            confirmed_serial=confirmed_device_serial,
+            erase_confirmation=erase_confirmation,
+            acknowledge_data_loss=acknowledge_data_loss,
+        )
+        if physical_result is None:
+            reason = physical_reason or "BLOCKED: Physical Clear failed a safety check."
+            return (
+                {
+                    "job_id": job_id,
+                    "approved_method": method,
+                    "operator": operator,
+                    "approver": approver.strip(),
+                    "approval_timestamp": now,
+                    "approval_notes": approval_notes or "",
+                    "target_confirmed": True,
+                    "confirmed_device_id": confirmed_device_id,
+                    "confirmed_device_node": confirmed_device_node,
+                    "execution_mode": execution_mode,
+                    "command_preview": "BLOCKED_PHYSICAL_CLEAR_SAFETY_CHECK",
+                    "tool_name": "asvrf-sanitizer-adapter",
+                    "tool_version": "1.0.0",
+                    "execution_status": "blocked",
+                    "error_code": physical_code,
+                    "execution_log": reason,
+                    "completed_at": now,
+                },
+                False,
+                reason,
+            )
+
+        return (
+            {
+                "job_id": job_id,
+                "approved_method": method,
+                "operator": operator,
+                "approver": approver.strip(),
+                "approval_timestamp": now,
+                "approval_notes": approval_notes or "",
+                "target_confirmed": True,
+                "confirmed_device_id": confirmed_device_id,
+                "confirmed_device_node": confirmed_device_node,
+                "execution_mode": execution_mode,
+                "command_preview": physical_result["command_preview"],
+                "tool_name": "Microsoft DiskPart",
+                "tool_version": "Windows inbox",
+                "execution_status": physical_result["execution_status"],
+                "error_code": physical_result["error_code"],
+                "execution_log": physical_result["execution_log"],
+                "completed_at": now,
+            },
+            True,
+            None,
+        )
+
     command_preview = f"asvrf-adapter --mode={execution_mode} --target={target_dev_id} --method=\"{method}\""
 
     if simulate_failure:
@@ -207,7 +298,11 @@ def run_verification_procedure(
     """
     exec_status = job_dict.get("execution_status", "unknown")
     execution_mode = job_dict.get("execution_mode", "unknown")
-    physical_completion = exec_status == "completed" and execution_mode == "physical"
+    physical_completion = (
+        exec_status == "completed"
+        and execution_mode == "physical"
+        and job_dict.get("readback_verified") is True
+    )
 
     if not physical_completion:
         # Dry-run, simulated, and test-artifact jobs cannot prove sanitization.

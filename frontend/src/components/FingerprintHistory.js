@@ -7,15 +7,15 @@ const tableHeaderStyle = {
   fontWeight: 700,
   textTransform: 'uppercase',
   letterSpacing: '0.1em',
-  color: '#94a3b8',
-  borderBottom: '1px solid rgba(148, 163, 184, 0.2)',
+  color: 'var(--asvrf-muted)',
+  borderBottom: '1px solid var(--asvrf-line)',
 };
 
 const tableCellStyle = {
   padding: '14px 16px',
   fontSize: '0.85rem',
-  color: '#e2e8f0',
-  borderBottom: '1px solid rgba(148, 163, 184, 0.1)',
+  color: 'var(--asvrf-ink)',
+  borderBottom: '1px solid var(--asvrf-line)',
 };
 
 export default function FingerprintHistory({ history = [] }) {
@@ -35,7 +35,7 @@ export default function FingerprintHistory({ history = [] }) {
   return (
     <div style={{ display: 'grid', gap: 16 }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 12 }}>
-        <h3 style={{ margin: 0, fontSize: '1.2rem', color: '#f8fafc' }}>
+        <h3 style={{ margin: 0, fontSize: '1.2rem', color: 'var(--asvrf-ink)' }}>
           Prediction History ({history.length})
         </h3>
         <input
@@ -46,9 +46,9 @@ export default function FingerprintHistory({ history = [] }) {
           style={{
             padding: '8px 14px',
             borderRadius: '10px',
-            border: '1px solid rgba(148, 163, 184, 0.25)',
-            background: 'rgba(15, 23, 42, 0.9)',
-            color: '#e2e8f0',
+            border: '1px solid var(--asvrf-line)',
+            background: 'var(--asvrf-input)',
+            color: 'var(--asvrf-ink)',
             fontSize: '0.85rem',
             outline: 'none',
             minWidth: '240px',
@@ -56,7 +56,7 @@ export default function FingerprintHistory({ history = [] }) {
         />
       </div>
 
-      <div style={{ overflowX: 'auto', borderRadius: '16px', border: '1px solid rgba(148, 163, 184, 0.18)', background: 'rgba(15, 23, 42, 0.6)' }}>
+      <div style={{ overflowX: 'auto', borderRadius: '16px', border: '1px solid var(--asvrf-line)', background: 'var(--asvrf-surface)' }}>
         <table style={{ width: '100%', borderCollapse: 'collapse', textWidth: 'left' }}>
           <thead>
             <tr>
@@ -82,7 +82,7 @@ export default function FingerprintHistory({ history = [] }) {
                     <td style={{ ...tableCellStyle, fontFamily: 'monospace', color: '#38bdf8' }}>{item.device_id}</td>
                     <td style={{ ...tableCellStyle, fontWeight: 600 }}>{item.device_name}</td>
                     <td style={tableCellStyle}>
-                      <span style={{ fontWeight: 600, color: '#f8fafc' }}>{item.predicted_category}</span>
+                      <span style={{ fontWeight: 600, color: 'var(--asvrf-ink)' }}>{item.predicted_category}</span>
                     </td>
                     <td style={{ ...tableCellStyle, fontWeight: 700, color: confColor }}>{confPct}%</td>
                     <td style={{ ...tableCellStyle, color: '#94a3b8', fontSize: '0.8rem' }}>{item.model_version}</td>

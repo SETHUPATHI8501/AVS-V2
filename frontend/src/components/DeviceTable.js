@@ -7,8 +7,8 @@ const tableHeaderStyle = {
   fontWeight: 700,
   textTransform: 'uppercase',
   letterSpacing: '0.12em',
-  color: '#94a3b8',
-  borderBottom: '1px solid rgba(148, 163, 184, 0.2)',
+  color: 'var(--asvrf-muted)',
+  borderBottom: '1px solid var(--asvrf-line)',
   cursor: 'pointer',
   userSelect: 'none',
 };
@@ -16,13 +16,13 @@ const tableHeaderStyle = {
 const tableCellStyle = {
   padding: '16px',
   fontSize: '0.9rem',
-  color: '#e2e8f0',
-  borderBottom: '1px solid rgba(148, 163, 184, 0.1)',
+  color: 'var(--asvrf-ink)',
+  borderBottom: '1px solid var(--asvrf-line)',
 };
 
 const badgeStyle = (type) => {
-  let bg = '#1e293b';
-  let color = '#94a3b8';
+  let bg = 'var(--asvrf-panel)';
+  let color = 'var(--asvrf-muted)';
   if (type === 'NVMe SSD' || type === 'SATA SSD') {
     bg = 'rgba(56, 189, 248, 0.15)';
     color = '#38bdf8';
@@ -114,9 +114,9 @@ export default function DeviceTable({ devices = [], onSelectDevice }) {
               width: '100%',
               padding: '12px 16px',
               borderRadius: '12px',
-              border: '1px solid rgba(148, 163, 184, 0.25)',
-              background: 'rgba(15, 23, 42, 0.9)',
-              color: '#e2e8f0',
+              border: '1px solid var(--asvrf-line)',
+              background: 'var(--asvrf-input)',
+              color: 'var(--asvrf-ink)',
               fontSize: '0.9rem',
               outline: 'none',
             }}
@@ -131,9 +131,9 @@ export default function DeviceTable({ devices = [], onSelectDevice }) {
             style={{
               padding: '10px 14px',
               borderRadius: '12px',
-              border: '1px solid rgba(148, 163, 184, 0.25)',
-              background: 'rgba(15, 23, 42, 0.9)',
-              color: '#e2e8f0',
+              border: '1px solid var(--asvrf-line)',
+              background: 'var(--asvrf-input)',
+              color: 'var(--asvrf-ink)',
               fontSize: '0.85rem',
               outline: 'none',
               cursor: 'pointer',
@@ -150,7 +150,7 @@ export default function DeviceTable({ devices = [], onSelectDevice }) {
       </div>
 
       {/* Device Table */}
-      <div style={{ overflowX: 'auto', borderRadius: '16px', border: '1px solid rgba(148, 163, 184, 0.18)', background: 'rgba(15, 23, 42, 0.6)' }}>
+      <div style={{ overflowX: 'auto', borderRadius: '16px', border: '1px solid var(--asvrf-line)', background: 'var(--asvrf-surface)' }}>
         <table style={{ width: '100%', borderCollapse: 'collapse', textWidth: 'left' }}>
           <thead>
             <tr>
@@ -174,8 +174,8 @@ export default function DeviceTable({ devices = [], onSelectDevice }) {
                     {device.device_id}
                   </td>
                   <td style={tableCellStyle}>
-                    <div style={{ fontWeight: 600, color: '#f8fafc' }}>{device.model && device.model !== 'Unknown' ? device.model : device.name}</div>
-                    <div style={{ fontSize: '0.75rem', color: '#64748b' }}>{device.name} {device.manufacturer && device.manufacturer !== 'Unknown' ? `(${device.manufacturer})` : ''}</div>
+                    <div style={{ fontWeight: 600, color: 'var(--asvrf-ink)' }}>{device.model && device.model !== 'Unknown' ? device.model : device.name}</div>
+                    <div style={{ fontSize: '0.75rem', color: 'var(--asvrf-muted)' }}>{device.name} {device.manufacturer && device.manufacturer !== 'Unknown' ? `(${device.manufacturer})` : ''}</div>
                   </td>
                   <td style={tableCellStyle}>
                     <span style={badgeStyle(device.device_type)}>{device.device_type || 'Unknown'}</span>
@@ -183,13 +183,13 @@ export default function DeviceTable({ devices = [], onSelectDevice }) {
                   <td style={{ ...tableCellStyle, fontWeight: 600 }}>{device.capacity || 'Unknown'}</td>
                   <td style={tableCellStyle}>{device.interface || 'Unknown'}</td>
                   <td style={tableCellStyle}>
-                    <code style={{ background: 'rgba(30, 41, 59, 0.8)', padding: '2px 6px', borderRadius: '4px', fontSize: '0.8rem' }}>
+                    <code style={{ background: 'var(--asvrf-input)', color: 'var(--asvrf-ink)', padding: '2px 6px', borderRadius: '4px', fontSize: '0.8rem' }}>
                       {device.filesystem || 'unknown'}
                     </code>
                   </td>
                   <td style={tableCellStyle}>{device.mount_point || 'Unmounted'}</td>
                   <td style={tableCellStyle}>
-                    <span style={{ color: /PASSED|GOOD|Health:\s*Healthy/i.test(device.health_info || '') ? '#34d399' : '#94a3b8', fontSize: '0.85rem' }}>
+                    <span style={{ color: /PASSED|GOOD|Health:\s*Healthy/i.test(device.health_info || '') ? '#16866f' : 'var(--asvrf-muted)', fontSize: '0.85rem' }}>
                       {device.health_info || 'Unknown'}
                     </span>
                   </td>
@@ -223,7 +223,7 @@ export default function DeviceTable({ devices = [], onSelectDevice }) {
               ))
             ) : (
               <tr>
-                <td colSpan={10} style={{ ...tableCellStyle, textAlign: 'center', padding: '40px 16px', color: '#94a3b8' }}>
+                <td colSpan={10} style={{ ...tableCellStyle, textAlign: 'center', padding: '40px 16px', color: 'var(--asvrf-muted)' }}>
                   {devices.length === 0
                     ? 'No storage devices scanned yet. Click "Scan Connected Devices" to begin detection.'
                     : 'No devices match your search filter criteria.'}

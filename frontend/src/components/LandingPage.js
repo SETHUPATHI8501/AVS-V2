@@ -1,4 +1,5 @@
 ﻿import React from 'react';
+import ShieldIcon from './ShieldIcon';
 
 const capabilities = [
   {
@@ -16,7 +17,7 @@ const capabilities = [
   {
     number: '03',
     title: 'Forensic Fingerprinting',
-    description: 'Review device fingerprints, prediction results, and fingerprint history.',
+    description: 'Inspect live device metadata profiles and their documented limitations.',
     tag: 'DEVICE INTELLIGENCE',
   },
   {
@@ -56,7 +57,7 @@ export default function LandingPage({ onEnter }) {
     <main className="landing-page">
       <nav className="landing-nav">
         <a className="brand-lockup" href="#home" aria-label="ASVRF home">
-          <span className="brand-mark">A</span>
+          <span className="brand-mark"><ShieldIcon /></span>
           <span className="brand-name">
             ASVRF
             <small>FORENSIC PLATFORM</small>
@@ -110,10 +111,7 @@ export default function LandingPage({ onEnter }) {
           <div className="visual-orbit orbit-two" />
           <div className="visual-core">
             <div className="core-shield">
-              <svg viewBox="0 0 64 64" role="img" aria-label="Shield icon">
-                <path d="M32 5 53 13v16c0 14-8.5 24-21 30C19.5 53 11 43 11 29V13L32 5Z" />
-                <path d="m22 31 7 7 14-15" />
-              </svg>
+              <ShieldIcon />
             </div>
             <span className="core-label">ASVRF</span>
             <span className="core-caption">VERIFICATION CORE</span>

@@ -100,9 +100,10 @@ def acquire_forensic_evidence(
     evidence manifest from the documented acquisition parameters.
     """
     evidence_id = f"EVID-{uuid.uuid4().hex[:10].upper()}"
-    target_src = source_path or f"evidence://{case_id}/{device_dict['device_id']}/{acquisition_scope}"
+    target_src = source_path or f"evidence://manifest-only/{case_id}/{device_dict['device_id']}/{acquisition_scope}"
+    source_is_readable = bool(source_path and Path(source_path).is_file())
 
-    if source_path and Path(source_path).is_file():
+    if source_is_readable:
         scan = analyze_image(source_path)
         sha_actual = str(scan["sha256_hash"])
         hits = list(scan["artifacts"]) if signature_hits is None else signature_hits
@@ -131,7 +132,10 @@ def acquire_forensic_evidence(
         )
         sha_actual = hashlib.sha256(manifest_seed.encode("utf-8")).hexdigest()
 
-    if force_hash_mismatch:
+    if not source_is_readable:
+        exp_hash = expected_sha256
+        hash_verified = False
+    elif force_hash_mismatch:
         exp_hash = "0" * 64
         hash_verified = False
     elif expected_sha256:
@@ -142,13 +146,22 @@ def acquire_forensic_evidence(
         hash_verified = True
 
     provenance_complete = not omit_provenance
-    tool_name = "" if omit_provenance else "asvrf-forensic-inspector"
+    tool_name = "" if omit_provenance else (
+        "asvrf-forensic-inspector" if source_is_readable else "asvrf-simulated-manifest"
+    )
     tool_version = "" if omit_provenance else "1.0.0"
 
-    limitations = (
-        f"Acquisition scope='{acquisition_scope}' covering {coverage_pct:.1f}% of addressable target. "
-        "Absence of recovered signatures does not prove universal physical irrecoverability outside examined scope."
-    )
+    recorded_coverage = round(float(coverage_pct), 2) if source_is_readable else 0.0
+    if source_is_readable:
+        limitations = (
+            f"Acquisition scope='{acquisition_scope}' covering {recorded_coverage:.1f}% of addressable target. "
+            "Absence of recovered signatures does not prove universal physical irrecoverability outside examined scope."
+        )
+    else:
+        limitations = (
+            "Simulated evidence manifest only: no source media was opened or read. Coverage is 0%, and the "
+            "SHA-256 value covers generated manifest metadata, not media bytes."
+        )
 
     return {
         "evidence_id": evidence_id,
@@ -161,7 +174,7 @@ def acquire_forensic_evidence(
         "sha256_hash": sha_actual,
         "expected_sha256": exp_hash,
         "hash_verified": hash_verified,
-        "coverage_pct": round(float(coverage_pct), 2),
+        "coverage_pct": recorded_coverage,
         "recovered_artifact_count": rec_count,
         "residual_nonzero_ratio": round(float(nz_ratio), 4),
         "signature_hits_json": json.dumps(hits),

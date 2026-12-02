@@ -88,6 +88,8 @@ def _device_to_dict(dev: StorageDevice) -> Dict[str, Any]:
         "read_only": dev.read_only,
         "health_info": dev.health_info,
         "raw_metadata": dev.raw_metadata,
+        "serial_number": dev.serial_number,
+        "discovery_source": dev.discovery_source,
         "capabilities_json": dev.capabilities_json,
         "metadata_completeness": dev.metadata_completeness,
     }
@@ -294,6 +296,7 @@ def execute_sanitization(payload: SanitizationExecuteRequest, db: Session = Depe
         )
 
     policy_dict = {
+        "recommended_action": policy.recommended_action,
         "recommended_method": policy.recommended_method,
         "capability_compatible": policy.capability_compatible,
     }
@@ -306,6 +309,9 @@ def execute_sanitization(payload: SanitizationExecuteRequest, db: Session = Depe
         approval_notes=payload.approval_notes,
         confirmed_device_id=payload.confirmed_device_id,
         confirmed_device_node=payload.confirmed_device_node,
+        confirmed_device_serial=payload.confirmed_device_serial,
+        erase_confirmation=payload.erase_confirmation,
+        acknowledge_data_loss=payload.acknowledge_data_loss,
         execution_mode=payload.execution_mode,
         test_file_path=payload.test_file_path,
         simulate_failure=payload.simulate_failure,
@@ -331,6 +337,7 @@ def execute_sanitization(payload: SanitizationExecuteRequest, db: Session = Depe
             "SANITIZATION_BLOCKED" if not allowed
             else "SANITIZATION_DRY_RUN" if job.execution_mode == "dry_run"
             else "SANITIZATION_SIMULATED" if job.execution_mode == "simulated_adapter"
+            else "SANITIZATION_PHYSICAL_CLEAR" if job.execution_mode == "physical"
             else "SANITIZATION_TEST_ARTIFACT"
         ),
         target_type="SanitizationJob",

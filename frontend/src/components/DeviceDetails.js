@@ -6,7 +6,7 @@ const modalOverlayStyle = {
   left: 0,
   right: 0,
   bottom: 0,
-  backgroundColor: 'rgba(2, 6, 23, 0.85)',
+  backgroundColor: 'var(--asvrf-overlay)',
   backdropFilter: 'blur(8px)',
   display: 'flex',
   justifyContent: 'center',
@@ -16,21 +16,21 @@ const modalOverlayStyle = {
 };
 
 const modalContentStyle = {
-  background: '#0f172a',
-  border: '1px solid rgba(56, 189, 248, 0.25)',
+  background: 'var(--asvrf-surface)',
+  border: '1px solid var(--asvrf-line)',
   borderRadius: '24px',
   width: '100%',
   maxWidth: '720px',
   maxHeight: '90vh',
   overflowY: 'auto',
-  boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.7)',
+  boxShadow: 'var(--asvrf-shadow)',
   padding: '32px',
-  color: '#e2e8f0',
+  color: 'var(--asvrf-ink)',
 };
 
 const badgeStyle = (type) => {
-  let bg = '#1e293b';
-  let color = '#94a3b8';
+  let bg = 'var(--asvrf-panel)';
+  let color = 'var(--asvrf-muted)';
   if (type === 'NVMe SSD' || type === 'SATA SSD') {
     bg = 'rgba(56, 189, 248, 0.15)';
     color = '#38bdf8';
@@ -73,20 +73,20 @@ export default function DeviceDetails({ device, onClose }) {
             <div style={{ fontSize: '0.8rem', color: '#38bdf8', textTransform: 'uppercase', letterSpacing: '0.15em' }}>
               Storage Device Characteristics
             </div>
-            <h2 style={{ fontSize: '1.75rem', margin: '4px 0 8px 0', color: '#f8fafc' }}>
+            <h2 style={{ fontSize: '1.75rem', margin: '4px 0 8px 0', color: 'var(--asvrf-ink)' }}>
               {device.model && device.model !== 'Unknown' ? device.model : device.name}
             </h2>
             <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
               <span style={badgeStyle(device.device_type)}>{device.device_type || 'Unknown'}</span>
-              <span style={{ fontSize: '0.85rem', color: '#64748b' }}>ID: {device.device_id}</span>
+              <span style={{ fontSize: '0.85rem', color: 'var(--asvrf-muted)' }}>ID: {device.device_id}</span>
             </div>
           </div>
           <button
             onClick={onClose}
             style={{
               background: 'transparent',
-              border: '1px solid rgba(148, 163, 184, 0.2)',
-              color: '#94a3b8',
+              border: '1px solid var(--asvrf-line)',
+              color: 'var(--asvrf-muted)',
               borderRadius: '50%',
               width: '36px',
               height: '36px',
@@ -150,14 +150,14 @@ export default function DeviceDetails({ device, onClose }) {
         </div>
 
         {/* Technical Timestamps */}
-        <div style={{ background: 'rgba(30, 41, 59, 0.5)', padding: '16px', borderRadius: '12px', marginBottom: '24px' }}>
-          <div style={{ fontSize: '0.75rem', color: '#94a3b8', textTransform: 'uppercase', letterSpacing: '0.12em', marginBottom: '8px' }}>
+        <div style={{ background: 'var(--asvrf-panel)', padding: '16px', borderRadius: '12px', marginBottom: '24px' }}>
+          <div style={{ fontSize: '0.75rem', color: 'var(--asvrf-muted)', textTransform: 'uppercase', letterSpacing: '0.12em', marginBottom: '8px' }}>
             System Audit Log
           </div>
-          <div style={{ fontSize: '0.85rem', color: '#cbd5e1' }}>
+          <div style={{ fontSize: '0.85rem', color: 'var(--asvrf-ink)' }}>
             Internal ID: <code style={{ color: '#38bdf8' }}>{device.device_id}</code>
           </div>
-          <div style={{ fontSize: '0.85rem', color: '#cbd5e1', marginTop: '4px' }}>
+          <div style={{ fontSize: '0.85rem', color: 'var(--asvrf-ink)', marginTop: '4px' }}>
             Scanned At: {device.scanned_at ? new Date(device.scanned_at).toLocaleString() : 'Just now'}
           </div>
         </div>
@@ -165,13 +165,13 @@ export default function DeviceDetails({ device, onClose }) {
         {/* Raw Metadata JSON View */}
         {parsedMetadata && (
           <div>
-            <div style={{ fontSize: '0.75rem', color: '#94a3b8', textTransform: 'uppercase', letterSpacing: '0.12em', marginBottom: '8px' }}>
+            <div style={{ fontSize: '0.75rem', color: 'var(--asvrf-muted)', textTransform: 'uppercase', letterSpacing: '0.12em', marginBottom: '8px' }}>
               Raw Hardware Attributes
             </div>
             <pre
               style={{
-                background: '#020617',
-                border: '1px solid rgba(148, 163, 184, 0.15)',
+                background: 'var(--asvrf-input)',
+                border: '1px solid var(--asvrf-line)',
                 borderRadius: '12px',
                 padding: '16px',
                 fontSize: '0.8rem',
@@ -208,13 +208,13 @@ export default function DeviceDetails({ device, onClose }) {
 
 function DetailItem({ label, value, highlight, statusColor }) {
   return (
-    <div style={{ background: 'rgba(30, 41, 59, 0.6)', padding: '14px', borderRadius: '12px', border: '1px solid rgba(148, 163, 184, 0.1)' }}>
-      <div style={{ fontSize: '0.75rem', color: '#94a3b8', textTransform: 'uppercase', letterSpacing: '0.1em' }}>{label}</div>
+    <div style={{ background: 'var(--asvrf-panel)', padding: '14px', borderRadius: '12px', border: '1px solid var(--asvrf-line)' }}>
+      <div style={{ fontSize: '0.75rem', color: 'var(--asvrf-muted)', textTransform: 'uppercase', letterSpacing: '0.1em' }}>{label}</div>
       <div
         style={{
           fontSize: highlight ? '1.2rem' : '0.95rem',
           fontWeight: highlight ? 700 : 500,
-          color: statusColor || (highlight ? '#38bdf8' : '#f1f5f9'),
+          color: statusColor || (highlight ? '#0284c7' : 'var(--asvrf-ink)'),
           marginTop: '4px',
           wordBreak: 'break-word',
         }}

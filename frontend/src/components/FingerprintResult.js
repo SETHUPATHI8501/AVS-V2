@@ -1,18 +1,18 @@
 ﻿import React from 'react';
 
 const cardStyle = {
-  background: 'rgba(15, 23, 42, 0.85)',
-  border: '1px solid rgba(56, 189, 248, 0.25)',
-  borderRadius: '20px',
+  background: 'var(--asvrf-surface)',
+  border: '1px solid var(--asvrf-line)',
+  borderRadius: 'var(--asvrf-radius)',
   padding: '24px',
-  boxShadow: '0 20px 50px rgba(0, 0, 0, 0.4)',
-  color: '#e2e8f0',
+  boxShadow: 'var(--asvrf-shadow)',
+  color: 'var(--asvrf-ink)',
 };
 
 const categoryBadgeStyle = (category) => {
-  let bg = 'rgba(56, 189, 248, 0.15)';
-  let color = '#38bdf8';
-  let border = 'rgba(56, 189, 248, 0.3)';
+  let bg = 'var(--asvrf-panel)';
+  let color = 'var(--asvrf-muted)';
+  let border = 'var(--asvrf-line)';
 
   if (category?.includes('NVMe')) {
     bg = 'rgba(56, 189, 248, 0.2)';
@@ -71,7 +71,7 @@ export default function FingerprintResult({ result }) {
           <div style={{ fontSize: '0.75rem', color: '#38bdf8', textTransform: 'uppercase', letterSpacing: '0.15em', fontWeight: 700 }}>
             AI Device Fingerprint Classification
           </div>
-          <h3 style={{ fontSize: '1.6rem', margin: '6px 0 8px 0', color: '#f8fafc' }}>
+          <h3 style={{ fontSize: '1.6rem', margin: '6px 0 8px 0', color: 'var(--asvrf-ink)' }}>
             {result.device_name}
           </h3>
           <div style={{ display: 'flex', gap: 10, alignItems: 'center', flexWrap: 'wrap' }}>
@@ -81,9 +81,9 @@ export default function FingerprintResult({ result }) {
         </div>
 
         <div style={{ textAlign: 'right' }}>
-          <div style={{ fontSize: '0.75rem', color: '#94a3b8', textTransform: 'uppercase', letterSpacing: '0.12em' }}>Model Version</div>
+          <div style={{ fontSize: '0.75rem', color: 'var(--asvrf-muted)', textTransform: 'uppercase', letterSpacing: '0.12em' }}>Model Version</div>
           <div style={{ fontSize: '0.9rem', fontWeight: 700, color: '#38bdf8', marginTop: 2 }}>{result.model_version}</div>
-          <div style={{ fontSize: '0.75rem', color: '#64748b', marginTop: 2 }}>
+          <div style={{ fontSize: '0.75rem', color: 'var(--asvrf-muted)', marginTop: 2 }}>
             Dataset: <span style={{ color: '#fbbf24' }}>Simulated Baseline</span>
           </div>
         </div>
@@ -111,16 +111,16 @@ export default function FingerprintResult({ result }) {
       )}
 
       {/* Confidence Score Bar */}
-      <div style={{ background: 'rgba(30, 41, 59, 0.6)', padding: '16px', borderRadius: '14px', marginBottom: '20px' }}>
+      <div style={{ background: 'var(--asvrf-panel)', padding: '16px', borderRadius: '14px', marginBottom: '20px' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 }}>
-          <span style={{ fontSize: '0.8rem', color: '#94a3b8', textTransform: 'uppercase', letterSpacing: '0.12em' }}>
+          <span style={{ fontSize: '0.8rem', color: 'var(--asvrf-muted)', textTransform: 'uppercase', letterSpacing: '0.12em' }}>
             Classification Confidence Estimate
           </span>
           <span style={{ fontSize: '1.2rem', fontWeight: 800, color: confidenceColor }}>
             {confidencePct}%
           </span>
         </div>
-        <div style={{ width: '100%', height: '10px', background: 'rgba(15, 23, 42, 0.8)', borderRadius: '9999px', overflow: 'hidden' }}>
+        <div style={{ width: '100%', height: '10px', background: 'var(--asvrf-input)', borderRadius: '9999px', overflow: 'hidden' }}>
           <div
             style={{
               width: `${confidencePct}%`,
@@ -135,7 +135,7 @@ export default function FingerprintResult({ result }) {
 
       {/* Input Attributes Grid */}
       <div>
-        <div style={{ fontSize: '0.75rem', color: '#94a3b8', textTransform: 'uppercase', letterSpacing: '0.12em', marginBottom: '10px' }}>
+        <div style={{ fontSize: '0.75rem', color: 'var(--asvrf-muted)', textTransform: 'uppercase', letterSpacing: '0.12em', marginBottom: '10px' }}>
           Extracted Feature Inputs
         </div>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))', gap: 12 }}>
@@ -148,7 +148,7 @@ export default function FingerprintResult({ result }) {
         </div>
       </div>
 
-      <div style={{ marginTop: '16px', fontSize: '0.75rem', color: '#64748b', textAlign: 'right' }}>
+      <div style={{ marginTop: '16px', fontSize: '0.75rem', color: 'var(--asvrf-muted)', textAlign: 'right' }}>
         Prediction Generated: {result.created_at ? new Date(result.created_at).toLocaleString() : 'Just now'}
       </div>
     </div>
@@ -157,9 +157,9 @@ export default function FingerprintResult({ result }) {
 
 function AttrTile({ label, value }) {
   return (
-    <div style={{ background: 'rgba(30, 41, 59, 0.5)', padding: '10px 12px', borderRadius: '10px', border: '1px solid rgba(148, 163, 184, 0.1)' }}>
-      <div style={{ fontSize: '0.7rem', color: '#64748b', textTransform: 'uppercase' }}>{label}</div>
-      <div style={{ fontSize: '0.85rem', fontWeight: 600, color: '#e2e8f0', marginTop: 2 }}>{value}</div>
+    <div style={{ background: 'var(--asvrf-panel)', padding: '10px 12px', borderRadius: '10px', border: '1px solid var(--asvrf-line)' }}>
+      <div style={{ fontSize: '0.7rem', color: 'var(--asvrf-muted)', textTransform: 'uppercase' }}>{label}</div>
+      <div style={{ fontSize: '0.85rem', fontWeight: 600, color: 'var(--asvrf-ink)', marginTop: 2 }}>{value}</div>
     </div>
   );
 }

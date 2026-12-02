@@ -1,8 +1,10 @@
 import os
 import sys
+import pytest
 from fastapi.testclient import TestClient
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
+from sqlalchemy.pool import StaticPool
 
 # Ensure backend root is on sys.path
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -19,30 +21,36 @@ from services.device_scanner import (
     parse_windows_disk_output,
 )
 
-TEST_DATABASE_URL = "sqlite:///./test_asvrf.db"
+@pytest.fixture(scope="module")
+def client():
+    test_engine = create_engine(
+        "sqlite://",
+        connect_args={"check_same_thread": False},
+        poolclass=StaticPool,
+    )
+    testing_session = sessionmaker(autocommit=False, autoflush=False, bind=test_engine)
 
-test_engine = create_engine(
-    TEST_DATABASE_URL,
-    connect_args={"check_same_thread": False},
-)
-TestingSessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=test_engine)
+    def override_get_db():
+        db = testing_session()
+        try:
+            yield db
+        finally:
+            db.close()
 
-
-def override_get_db():
+    previous_override = app.dependency_overrides.get(get_db)
+    app.dependency_overrides[get_db] = override_get_db
+    Base.metadata.create_all(bind=test_engine)
+    test_client = TestClient(app)
     try:
-        db = TestingSessionLocal()
-        yield db
+        yield test_client
     finally:
-        db.close()
-
-
-app.dependency_overrides[get_db] = override_get_db
-
-# Setup test DB tables
-Base.metadata.drop_all(bind=test_engine)
-Base.metadata.create_all(bind=test_engine)
-
-client = TestClient(app)
+        test_client.close()
+        if previous_override is None:
+            app.dependency_overrides.pop(get_db, None)
+        else:
+            app.dependency_overrides[get_db] = previous_override
+        Base.metadata.drop_all(bind=test_engine)
+        test_engine.dispose()
 
 
 def test_device_helpers():
@@ -134,7 +142,7 @@ def test_mock_devices():
         assert "filesystem" in dev
 
 
-def test_scan_devices_endpoint():
+def test_scan_devices_endpoint(client):
     """Tests POST /api/devices/scan endpoint execution and DB persistence."""
     res = client.post("/api/devices/scan", json={"use_mock": True})
     assert res.status_code == 200
@@ -151,7 +159,7 @@ def test_scan_devices_endpoint():
     assert "read_only" in dev
 
 
-def test_get_all_devices_endpoint():
+def test_get_all_devices_endpoint(client):
     """Tests GET /api/devices returns stored database records."""
     res = client.get("/api/devices")
     assert res.status_code == 200
@@ -160,7 +168,7 @@ def test_get_all_devices_endpoint():
     assert len(devices) >= 4
 
 
-def test_get_single_device_endpoint():
+def test_get_single_device_endpoint(client):
     """Tests GET /api/devices/{device_id} for existing and non-existing records."""
     # Fetch list first
     list_res = client.get("/api/devices")
@@ -191,12 +199,3 @@ def test_read_only_safety():
         # Check read-only flags or health statuses are non-destructive queries
         assert dev["status"] == "active"
         assert dev["read_only"] in [True, False]
-
-
-# Cleanup test database file after test run
-def teardown_module(module):
-    if os.path.exists("test_asvrf.db"):
-        try:
-            os.remove("test_asvrf.db")
-        except Exception:
-            pass

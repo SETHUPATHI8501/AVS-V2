@@ -30,11 +30,15 @@ def client():
         finally:
             db.close()
 
+    previous_override = app.dependency_overrides.get(get_db)
     app.dependency_overrides[get_db] = override_get_db
     try:
         yield TestClient(app)
     finally:
-        app.dependency_overrides.pop(get_db, None)
+        if previous_override is None:
+            app.dependency_overrides.pop(get_db, None)
+        else:
+            app.dependency_overrides[get_db] = previous_override
         Base.metadata.drop_all(bind=test_engine)
         test_engine.dispose()
 
@@ -98,13 +102,16 @@ def test_case_workflow_completes_against_api(client):
         json={
             "case_id": case_id,
             "device_id": device["device_id"],
-            "acquisition_scope": "physical",
+            "acquisition_scope": "targeted_sample",
             "coverage_pct": 98,
             "acquired_by": "analyst",
         },
     )
     assert evidence.status_code == 200
-    assert evidence.json()["evidence_item"]["hash_verified"] is True
+    assert evidence.json()["evidence_item"]["tool_name"] == "asvrf-simulated-manifest"
+    assert evidence.json()["evidence_item"]["hash_verified"] is False
+    assert evidence.json()["evidence_item"]["coverage_pct"] == 0
+    assert "no source media was opened or read" in evidence.json()["evidence_item"]["limitations"]
 
     risk = client.post(
         "/api/risk/assess",
@@ -125,7 +132,9 @@ def test_case_workflow_completes_against_api(client):
     assert data["policy_decision"] is not None
     assert data["sanitization_jobs"][0]["execution_status"] == "dry_run_completed"
     assert data["verifications"][0]["outcome"] == "unknown"
-    assert data["evidence_items"][0]["hash_verified"] is True
+    assert data["evidence_items"][0]["hash_verified"] is False
+    assert "no source media was read" in data["certificate"]["forensic_summary"]
+    assert "no source media was opened or read" in data["certificate"]["limitations"]
     assert data["risk_assessment"] is not None
     assert data["certificate"]["certificate_id"] == certificate.json()["certificate_id"]
 
@@ -135,6 +144,8 @@ def test_case_workflow_completes_against_api(client):
     assert dashboard["registered_devices"] == scan.json()["count"]
     assert dashboard["sanitization_runs"] == 1
     assert dashboard["trust_certificates"] == 1
+    assert dashboard["average_recovery_risk"] is None
+    assert dashboard["risk_assessments_in_average"] == 0
     media_row = next(row for row in dashboard["media_matrix"] if row["media_type"] == device["device_type"])
     assert media_row["cases"] == 1
     assert media_row["sanitization_runs"] == 1

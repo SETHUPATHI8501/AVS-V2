@@ -1,96 +1,75 @@
 # ASVRF Platform
 
-ASVRF (Adaptive Storage Verification & Recovery Framework) Platform is a fullstack forensic verification, device identification, and AI classification console built around FastAPI, SQLite / PostgreSQL, Scikit-Learn, and a React dashboard.
+ASVRF Platform is a fullstack scaffold for a forensic verification workflow built around FastAPI, PostgreSQL, and a React dashboard.
 
----
+## Structure
 
-## Module 1: Storage Device Identification
+- `backend/` FastAPI API, SQLAlchemy models, and service stubs
+- `frontend/` React dashboard and risk report UI
+- `docker-compose.yml` Local orchestration for app and database
 
-Module 1 provides read-only detection, technical characteristic extraction, SQLite metadata storage, and an interactive React console for connected storage devices.
+## What It Does
 
-### Features
-- **Read-Only Detection Engine**: Uses native OS utilities (`lsblk`, `blkid`, `smartctl`) on supported Linux systems.
-- **Safety Guarantee**: Zero disk modifications. Pure read-only queries with parameterized execution and fixed binary paths.
-- **Cross-Platform / Mock Mode**: Includes a mock hardware detection engine for development and testing on Windows, macOS, or systems without hardware query access.
-- **Technical Characteristics Collected**:
-  - Internal Unique ID (`device_id`)
-  - Device Name & Model
-  - Manufacturer / Vendor
-  - Device Type (`HDD`, `SATA SSD`, `NVMe SSD`, `USB flash drive`, `unknown`)
-  - Formatted Capacity (e.g. `1.0 TB`, `512 GB`)
-  - Bus / Interface (`NVMe`, `SATA`, `USB`, `SCSI`, `unknown`)
-  - Filesystem (`ext4`, `ntfs`, `vfat`, `exfat`, `unknown`)
-  - Mount Point (e.g. `/`, `/mnt/data`, `Unmounted`)
-  - Read-Only Status (`True` / `False`)
-  - Health & SMART Status (`PASSED`, `GOOD`, `Unknown`)
-  - Raw JSON Metadata
+- Scans live Windows and Linux storage inventories and supports case-based sanitization workflows.
+- Creates a SHA-256 profile of normalized live device metadata; this is not a hash of disk contents or proof of device authenticity.
+- Keeps simulated classifier predictions separate from forensic conclusions.
+- Provides non-executing links to PhotoRec, TestDisk, Autopsy, and The Sleuth Kit; preserve an image first and recover to separate media.
+- Defaults to non-destructive sanitization modes. Physical Clear is restricted to freshly re-identified, non-system Windows HDDs with separate operator/approver identities, exact device/serial confirmation, and explicit data-loss acknowledgement. USB-connected media, flash, SSD, and NVMe are blocked.
+- Records physical command completion as unverified. The application does not claim successful sanitization without independent read-back evidence; no physical erase is run during development or tests.
+- Provides a mock-device case demo that runs policy, simulated sanitization, verification, manifest-only evidence, risk assessment, and certificate issuance. Demo runs make no disk writes; verification remains unknown, and generated evidence manifests are not media acquisitions.
 
----
+## Backend API
 
-## Module 2: Adaptive Device Fingerprinting using AI
+- `GET /` basic status
+- `GET /api/health` API health check
+- `POST /api/verification/run` create a verification case, fingerprint it, and generate a risk assessment
+- `GET /api/verification/cases` list cases
 
-Module 2 integrates a machine-learning model that classifies storage devices based on technical attributes collected by Module 1, calculates confidence metrics, flags metadata uncertainty, and logs prediction history in SQLite.
-
-### AI Architecture & Features
-- **Primary Algorithm**: Scikit-Learn `RandomForestClassifier` (`n_estimators=120`, `max_depth=12`).
-- **Preprocessing Pipeline**: `ColumnTransformer` with `OneHotEncoder(handle_unknown='ignore')` for categorical attributes and `StandardScaler` + `SimpleImputer` for numeric features.
-- **Dataset**: Documented synthetic dataset of 1,500+ device samples labeled with `is_simulated = True`.
-- **Model Training Pipeline**: Split into 70% Train, 15% Validation, and 15% Test. Achieves 100% test accuracy on baseline dataset.
-- **Model Persistence**: Saved trained pipeline artifact to `backend/ml/models/fingerprint_model.joblib`.
-- **Uncertainty & Safety Safeguards**:
-  - Flags explicit warning when prediction confidence is below 65% (`< 0.65`).
-  - Flags warning when critical attributes (interface, device type) are underspecified.
-  - Implements rule-based heuristic fallback if the ML model file is missing or uninitialized.
-  - Clearly distinguishes training data (`Simulated Baseline`) from real observations.
-
----
-
-## Backend API Endpoints
-
-### Storage Devices (Module 1)
-- `GET /api/devices`: List all scanned storage device records saved in SQLite database.
-- `POST /api/devices/scan`: Trigger read-only device scan, save/update records in database, and return detected device list.
-  - Body (optional): `{"use_mock": false}`
-- `GET /api/devices/{device_id}`: Retrieve detailed specs for a specific device by its internal ID (e.g. `DEV-NVME01` or database ID `1`).
-
-### AI Device Fingerprinting (Module 2)
-- `POST /api/fingerprinting/predict`: Run ML classification on target `device_id`, store prediction in DB, and return classification result.
-  - Body: `{"device_id": "DEV-NVME01"}`
-- `GET /api/fingerprinting/history`: Retrieve overall prediction history log from SQLite database.
-- `GET /api/fingerprinting/{device_id}`: Retrieve historical classification records for a specific device.
-
-### Verification Workflow
-- `GET /`: API root status
-- `GET /api/health`: Health check (`{"status": "ok"}`)
-- `POST /api/verification/run`: Run case verification and generate fingerprint / risk assessment
-- `GET /api/verification/cases`: List historical verification cases
-
----
-
-## Quick Start & Usage
-
-### 1. Dataset Generation & Model Training
-From the backend directory:
+Example request:
 
 ```bash
-cd backend
-python ml/dataset/generate_dataset.py
-python ml/train.py
+curl -X POST http://localhost:8000/api/verification/run \
+	-H "Content-Type: application/json" \
+	-d '{"case_name":"Disk image review","target_path":"C:/evidence/sample.img"}'
 ```
 
-### 2. Run Backend API Server
-From the backend directory:
+## Frontend
+
+The frontend includes a dashboard, a case submission form with prefilled example details, and an explicitly authorized mock-device demo that runs the case workflow through certificate issuance. Issued case records can be downloaded as PDF files.
+
+## Environment
+
+- Copy `backend/.env.example` to `backend/.env` if you want to run the API outside Docker.
+- Copy `frontend/.env.example` to `frontend/.env` if you want to point the UI at a different API base URL.
+
+## Tests
+
+Run the maintained backend suite and build the frontend from the repository root:
+
+```bash
+python -m pytest
+npm --prefix frontend run build
+```
+
+Pytest is configured to run the isolated suite in `backend/tests`. Older validation scripts at the backend root are not part of routine test discovery.
+
+## Run Locally
+
+1. Start the full stack:
+
+```bash
+docker compose up --build
+```
+
+2. Open the UI at `http://localhost:3000` and the API at `http://localhost:8000`.
+
+3. If you prefer to run services separately:
 
 ```bash
 cd backend
 pip install -r requirements.txt
-uvicorn main:app --reload --host 127.0.0.1 --port 8000
+uvicorn main:app --host 127.0.0.1 --port 8011 --reload
 ```
-
-Backend server runs at `http://127.0.0.1:8000`. Interactive API docs at `http://127.0.0.1:8000/docs`.
-
-### 3. Run Frontend Console
-From the frontend directory:
 
 ```bash
 cd frontend
@@ -98,31 +77,8 @@ npm install
 npm start
 ```
 
-Frontend dashboard opens at `http://localhost:3000`.
+The separately run frontend defaults to the API at `http://localhost:8011/api`. Docker Compose keeps using port 8000.
 
----
+## Notes
 
-## Running Automated Tests
-
-Run the complete backend test suite (covering both Module 1 and Module 2):
-
-```bash
-cd backend
-python -m pytest tests/ -v
-```
-
-All 14 test cases verify:
-1. Module 1: Device capacity formatting, ID generation, device type & interface categorization.
-2. Module 1: Raw `lsblk` JSON parsing.
-3. Module 1: Mock device generation structure.
-4. Module 1: `POST /api/devices/scan` execution & DB persistence.
-5. Module 1: `GET /api/devices` record list retrieval.
-6. Module 1: `GET /api/devices/{device_id}` retrieval and 404 handling.
-7. Module 1: Read-only safety checks.
-8. Module 2: Capacity string to numeric GB parser.
-9. Module 2: Rule-based fallback classification.
-10. Module 2: ML inference service probability & confidence estimation.
-11. Module 2: `POST /api/fingerprinting/predict` success execution & DB persistence.
-12. Module 2: Uncertainty warning generation on underspecified devices.
-13. Module 2: Non-existent device 404 handling.
-14. Module 2: `GET /api/fingerprinting/history` and `GET /api/fingerprinting/{device_id}` endpoints.
+The legacy ML classifier and risk-scoring components remain experimental and must not be used as validated forensic conclusions. Forensic tool links are external references only; the application does not download, run, or validate them.

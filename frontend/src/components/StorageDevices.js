@@ -4,12 +4,12 @@ import DeviceTable from './DeviceTable';
 import DeviceDetails from './DeviceDetails';
 
 const panelStyle = {
-  background: 'rgba(15, 23, 42, 0.72)',
-  border: '1px solid rgba(148, 163, 184, 0.18)',
-  borderRadius: 20,
+  background: 'var(--asvrf-surface)',
+  border: '1px solid var(--asvrf-line)',
+  borderRadius: 'var(--asvrf-radius)',
   padding: 24,
-  boxShadow: '0 20px 60px rgba(0, 0, 0, 0.35)',
-  backdropFilter: 'blur(12px)',
+  boxShadow: 'var(--asvrf-shadow)',
+  color: 'var(--asvrf-ink)',
 };
 
 export default function StorageDevices() {
@@ -81,11 +81,11 @@ export default function StorageDevices() {
           <p style={{ letterSpacing: '0.15em', textTransform: 'uppercase', color: '#38bdf8', margin: 0, fontSize: '0.8rem', fontWeight: 700 }}>
             Module 1: Hardware Identification
           </p>
-          <h2 style={{ fontSize: '1.8rem', margin: '4px 0 0 0', color: '#f8fafc' }}>Connected Storage Devices</h2>
+          <h2 style={{ fontSize: '1.8rem', margin: '4px 0 0 0', color: 'var(--asvrf-ink)' }}>Connected Storage Devices</h2>
         </div>
 
         <div style={{ display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap' }}>
-          <label style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: '0.85rem', color: '#94a3b8', cursor: 'pointer' }}>
+          <label style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: '0.85rem', color: 'var(--asvrf-muted)', cursor: 'pointer' }}>
             <input
               type="checkbox"
               checked={useMock}
@@ -101,9 +101,9 @@ export default function StorageDevices() {
             style={{
               borderRadius: 999,
               padding: '10px 18px',
-              border: '1px solid rgba(148, 163, 184, 0.3)',
-              background: 'rgba(30, 41, 59, 0.8)',
-              color: '#e2e8f0',
+              border: '1px solid var(--asvrf-line)',
+              background: 'var(--asvrf-panel)',
+              color: 'var(--asvrf-ink)',
               fontWeight: 600,
               fontSize: '0.85rem',
               cursor: loading ? 'wait' : 'pointer',
@@ -209,12 +209,12 @@ export default function StorageDevices() {
   );
 }
 
-function MetricCard({ label, value, subtext, color = '#f8fafc' }) {
+function MetricCard({ label, value, subtext, color = 'var(--asvrf-ink)' }) {
   return (
-    <div style={{ padding: 18, borderRadius: 16, background: 'rgba(30, 41, 59, 0.8)', border: '1px solid rgba(148, 163, 184, 0.12)' }}>
-      <div style={{ color: '#94a3b8', fontSize: 11, textTransform: 'uppercase', letterSpacing: '0.14em', fontWeight: 600 }}>{label}</div>
+    <div style={{ padding: 18, borderRadius: 16, background: 'var(--asvrf-panel)', border: '1px solid var(--asvrf-line)' }}>
+      <div style={{ color: 'var(--asvrf-muted)', fontSize: 11, textTransform: 'uppercase', letterSpacing: '0.14em', fontWeight: 600 }}>{label}</div>
       <div style={{ fontSize: '1.8rem', fontWeight: 700, marginTop: 4, color }}>{value}</div>
-      <div style={{ fontSize: '0.75rem', color: '#64748b', marginTop: 2 }}>{subtext}</div>
+      <div style={{ fontSize: '0.75rem', color: 'var(--asvrf-muted)', marginTop: 2 }}>{subtext}</div>
     </div>
   );
 }

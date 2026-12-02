@@ -1,12 +1,14 @@
 ﻿import React, { useEffect, useState } from 'react';
 
 import LandingPage from './components/LandingPage';
+import ShieldIcon from './components/ShieldIcon';
 import Dashboard from './components/Dashboard';
 import RiskReport from './components/RiskReport';
 import StorageDevices from './components/StorageDevices';
 import DeviceFingerprinting from './components/DeviceFingerprinting';
 import CaseWorkflow from './components/CaseWorkflow';
 import ResearchBenchmarks from './components/ResearchBenchmarks';
+import CertificateDownloadButton from './components/CertificateDownloadButton';
 
 import workflowService from './services/workflowService';
 
@@ -24,7 +26,7 @@ const MODULES = [
 const moduleDescriptions = {
   dashboard: 'Platform overview and verification activity.',
   devices: 'Storage device inventory and device inspection.',
-  fingerprinting: 'Device intelligence, predictions and fingerprint history.',
+  fingerprinting: 'Observed device metadata profiles and documented limitations.',
   workflow: 'Case creation, policy planning, sanitization and verification.',
   risk: 'Recovery-risk results and verification evidence.',
   research: 'Research metrics, model comparisons and dataset provenance.',
@@ -86,7 +88,7 @@ function App() {
   useEffect(() => {
     if (showLanding) return;
 
-    if (activeTab !== 'certificates' && activeTab !== 'settings') return;
+    if (activeTab !== 'certificates' && activeTab !== 'settings' && activeTab !== 'risk') return;
 
     let cancelled = false;
 
@@ -123,7 +125,11 @@ function App() {
   }, [showLanding, activeTab]);
 
   useEffect(() => {
-    if (showLanding || activeTab !== 'certificates' || !selectedCaseId) {
+    if (
+      showLanding ||
+      (activeTab !== 'certificates' && activeTab !== 'risk') ||
+      !selectedCaseId
+    ) {
       setCaseBundle(null);
       return;
     }
@@ -216,16 +222,43 @@ function App() {
               <div>
                 <h2>Risk Assessment</h2>
                 <p className="muted-text">
-                  Latest dashboard verification result
+                  EAFRA results recorded for a selected case.
                 </p>
               </div>
               <span className="status-pill">Evidence view</span>
             </div>
-            <RiskReport result={latestResult} />
-            {!latestResult && (
+            {recordsLoading && <p className="muted-text">Loading case risk assessments...</p>}
+            {recordsError && <p className="module-error">{recordsError}</p>}
+            {!recordsLoading && !recordsError && cases.length > 0 && (
+              <label className="record-selector">
+                <span>Select case</span>
+                <select
+                  className="form-control"
+                  value={selectedCaseId}
+                  onChange={(event) => setSelectedCaseId(event.target.value)}
+                >
+                  {cases.map((item) => (
+                    <option key={item.case_id} value={item.case_id}>
+                      {item.title || `Case ${item.case_id}`} — ID {item.case_id} · {item.status}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            )}
+            {!recordsLoading && !recordsError && caseBundle?.risk_assessment && (
+              <RiskReport result={caseBundle} />
+            )}
+            {!recordsLoading && !recordsError && caseBundle && !caseBundle.risk_assessment && (
+              <div className="empty-record">
+                No risk assessment is recorded for this case yet. Complete its evidence stage and run risk assessment in Case Workflow.
+              </div>
+            )}
+            {!recordsLoading && !recordsError && cases.length === 0 && latestResult && (
+              <RiskReport result={latestResult} />
+            )}
+            {!recordsLoading && !recordsError && cases.length === 0 && !latestResult && (
               <p className="muted-text">
-                No dashboard verification result is available in this session.
-                Run a verification from the Dashboard to populate this view.
+                No case records or risk assessments are available yet. Complete a case workflow to populate this view.
               </p>
             )}
           </section>
@@ -247,6 +280,14 @@ function App() {
 
   function renderCertificates() {
     const certificate = caseBundle?.certificate;
+    const unmarkedManifestRecord = Boolean(caseBundle?.evidence_items?.some((item) => (
+      String(item.source_path || '').startsWith('evidence://') &&
+      (
+        item.tool_name !== 'asvrf-simulated-manifest' ||
+        item.hash_verified !== false ||
+        Number(item.coverage_pct) !== 0
+      )
+    )));
 
     return (
       <section className="workspace-panel">
@@ -254,7 +295,7 @@ function App() {
           <div>
             <h2>Certificate Records</h2>
             <p className="muted-text">
-              Certificates retrieved from existing case records.
+              Select a case to download its certificate as a PDF.
             </p>
           </div>
           <span className="status-pill">Read only</span>
@@ -289,23 +330,13 @@ function App() {
                 </span>
               </div>
 
-              <div className="record-grid">
-                <RecordField label="Certificate ID" value={certificate.certificate_id} />
-                <RecordField label="Case ID" value={certificate.case_id} />
-                <RecordField label="Device ID" value={certificate.device_id} />
-                <RecordField label="Issued By" value={certificate.issued_by} />
-                <RecordField label="Issued At" value={certificate.issued_at} />
-                <RecordField label="Model Version" value={certificate.model_version} />
-                <RecordField label="Policy Version" value={certificate.policy_version} />
-                <RecordField label="Snapshot Hash" value={certificate.snapshot_hash} />
-              </div>
-
-              <JsonRecord title="Execution Summary" value={certificate.execution_summary} />
-              <JsonRecord title="Verification Summary" value={certificate.verification_summary} />
-              <JsonRecord title="Forensic Summary" value={certificate.forensic_summary} />
-              <JsonRecord title="AI Risk Summary" value={certificate.ai_risk_summary} />
-              <JsonRecord title="Limitations" value={certificate.limitations} />
-              <JsonRecord title="Evidence References" value={certificate.evidence_refs_json} />
+              {unmarkedManifestRecord && (
+                <div className="module-error" role="alert">
+                  Demo only: the evidence is a generated manifest, no media was read, and sanitization was not verified.
+                </div>
+              )}
+              <CertificateDownloadButton certificate={certificate} caseBundle={caseBundle} />
+              <p className="muted-text">The complete certificate report is provided in the downloaded PDF.</p>
             </div>
           ) : (
             <div className="empty-record">
@@ -411,7 +442,7 @@ function App() {
     <div className={`app-shell${compactMode ? ' compact-workspace' : ''}`}>
       <aside className="app-sidebar">
         <button className="sidebar-brand" onClick={() => setShowLanding(true)}>
-          <span className="sidebar-brand-mark">A</span>
+          <span className="sidebar-brand-mark"><ShieldIcon /></span>
           <span>
             <strong>ASVRF</strong>
             <small>FORENSIC PLATFORM</small>
@@ -460,7 +491,7 @@ function App() {
             </span>
             <button
               type="button"
-              className="button button-secondary theme-toggle workflow-action-button"
+              className="button button-secondary theme-toggle workflow-action-button workspace-utility-button"
               onClick={toggleTheme}
               aria-label={`Switch to ${theme === 'dark' ? 'bright' : 'night'} mode`}
               title={`Switch to ${theme === 'dark' ? 'bright' : 'night'} mode`}
@@ -468,7 +499,7 @@ function App() {
               <span className={`theme-toggle-glyph ${theme === "dark" ? "glyph-sun" : "glyph-moon"}`} aria-hidden="true" />
               {theme === 'dark' ? 'Bright mode' : 'Night mode'}
             </button>
-            <button className="button button-secondary workflow-action-button" onClick={() => setShowLanding(true)}>
+            <button className="button button-secondary workflow-action-button workspace-utility-button" onClick={() => setShowLanding(true)}>
               Platform home
             </button>
           </div>
@@ -485,15 +516,6 @@ function App() {
       </main>
     </div>
   );
-
-  function RecordField({ label, value }) {
-    return (
-      <div className="record-field">
-        <span>{label}</span>
-        <strong>{readable(value)}</strong>
-      </div>
-    );
-  }
 
   function JsonRecord({ title, value }) {
     if (value === null || value === undefined || value === '') return null;

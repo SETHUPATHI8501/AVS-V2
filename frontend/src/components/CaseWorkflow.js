@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import deviceService from '../services/deviceService';
 import workflowService from '../services/workflowService';
+import CertificateDownloadButton from './CertificateDownloadButton';
 
 const STEPS = [
   { key: 'create', label: 'Create case' },
@@ -12,8 +13,31 @@ const STEPS = [
   { key: 'certificate', label: 'Certificate' },
 ];
 
+const FORENSIC_TOOL_GUIDES = [
+  {
+    name: 'PhotoRec',
+    description: 'File-carving recovery utility. Save recovered files to separate media.',
+    href: 'https://www.cgsecurity.org/wiki/PhotoRec',
+  },
+  {
+    name: 'TestDisk',
+    description: 'Partition and filesystem recovery utilities. Work from a copy to protect the source.',
+    href: 'https://www.cgsecurity.org/wiki/TestDisk',
+  },
+  {
+    name: 'Autopsy',
+    description: 'Graphical digital-forensics platform for examining disk images.',
+    href: 'https://www.autopsy.com/',
+  },
+  {
+    name: 'The Sleuth Kit',
+    description: 'Command-line tools for filesystem and disk-image analysis.',
+    href: 'https://www.sleuthkit.org/',
+  },
+];
+
 const INITIAL_FORM = {
-  title: '',
+  title: 'ASVRF Safe Simulation Demo',
   owner: 'forensic-operator',
   purpose: 'Media sanitization & recovery risk assessment',
   data_sensitivity: 'high',
@@ -29,13 +53,16 @@ const INITIAL_FORM = {
   approval_notes: '',
   confirmed_device_id: '',
   confirmed_device_node: '',
+  confirmed_device_serial: '',
+  erase_confirmation: '',
+  acknowledge_data_loss: false,
   execution_mode: 'dry_run',
   verification_procedure: 'full_readback_zero_check',
   verified_by: 'asvrf-verifier',
   acquisition_scope: 'physical',
   source_path: '',
   verification_coverage_pct: '100',
-  evidence_coverage_pct: '98',
+  evidence_coverage_pct: '0',
   expected_sha256: '',
   acquired_by: 'forensic-analyst',
   abstention_confidence_threshold: '0.60',
@@ -55,6 +82,7 @@ function messageFrom(error, fallback) {
   const detail = error?.response?.data?.detail;
   if (typeof detail === 'string') return detail;
   if (detail) return JSON.stringify(detail);
+  if (typeof error?.message === 'string') return error.message;
   return fallback;
 }
 
@@ -122,12 +150,23 @@ export default function CaseWorkflow() {
   const [notice, setNotice] = useState('');
   const [automationApproval, setAutomationApproval] = useState(INITIAL_AUTOMATION_APPROVAL);
   const [automationStatus, setAutomationStatus] = useState('');
+  const [demoAuthorized, setDemoAuthorized] = useState(false);
 
   const caseId = bundle?.case?.case_id || '';
   const device = bundle?.device;
+  const selectedFormDevice = devices.find((item) => item.device_id === form.device_id);
+  const demoDevice = selectedFormDevice?.discovery_source === 'mock' ? selectedFormDevice : null;
   const latestJob = firstOrNull(bundle?.sanitization_jobs);
   const latestVerification = firstOrNull(bundle?.verifications);
   const latestEvidence = firstOrNull(bundle?.evidence_items);
+  const unmarkedManifestRecord = Boolean(bundle?.evidence_items?.some((item) => (
+    String(item.source_path || '').startsWith('evidence://') &&
+    (
+      item.tool_name !== 'asvrf-simulated-manifest' ||
+      item.hash_verified !== false ||
+      Number(item.coverage_pct) !== 0
+    )
+  )));
   const currentStepIndex = STEPS.findIndex((item) => item.key === step);
 
   useEffect(() => {
@@ -143,7 +182,14 @@ export default function CaseWorkflow() {
       if (cancelled) return;
 
       if (deviceResult.status === 'fulfilled') {
-        setDevices(Array.isArray(deviceResult.value) ? deviceResult.value : []);
+        const loadedDevices = Array.isArray(deviceResult.value) ? deviceResult.value : [];
+        setDevices(loadedDevices);
+        const firstMockDevice = loadedDevices.find((item) => item.discovery_source === 'mock');
+        if (firstMockDevice) {
+          setForm((current) => current.device_id
+            ? current
+            : { ...current, device_id: firstMockDevice.device_id });
+        }
       } else {
         setError(messageFrom(deviceResult.reason, 'Unable to load storage devices.'));
       }
@@ -184,10 +230,48 @@ export default function CaseWorkflow() {
     setNotice('');
     try {
       const result = await deviceService.scanDevices({ use_mock: false });
-      setDevices(Array.isArray(result.devices) ? result.devices : []);
+      const scannedDevices = Array.isArray(result.devices) ? result.devices : [];
+      const scannedIds = new Set(scannedDevices.map((item) => item.device_id));
+      setDevices((current) => [
+        ...current.filter((item) => item.discovery_source === 'mock' && !scannedIds.has(item.device_id)),
+        ...scannedDevices,
+      ]);
       setNotice(result.message || `Detected ${result.count || 0} connected storage device(s).`);
     } catch (requestError) {
       setError(messageFrom(requestError, 'Unable to scan for storage devices.'));
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  async function loadDemoDevice() {
+    setLoading(true);
+    setError('');
+    setNotice('');
+    try {
+      const result = await deviceService.scanDevices({ use_mock: true });
+      const mockDevices = Array.isArray(result.devices)
+        ? result.devices.filter((item) => item.discovery_source === 'mock')
+        : [];
+      if (!mockDevices.length) {
+        setError('The backend did not return a mock device for the safe demo.');
+        return;
+      }
+
+      const mockIds = new Set(mockDevices.map((item) => item.device_id));
+      setDevices((current) => [
+        ...mockDevices,
+        ...current.filter((item) => !mockIds.has(item.device_id)),
+      ]);
+      setForm((current) => ({
+        ...current,
+        device_id: mockDevices.some((item) => item.device_id === current.device_id)
+          ? current.device_id
+          : mockDevices[0].device_id,
+      }));
+      setNotice('Mock device records loaded. These devices are simulated and do not represent connected hardware.');
+    } catch (requestError) {
+      setError(messageFrom(requestError, 'Unable to load a mock device for the safe demo.'));
     } finally {
       setLoading(false);
     }
@@ -223,6 +307,12 @@ export default function CaseWorkflow() {
     setNotice('');
     setAutomationStatus('');
     setAutomationApproval({ ...INITIAL_AUTOMATION_APPROVAL });
+    setDemoAuthorized(false);
+    const firstMockDevice = devices.find((item) => item.discovery_source === 'mock');
+    setForm({
+      ...INITIAL_FORM,
+      device_id: firstMockDevice?.device_id || '',
+    });
   }
 
   async function handleCreateCase(event) {
@@ -255,6 +345,142 @@ export default function CaseWorkflow() {
       setNotice(`Case ${created.case_id} was created.`);
     } catch (requestError) {
       setError(messageFrom(requestError, 'Unable to create the case.'));
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  async function handleRunFullDemo() {
+    if (!demoDevice || !demoAuthorized) return;
+    setLoading(true);
+    setError('');
+    setNotice('');
+    setAutomationStatus('Creating a demo case...');
+    let createdCase = null;
+
+    async function runDemoStage(label, action, nextStep) {
+      setAutomationStatus(`${label}...`);
+      await action();
+      const updatedBundle = await workflowService.getCaseBundle(createdCase.case_id);
+      setBundle(updatedBundle);
+      setStep(nextStep);
+      return updatedBundle;
+    }
+
+    try {
+      createdCase = await workflowService.createCase({
+        title: form.title.trim(),
+        owner: form.owner.trim(),
+        purpose: form.purpose.trim(),
+        data_sensitivity: form.data_sensitivity,
+        disposition: form.disposition,
+        encryption_status: form.encryption_status,
+        device_id: demoDevice.device_id,
+      });
+      setCases((current) => [createdCase, ...current.filter((item) => item.case_id !== createdCase.case_id)]);
+      let currentBundle = await workflowService.getCaseBundle(createdCase.case_id);
+      setBundle(currentBundle);
+      setStep('policy');
+
+      currentBundle = await runDemoStage(
+        'Planning policy',
+        () => workflowService.planPolicy({
+          case_id: createdCase.case_id,
+          reviewer: 'demo-policy-reviewer',
+        }),
+        'sanitize'
+      );
+      currentBundle = await runDemoStage(
+        'Simulating sanitization without disk writes',
+        () => workflowService.executeSanitization({
+          case_id: createdCase.case_id,
+          operator: 'demo-operator',
+          approver: 'demo-approver',
+          approved: true,
+          approval_notes: 'User-authorized demonstration only; simulated adapter; no device writes.',
+          confirmed_device_id: demoDevice.device_id,
+          confirmed_device_node: demoDevice.name,
+          execution_mode: 'simulated_adapter',
+        }),
+        'verify'
+      );
+
+      const demoJob = firstOrNull(currentBundle.sanitization_jobs);
+      currentBundle = await runDemoStage(
+        'Recording verification limitations',
+        () => workflowService.verifySanitization({
+          case_id: createdCase.case_id,
+          job_id: demoJob?.job_id,
+          verification_procedure: 'full_readback_zero_check',
+          verified_by: 'demo-verifier',
+          simulate_outcome: 'unknown',
+          coverage_pct: 0,
+        }),
+        'forensics'
+      );
+      currentBundle = await runDemoStage(
+        'Recording a manifest-only forensic demo',
+        () => workflowService.acquireForensics({
+          case_id: createdCase.case_id,
+          device_id: demoDevice.device_id,
+          acquisition_scope: 'targeted_sample',
+          coverage_pct: 0,
+          acquired_by: 'demo-analyst',
+        }),
+        'risk'
+      );
+      const simulatedEvidence = firstOrNull(currentBundle.evidence_items);
+      if (
+        !simulatedEvidence ||
+        simulatedEvidence.tool_name !== 'asvrf-simulated-manifest' ||
+        simulatedEvidence.hash_verified !== false ||
+        Number(simulatedEvidence.coverage_pct) !== 0
+      ) {
+        throw new Error(
+          'The active backend did not mark the generated evidence as a simulated manifest. ' +
+          'Certificate issuance was stopped; restart the backend from the updated source and rerun.'
+        );
+      }
+
+      currentBundle = await runDemoStage(
+        'Assessing risk',
+        () => workflowService.assessRisk({
+          case_id: createdCase.case_id,
+          abstention_confidence_threshold: 0.6,
+        }),
+        'certificate'
+      );
+      currentBundle = await runDemoStage(
+        'Issuing the final certificate',
+        () => workflowService.issueCertificate(createdCase.case_id, 'demo-governance'),
+        'certificate'
+      );
+
+      const certificateId = currentBundle.certificate?.certificate_id;
+      setAutomationStatus(
+        certificateId
+          ? `Simulation complete. Certificate ${certificateId} was issued.`
+          : 'Simulation completed, but the certificate was not returned.'
+      );
+      setNotice(
+        'Safe demo complete: sanitization was simulated, verification remains unknown, and the evidence is manifest-only.'
+      );
+      setDemoAuthorized(false);
+    } catch (requestError) {
+      setAutomationStatus('Simulation stopped; completed stages remain saved.');
+      setError(messageFrom(requestError, 'Unable to complete the simulated case workflow.'));
+      if (createdCase) {
+        try {
+          const updatedBundle = await workflowService.getCaseBundle(createdCase.case_id);
+          setBundle(updatedBundle);
+          setStep(stepForBundle(updatedBundle));
+        } catch (refreshError) {
+          setError(
+            `${messageFrom(requestError, 'Simulated workflow failed.')} ` +
+            `Unable to refresh case progress: ${messageFrom(refreshError, 'request failed')}`
+          );
+        }
+      }
     } finally {
       setLoading(false);
     }
@@ -300,6 +526,9 @@ export default function CaseWorkflow() {
         approval_notes: form.approval_notes.trim(),
         confirmed_device_id: form.confirmed_device_id.trim(),
         confirmed_device_node: form.confirmed_device_node.trim(),
+        confirmed_device_serial: form.confirmed_device_serial.trim(),
+        erase_confirmation: form.erase_confirmation.trim(),
+        acknowledge_data_loss: form.acknowledge_data_loss,
         execution_mode: form.execution_mode,
       }),
       'verify',
@@ -445,8 +674,8 @@ export default function CaseWorkflow() {
           () => workflowService.acquireForensics({
             case_id: caseId,
             device_id: currentBundle.case.device_id,
-            acquisition_scope: 'physical',
-            coverage_pct: 98,
+            acquisition_scope: 'targeted_sample',
+            coverage_pct: 0,
             acquired_by: 'forensic-analyst',
           })
         );
@@ -503,11 +732,24 @@ export default function CaseWorkflow() {
     form.confirmed_device_id.trim() === device.device_id &&
     form.confirmed_device_node.trim() === device.name
   );
+  const physicalConfirmationMatches = Boolean(
+    device &&
+    device.discovery_source === 'windows_powershell' &&
+    String(device.device_type || '').toLowerCase() === 'hdd' &&
+    device.serial_number &&
+    String(device.serial_number).toLowerCase() !== 'unknown' &&
+    form.confirmed_device_serial.trim() &&
+    form.confirmed_device_serial.trim() === device.serial_number &&
+    form.erase_confirmation.trim() === `ERASE ${device.device_id}` &&
+    form.acknowledge_data_loss &&
+    form.operator.trim().toLowerCase() !== form.approver.trim().toLowerCase()
+  );
   const sanitizationReady = Boolean(
     form.approved &&
     form.operator.trim() &&
     form.approver.trim() &&
-    targetConfirmationMatches
+    targetConfirmationMatches &&
+    (form.execution_mode !== 'physical' || physicalConfirmationMatches)
   );
   const automationTargetMatches = Boolean(
     device &&
@@ -530,7 +772,7 @@ export default function CaseWorkflow() {
             <h2>Case workflow</h2>
             <p className="muted-text">Create or resume a case and record each API-backed workflow stage.</p>
           </div>
-          <button type="button" className="button button-secondary workflow-action-button" onClick={startNewCase} disabled={loading || initialLoading}>
+          <button type="button" className="button button-secondary workflow-action-button workspace-utility-button" onClick={startNewCase} disabled={loading || initialLoading}>
             New case
           </button>
         </div>
@@ -567,6 +809,35 @@ export default function CaseWorkflow() {
         {notice && <div className="workflow-notice" role="status">{notice}</div>}
       </section>
 
+      <section className="workspace-panel" aria-labelledby="recovery-guidance-heading">
+        <div className="panel-heading">
+          <div>
+            <h3 id="recovery-guidance-heading">Forensic tools &amp; recovery guides</h3>
+            <p className="muted-text">
+              Stop using the source device to avoid overwriting recoverable data. Preserve a verified image first when evidence matters, and recover to separate media. These external tools are references only; this application does not run or validate them.
+            </p>
+          </div>
+        </div>
+        <div className="forensic-tool-grid">
+          {FORENSIC_TOOL_GUIDES.map((tool) => (
+            <article className="forensic-tool-card" key={tool.name}>
+              <div>
+                <h4>{tool.name}</h4>
+                <p className="muted-text">{tool.description}</p>
+              </div>
+              <a
+                className="button button-ghost"
+                href={tool.href}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Official guide
+              </a>
+            </article>
+          ))}
+        </div>
+      </section>
+
       <nav className="workflow-steps" aria-label="Case workflow progress">
         {STEPS.map((item, index) => {
           const completed = index < currentStepIndex;
@@ -592,11 +863,16 @@ export default function CaseWorkflow() {
           <div className="panel-heading">
             <div>
               <h3>Create a sanitization case</h3>
-              <p className="muted-text">Choose a device already registered by the device scanner.</p>
+              <p className="muted-text">Start with the prefilled case details or choose a registered device.</p>
             </div>
-            <button type="button" className="button button-secondary workflow-action-button workflow-click-transparent" onClick={refreshDevices} disabled={loading}>
-              {loading ? 'Scanning...' : 'Scan connected devices'}
-            </button>
+            <div className="workflow-header-actions">
+              <button type="button" className="button button-secondary workflow-action-button workflow-click-transparent" onClick={loadDemoDevice} disabled={loading}>
+                Load mock device
+              </button>
+              <button type="button" className="button button-secondary workflow-action-button workflow-click-transparent" onClick={refreshDevices} disabled={loading}>
+                {loading ? 'Scanning...' : 'Scan connected devices'}
+              </button>
+            </div>
           </div>
 
           {!devices.length && !initialLoading && (
@@ -656,6 +932,50 @@ export default function CaseWorkflow() {
             <button className="button button-primary workflow-action-button workflow-click-transparent" type="submit" disabled={loading || !devices.length}>
               {loading ? 'Creating case...' : 'Create case'}
             </button>
+            <div className="workflow-demo-panel">
+              <h4>Run a complete simulated case</h4>
+              <p className="muted-text">
+                Uses a mock device only. Sanitization performs no disk writes; verification is recorded as unknown;
+                forensic evidence is a generated manifest, not a device acquisition.
+              </p>
+              <label className="workflow-check">
+                <input
+                  type="checkbox"
+                  checked={demoAuthorized}
+                  onChange={(event) => setDemoAuthorized(event.target.checked)}
+                  disabled={loading || !demoDevice}
+                />
+                I authorize creating a demo case and running its simulated workflow.
+              </label>
+              {!demoDevice && (
+                <p className="workflow-help">Select or load a mock device to enable the safe simulation.</p>
+              )}
+              {automationStatus && (
+                <p
+                  className={unmarkedManifestRecord ? 'module-error' : 'workflow-automation-status'}
+                  role="status"
+                >
+                  {unmarkedManifestRecord
+                    ? 'Demo only: no media was read, and sanitization was not verified.'
+                    : automationStatus}
+                </p>
+              )}
+              <button
+                type="button"
+                className="button button-secondary workflow-action-button"
+                onClick={handleRunFullDemo}
+                disabled={
+                  loading ||
+                  !demoDevice ||
+                  !demoAuthorized ||
+                  !form.title.trim() ||
+                  !form.owner.trim() ||
+                  !form.purpose.trim()
+                }
+              >
+                {loading ? automationStatus || 'Running simulation...' : 'Create case, run all modules & issue certificate'}
+              </button>
+            </div>
           </form>
         </section>
       )}
@@ -715,9 +1035,9 @@ export default function CaseWorkflow() {
           <div className="panel-heading">
             <div>
               <h3>Sanitization execution</h3>
-              <p className="muted-text">Execution remains behind human approval and matching device ID and node confirmations.</p>
+              <p className="muted-text">Physical HDD Clear is irreversible, requires separate operator/approver identities, and is never offered for USB flash, SSD, or NVMe media.</p>
             </div>
-            <span className="status-pill">Non-destructive modes only</span>
+            <span className="status-pill">{form.execution_mode === 'physical' ? 'Physical HDD Clear' : 'Non-destructive mode'}</span>
           </div>
           {bundle.policy_decision && <ResultCard title="Policy recommendation" data={bundle.policy_decision} />}
           {latestJob?.execution_status === 'blocked' && <ResultCard title="Most recent blocked attempt" data={latestJob} />}
@@ -733,21 +1053,39 @@ export default function CaseWorkflow() {
                 options={[
                   { value: 'dry_run', label: 'Dry run (no disk writes)' },
                   { value: 'simulated_adapter', label: 'Simulated adapter (no disk writes)' },
+                  { value: 'physical', label: 'Physical Clear — supported HDDs only (irreversible)' },
                 ]}
               />
               <Field id="san-confirm-device" label={`Confirm device ID: ${device?.device_id || bundle.case.device_id}`} value={form.confirmed_device_id} onChange={(event) => updateField('confirmed_device_id', event.target.value)} required autoComplete="off" />
               <Field id="san-confirm-node" label={`Confirm device node: ${device?.name || 'Unavailable'}`} value={form.confirmed_device_node} onChange={(event) => updateField('confirmed_device_node', event.target.value)} required autoComplete="off" />
+              {form.execution_mode === 'physical' && (
+                <>
+                  <Field id="san-confirm-serial" label={`Confirm hardware serial: ${device?.serial_number || 'Unavailable'}`} value={form.confirmed_device_serial} onChange={(event) => updateField('confirmed_device_serial', event.target.value)} required autoComplete="off" />
+                  <Field id="san-erase-confirmation" label={`Type ERASE ${device?.device_id || bundle.case.device_id}`} value={form.erase_confirmation} onChange={(event) => updateField('erase_confirmation', event.target.value)} required autoComplete="off" />
+                </>
+              )}
               <Field id="san-approval-notes" label="Approval notes" value={form.approval_notes} onChange={(event) => updateField('approval_notes', event.target.value)} maxLength={2000} />
             </div>
             <label className="workflow-check">
               <input type="checkbox" checked={form.approved} onChange={(event) => updateField('approved', event.target.checked)} />
-              I confirm this non-destructive run is authorized by the approver named above.
+              {form.execution_mode === 'physical'
+                ? 'I confirm the named approver independently authorized this irreversible HDD Clear.'
+                : 'I confirm this non-destructive run is authorized by the approver named above.'}
             </label>
+            {form.execution_mode === 'physical' && (
+              <label className="workflow-check">
+                <input type="checkbox" checked={form.acknowledge_data_loss} onChange={(event) => updateField('acknowledge_data_loss', event.target.checked)} />
+                I understand this permanently overwrites data on the selected device and may take many hours.
+              </label>
+            )}
             {!targetConfirmationMatches && (
               <p className="workflow-help">Enter the exact device ID and node shown above to enable execution.</p>
             )}
+            {form.execution_mode === 'physical' && !physicalConfirmationMatches && (
+              <p className="workflow-help">Physical Clear requires the exact serial and typed target phrase, the data-loss acknowledgement, and a different operator and approver.</p>
+            )}
             <button className="button button-primary" type="submit" disabled={loading || !sanitizationReady}>
-              {loading ? 'Executing...' : 'Run approved sanitization step'}
+              {loading ? 'Executing...' : form.execution_mode === 'physical' ? 'Run irreversible HDD Clear' : 'Run approved sanitization step'}
             </button>
           </form>
         </section>
@@ -758,7 +1096,7 @@ export default function CaseWorkflow() {
           <div className="panel-heading">
             <div>
               <h3>Verification</h3>
-              <p className="muted-text">Dry-run and simulated jobs are recorded as unknown verification, not proof of erasure.</p>
+              <p className="muted-text">A completed command is not proof of erasure. Without independent read-back evidence, verification remains unknown.</p>
             </div>
           </div>
           <ResultCard title="Latest sanitization job" data={latestJob} />
@@ -791,7 +1129,7 @@ export default function CaseWorkflow() {
           <div className="panel-heading">
             <div>
               <h3>Forensic evidence acquisition</h3>
-              <p className="muted-text">An optional source path is resolved on the backend host; leave it blank to record a traceable manifest.</p>
+              <p className="muted-text">An optional source path is resolved on the backend host. Without a readable source file, this records a manifest only; no media is read and coverage is zero.</p>
             </div>
           </div>
           {latestEvidence && <ResultCard title="Latest evidence record" data={latestEvidence} />}
@@ -861,6 +1199,11 @@ export default function CaseWorkflow() {
             </div>
             <span className="status-pill">{bundle.certificate ? 'Issued' : 'Not issued'}</span>
           </div>
+          {bundle.certificate && unmarkedManifestRecord && (
+            <div className="module-error" role="alert">
+              Demo only: the evidence is a generated manifest, no media was read, and sanitization was not verified.
+            </div>
+          )}
           {bundle.risk_assessment && <ResultCard title="Risk assessment" data={bundle.risk_assessment} />}
           {bundle.certificate ? (
             <>
@@ -869,7 +1212,7 @@ export default function CaseWorkflow() {
                 <span>Snapshot SHA-256: {bundle.certificate.snapshot_hash}</span>
                 <span>Issued: {bundle.certificate.issued_at || 'Time unavailable'}</span>
               </div>
-              <ResultCard title="Certificate details" data={bundle.certificate} />
+              <CertificateDownloadButton certificate={bundle.certificate} caseBundle={bundle} />
               {bundle.audit_events?.length > 0 && <ResultCard title="Case audit trail" data={bundle.audit_events} />}
             </>
           ) : (
@@ -951,7 +1294,16 @@ export default function CaseWorkflow() {
           {!automationTargetMatches && (
             <p className="workflow-help">Exact device ID and device-node confirmation are required.</p>
           )}
-          {automationStatus && <p className="workflow-automation-status" role="status">{automationStatus}</p>}
+          {automationStatus && (
+            <p
+              className={unmarkedManifestRecord ? 'module-error' : 'workflow-automation-status'}
+              role="status"
+            >
+              {unmarkedManifestRecord
+                ? 'Demo only: no media was read, and sanitization was not verified.'
+                : automationStatus}
+            </p>
+          )}
           <button
             type="button"
             className="button button-primary"
