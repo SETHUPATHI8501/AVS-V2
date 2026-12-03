@@ -4,38 +4,80 @@ services:
     environment:
       POSTGRES_DB: asvrf
       POSTGRES_USER: asvrf
-      POSTGRES_PASSWORD: asvrf
-    ports:
-      - "5432:5432"
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in the root .env file}
     volumes:
       - postgres_data:/var/lib/postgresql/data
+    networks:
+      - database
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U asvrf -d asvrf"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
 
   backend:
     build:
       context: ./backend
     environment:
-      DATABASE_URL: postgresql+psycopg2://asvrf:asvrf@db:5432/asvrf
-    volumes:
-      - ./backend:/app
-    ports:
-      - "8000:8000"
+      DATABASE_URL: postgresql+psycopg2://asvrf:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in the root .env file}@db:5432/asvrf
+      ASVRF_BOOTSTRAP_ADMIN_USERNAME: ${ASVRF_BOOTSTRAP_ADMIN_USERNAME:-admin}
+      ASVRF_BOOTSTRAP_ADMIN_PASSWORD: ${ASVRF_BOOTSTRAP_ADMIN_PASSWORD:-}
+      ASVRF_ALLOW_PHYSICAL_SANITIZATION: "false"
+      HOME: /tmp
+      XDG_CACHE_HOME: /tmp/.cache
+    networks:
+      - frontend
+      - database
     depends_on:
-      - db
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=128m
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3)",
+        ]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 45s
 
   frontend:
     build:
       context: ./frontend
-    volumes:
-      - ./frontend:/app
-      - frontend_node_modules:/app/node_modules
     ports:
-      - "3000:3000"
-    environment:
-      HOST: 0.0.0.0
-      REACT_APP_API_BASE_URL: http://localhost:8000/api
+      - "127.0.0.1:${ASVRF_HTTP_PORT:-3000}:8080"
+    networks:
+      - frontend
     depends_on:
-      - backend
+      backend:
+        condition: service_healthy
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=16m,mode=1777
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+
+networks:
+  frontend:
+  database:
+    internal: true
 
 volumes:
   postgres_data:
-  frontend_node_modules:
+    name: ${POSTGRES_VOLUME_NAME:-ard_postgres_data}

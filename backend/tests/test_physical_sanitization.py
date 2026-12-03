@@ -4,7 +4,7 @@ import subprocess
 
 import services.physical_sanitization as physical_sanitization
 from services.physical_sanitization import run_windows_hdd_clear
-from services.sanitization_service import run_verification_procedure
+from services.sanitization_service import execute_sanitization_job, run_verification_procedure
 
 
 def test_usb_flash_is_blocked_before_any_physical_command():
@@ -49,6 +49,50 @@ def test_physical_command_without_readback_cannot_be_marked_verified():
 
     assert verification["outcome"] == "unknown"
     assert verification["coverage_pct"] == 0.0
+
+
+def test_physical_mode_is_disabled_by_default(monkeypatch):
+    monkeypatch.delenv("ASVRF_ALLOW_PHYSICAL_SANITIZATION", raising=False)
+
+    def fail_if_called(**_):
+        raise AssertionError("physical command must not run")
+
+    monkeypatch.setattr(
+        "services.sanitization_service.run_windows_hdd_clear",
+        fail_if_called,
+    )
+
+    job, allowed, reason = execute_sanitization_job(
+        device_dict={
+            "device_id": "DEV-HDD",
+            "name": r"\\.\PHYSICALDRIVE2",
+            "device_type": "HDD",
+            "interface": "SATA",
+            "serial_number": "HDD-TEST-001",
+            "discovery_source": "windows_powershell",
+            "raw_metadata": "{}",
+            "read_only": False,
+        },
+        policy_decision={
+            "recommended_method": "Clear",
+            "capability_compatible": True,
+        },
+        operator="operator",
+        approver="approver",
+        approved=True,
+        approval_notes="Test only",
+        confirmed_device_id="DEV-HDD",
+        confirmed_device_node=r"\\.\PHYSICALDRIVE2",
+        confirmed_device_serial="HDD-TEST-001",
+        erase_confirmation="ERASE DEV-HDD",
+        acknowledge_data_loss=True,
+        execution_mode="physical",
+    )
+
+    assert allowed is False
+    assert job["execution_status"] == "blocked"
+    assert job["error_code"] == "PHYSICAL_MODE_DISABLED"
+    assert "disabled by the runtime configuration" in reason
 
 
 def test_supported_hdd_command_is_mocked_and_recorded_unverified(monkeypatch):

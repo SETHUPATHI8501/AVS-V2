@@ -40,8 +40,8 @@ export async function assessRisk(payload) {
   return res.data;
 }
 
-export async function issueCertificate(caseId, issuedBy = 'asvrf-governance') {
-  const res = await api.post(`/certificates/issue/${caseId}?issued_by=${encodeURIComponent(issuedBy)}`);
+export async function issueCertificate(caseId) {
+  const res = await api.post(`/certificates/issue/${caseId}`);
   return res.data;
 }
 

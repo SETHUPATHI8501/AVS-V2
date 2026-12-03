@@ -5,7 +5,7 @@ from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session
 
 from database import get_db
-from models import StorageDevice
+from models import AuthUser, StorageDevice
 from schemas import (
     StorageDeviceRead,
     StorageDeviceScanRequest,
@@ -15,12 +15,16 @@ from services.device_scanner import (
     get_mock_devices,
     scan_system_devices,
 )
+from services.auth import require_roles
 
 router = APIRouter(prefix="/devices", tags=["devices"])
 
 
 @router.get("", response_model=List[StorageDeviceRead])
-def list_devices(db: Session = Depends(get_db)):
+def list_devices(
+    db: Session = Depends(get_db),
+    _: AuthUser = Depends(require_roles("admin", "operator", "approver", "auditor")),
+):
     """Retrieves all previously scanned storage device records from database."""
     return db.query(StorageDevice).order_by(StorageDevice.id.desc()).all()
 
@@ -29,6 +33,7 @@ def list_devices(db: Session = Depends(get_db)):
 def scan_devices(
     payload: StorageDeviceScanRequest = StorageDeviceScanRequest(),
     db: Session = Depends(get_db),
+    _: AuthUser = Depends(require_roles("admin", "operator")),
 ):
     """
     Triggers read-only storage device identification scan.
@@ -76,7 +81,11 @@ def scan_devices(
 
 
 @router.get("/{device_id}", response_model=StorageDeviceRead)
-def get_device(device_id: str, db: Session = Depends(get_db)):
+def get_device(
+    device_id: str,
+    db: Session = Depends(get_db),
+    _: AuthUser = Depends(require_roles("admin", "operator", "approver", "auditor")),
+):
     """Retrieves detailed information for a single device by its unique ID or DB primary key."""
     device = None
 

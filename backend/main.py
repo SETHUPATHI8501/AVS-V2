@@ -2,14 +2,15 @@ from contextlib import asynccontextmanager
 import time
 
 from fastapi import FastAPI
-from fastapi.middleware.cors import CORSMiddleware
 
-from database import Base, engine, ensure_schema_columns
+from database import Base, SessionLocal, engine, ensure_schema_columns
+from routers.auth import router as auth_router
 from routers.cases import router as cases_router
 from routers.dashboard import router as dashboard_router
 from routers.devices import router as devices_router
 from routers.fingerprinting import router as fingerprinting_router
 from routers.verification import router as verification_router
+from services.auth import initialize_bootstrap_admin
 
 
 @asynccontextmanager
@@ -26,19 +27,14 @@ async def lifespan(_: FastAPI):
     else:
         if last_error is not None:
             raise last_error
+    with SessionLocal() as db:
+        initialize_bootstrap_admin(db)
     yield
 
 
 app = FastAPI(title="ASVRF Platform", version="1.0.0", lifespan=lifespan)
 
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=["*"],
-    allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
-)
-
+app.include_router(auth_router, prefix="/api")
 app.include_router(verification_router, prefix="/api", tags=["verification"])
 app.include_router(devices_router, prefix="/api")
 app.include_router(fingerprinting_router, prefix="/api")

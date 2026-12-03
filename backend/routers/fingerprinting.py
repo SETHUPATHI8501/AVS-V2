@@ -7,7 +7,7 @@ from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session
 
 from database import get_db
-from models import DeviceFingerprint, StorageDevice
+from models import AuthUser, DeviceFingerprint, StorageDevice
 from schemas import (
     DeviceMetadataProfileRead,
     DeviceMetadataProfileRequest,
@@ -16,6 +16,7 @@ from schemas import (
     FingerprintHistoryResponse,
 )
 from services.fingerprint_service import predict_device_fingerprint
+from services.auth import require_roles
 
 router = APIRouter(prefix="/fingerprinting", tags=["fingerprinting"])
 
@@ -24,6 +25,7 @@ router = APIRouter(prefix="/fingerprinting", tags=["fingerprinting"])
 def create_metadata_profile(
     payload: DeviceMetadataProfileRequest,
     db: Session = Depends(get_db),
+    _: AuthUser = Depends(require_roles("admin", "operator")),
 ):
     """Hashes the latest live inventory metadata; it does not inspect media contents."""
     device_id = payload.device_id.strip()
@@ -87,6 +89,7 @@ def create_metadata_profile(
 def predict_fingerprint(
     payload: DeviceFingerprintPredictRequest,
     db: Session = Depends(get_db),
+    _: AuthUser = Depends(require_roles("admin", "operator")),
 ):
     """Legacy experimental classifier; predictions are not validated forensic conclusions."""
     device_id_str = payload.device_id.strip()
@@ -144,7 +147,10 @@ def predict_fingerprint(
 
 
 @router.get("/history", response_model=FingerprintHistoryResponse)
-def get_fingerprint_history(db: Session = Depends(get_db)):
+def get_fingerprint_history(
+    db: Session = Depends(get_db),
+    _: AuthUser = Depends(require_roles("admin", "operator", "approver", "auditor")),
+):
     """Retrieves all historical AI device fingerprint predictions from database."""
     history = db.query(DeviceFingerprint).order_by(DeviceFingerprint.id.desc()).all()
     return FingerprintHistoryResponse(
@@ -154,7 +160,11 @@ def get_fingerprint_history(db: Session = Depends(get_db)):
 
 
 @router.get("/{device_id}", response_model=List[DeviceFingerprintRead])
-def get_device_fingerprints(device_id: str, db: Session = Depends(get_db)):
+def get_device_fingerprints(
+    device_id: str,
+    db: Session = Depends(get_db),
+    _: AuthUser = Depends(require_roles("admin", "operator", "approver", "auditor")),
+):
     """Retrieves all fingerprint prediction records for a specific device."""
     target_id = device_id.strip()
 

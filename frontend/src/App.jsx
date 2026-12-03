@@ -9,8 +9,10 @@ import DeviceFingerprinting from './components/DeviceFingerprinting';
 import CaseWorkflow from './components/CaseWorkflow';
 import ResearchBenchmarks from './components/ResearchBenchmarks';
 import CertificateDownloadButton from './components/CertificateDownloadButton';
+import { ChangePassword, SignIn, UserManagement } from './components/Authentication';
 
 import workflowService from './services/workflowService';
+import client, { setAccessToken } from './api';
 
 const MODULES = [
   { id: 'dashboard', number: '01', label: 'Dashboard', group: 'OPERATIONS' },
@@ -43,6 +45,20 @@ function collectionFrom(response) {
   return [];
 }
 
+async function signOut() {
+  try {
+    await client.post('/auth/logout');
+  } catch (error) {
+    if (error.response?.status !== 401) {
+      setRecordsError('The session could not be revoked by the server. It has been cleared from this browser.');
+    }
+  } finally {
+    setAccessToken(null);
+    setAuthUser(null);
+    setShowLanding(true);
+  }
+}
+
 function readable(value) {
   if (value === null || value === undefined || value === '') return 'Not available';
   if (typeof value === 'object') return JSON.stringify(value, null, 2);
@@ -50,6 +66,7 @@ function readable(value) {
 }
 
 function App() {
+  const [authUser, setAuthUser] = useState(null);
   const [showLanding, setShowLanding] = useState(true);
   const [activeTab, setActiveTab] = useState('dashboard');
   const [latestResult, setLatestResult] = useState(null);
@@ -84,6 +101,31 @@ function App() {
   const [recordsError, setRecordsError] = useState('');
 
   const activeModule = MODULES.find((item) => item.id === activeTab);
+  const roleModules = {
+    admin: MODULES.map((item) => item.id),
+    operator: ['dashboard', 'devices', 'fingerprinting', 'workflow', 'risk', 'research', 'certificates', 'settings'],
+    approver: ['dashboard', 'devices', 'fingerprinting', 'workflow', 'risk', 'research', 'certificates', 'settings'],
+    auditor: ['dashboard', 'devices', 'fingerprinting', 'risk', 'research', 'certificates', 'settings'],
+  };
+  const visibleModules = MODULES.filter((item) => roleModules[authUser?.role]?.includes(item.id));
+  const canViewAudit = authUser?.role === 'admin' || authUser?.role === 'auditor';
+
+  useEffect(() => {
+    function handleUnauthorized() {
+      setAccessToken(null);
+      setAuthUser(null);
+      setShowLanding(true);
+    }
+
+    window.addEventListener('asvrf:unauthorized', handleUnauthorized);
+    return () => window.removeEventListener('asvrf:unauthorized', handleUnauthorized);
+  }, []);
+
+  useEffect(() => {
+    if (visibleModules.length > 0 && !visibleModules.some((item) => item.id === activeTab)) {
+      setActiveTab(visibleModules[0].id);
+    }
+  }, [authUser, activeTab]);
 
   useEffect(() => {
     if (showLanding) return;
@@ -163,7 +205,7 @@ function App() {
   }, [showLanding, activeTab, selectedCaseId]);
 
   useEffect(() => {
-    if (showLanding || activeTab !== 'settings') return;
+    if (showLanding || activeTab !== 'settings' || !canViewAudit) return;
 
     let cancelled = false;
 
@@ -190,7 +232,15 @@ function App() {
     return () => {
       cancelled = true;
     };
-  }, [showLanding, activeTab]);
+  }, [showLanding, activeTab, canViewAudit]);
+
+  if (!authUser) {
+    return <SignIn onAuthenticated={(user) => {
+      setAuthUser(user);
+      setShowLanding(true);
+      setActiveTab('dashboard');
+    }} />;
+  }
 
   if (showLanding) {
     return <LandingPage onEnter={() => setShowLanding(false)} />;
@@ -213,7 +263,7 @@ function App() {
         return <DeviceFingerprinting />;
 
       case 'workflow':
-        return <CaseWorkflow />;
+        return <CaseWorkflow role={authUser.role} actor={authUser.username} />;
 
       case 'risk':
         return (
@@ -356,6 +406,8 @@ function App() {
   function renderSettings() {
     return (
       <div className="settings-layout">
+        <ChangePassword />
+        {authUser.role === 'admin' && <UserManagement />}
         <section className="workspace-panel">
           <div className="panel-heading">
             <div>
@@ -390,7 +442,7 @@ function App() {
           </p>
         </section>
 
-        <section className="workspace-panel">
+        {canViewAudit && <section className="workspace-panel">
           <div className="panel-heading">
             <div>
               <h2>Audit Logs</h2>
@@ -433,7 +485,7 @@ function App() {
               ))}
             </div>
           )}
-        </section>
+        </section>}
       </div>
     );
   }
@@ -454,7 +506,7 @@ function App() {
         {['OPERATIONS', 'ANALYSIS', 'GOVERNANCE'].map((group) => (
           <div className="sidebar-group" key={group}>
             <div className="sidebar-group-label">{group}</div>
-            {MODULES.filter((item) => item.group === group).map((item) => (
+            {visibleModules.filter((item) => item.group === group).map((item) => (
               <button
                 key={item.id}
                 className={`sidebar-link${activeTab === item.id ? ' active' : ''}`}
@@ -486,6 +538,9 @@ function App() {
 
           <div className="topbar-actions">
             <span className="workspace-indicator">
+              {authUser.username} · {authUser.role}
+            </span>
+            <span className="workspace-indicator">
               <span className="status-dot" />
               WORKSPACE
             </span>
@@ -501,6 +556,9 @@ function App() {
             </button>
             <button className="button button-secondary workflow-action-button workspace-utility-button" onClick={() => setShowLanding(true)}>
               Platform home
+            </button>
+            <button className="button button-secondary workflow-action-button workspace-utility-button" onClick={signOut}>
+              Sign out
             </button>
           </div>
         </header>

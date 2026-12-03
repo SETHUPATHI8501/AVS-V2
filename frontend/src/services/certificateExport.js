@@ -1,5 +1,3 @@
-import { jsPDF } from 'jspdf';
-
 const PAGE_MARGIN = 18;
 const FOOTER_SPACE = 20;
 const ROW_LINE_HEIGHT = 4.8;
@@ -33,7 +31,8 @@ function safeFileName(value) {
   return String(value || 'ASVRF-certificate').replace(/[^a-zA-Z0-9_-]/g, '_');
 }
 
-export function downloadCertificatePdf(certificate, caseBundle) {
+export async function downloadCertificatePdf(certificate, caseBundle) {
+  const { jsPDF } = await import('jspdf');
   const document = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
   const pageWidth = document.internal.pageSize.getWidth();
   const pageHeight = document.internal.pageSize.getHeight();

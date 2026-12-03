@@ -44,11 +44,10 @@ const INITIAL_FORM = {
   disposition: 'external_transfer',
   encryption_status: 'none',
   device_id: '',
-  reviewer: 'policy-engine',
   policy_sensitivity: '',
   policy_disposition: '',
-  operator: 'forensic-operator',
   approver: '',
+  approver_password: '',
   approved: false,
   approval_notes: '',
   confirmed_device_id: '',
@@ -58,20 +57,17 @@ const INITIAL_FORM = {
   acknowledge_data_loss: false,
   execution_mode: 'dry_run',
   verification_procedure: 'full_readback_zero_check',
-  verified_by: 'asvrf-verifier',
   acquisition_scope: 'physical',
   source_path: '',
   verification_coverage_pct: '100',
   evidence_coverage_pct: '0',
   expected_sha256: '',
-  acquired_by: 'forensic-analyst',
   abstention_confidence_threshold: '0.60',
-  issued_by: 'asvrf-governance',
 };
 
 const INITIAL_AUTOMATION_APPROVAL = {
-  operator: 'forensic-operator',
   approver: '',
+  approver_password: '',
   approved: false,
   confirmed_device_id: '',
   confirmed_device_node: '',
@@ -138,8 +134,10 @@ function ResultCard({ title, data }) {
   );
 }
 
-export default function CaseWorkflow() {
-  const [form, setForm] = useState(INITIAL_FORM);
+export default function CaseWorkflow({ role, actor }) {
+  const [form, setForm] = useState(() => ({
+    ...INITIAL_FORM,
+  }));
   const [devices, setDevices] = useState([]);
   const [cases, setCases] = useState([]);
   const [bundle, setBundle] = useState(null);
@@ -148,7 +146,9 @@ export default function CaseWorkflow() {
   const [initialLoading, setInitialLoading] = useState(true);
   const [error, setError] = useState('');
   const [notice, setNotice] = useState('');
-  const [automationApproval, setAutomationApproval] = useState(INITIAL_AUTOMATION_APPROVAL);
+  const [automationApproval, setAutomationApproval] = useState(() => ({
+    ...INITIAL_AUTOMATION_APPROVAL,
+  }));
   const [automationStatus, setAutomationStatus] = useState('');
   const [demoAuthorized, setDemoAuthorized] = useState(false);
 
@@ -168,6 +168,14 @@ export default function CaseWorkflow() {
     )
   )));
   const currentStepIndex = STEPS.findIndex((item) => item.key === step);
+  const canCreateCase = role === 'admin' || role === 'operator';
+  const canPlanPolicy = canCreateCase || role === 'approver';
+  const canSanitize = canCreateCase;
+  const canVerify = role === 'admin' || role === 'approver';
+  const canAcquireEvidence = canCreateCase;
+  const canAssessRisk = canCreateCase;
+  const canIssueCertificate = role === 'admin' || role === 'approver';
+  const canAutomateWorkflow = role === 'admin';
 
   useEffect(() => {
     let cancelled = false;
@@ -282,6 +290,7 @@ export default function CaseWorkflow() {
     setNotice('');
     setAutomationStatus('');
     setAutomationApproval({ ...INITIAL_AUTOMATION_APPROVAL });
+    updateField('approver_password', '');
     if (!selectedCaseId) {
       setBundle(null);
       setStep('create');
@@ -352,6 +361,7 @@ export default function CaseWorkflow() {
 
   async function handleRunFullDemo() {
     if (!demoDevice || !demoAuthorized) return;
+    updateField('approver_password', '');
     setLoading(true);
     setError('');
     setNotice('');
@@ -386,7 +396,7 @@ export default function CaseWorkflow() {
         'Planning policy',
         () => workflowService.planPolicy({
           case_id: createdCase.case_id,
-          reviewer: 'demo-policy-reviewer',
+          reviewer: actor,
         }),
         'sanitize'
       );
@@ -394,8 +404,9 @@ export default function CaseWorkflow() {
         'Simulating sanitization without disk writes',
         () => workflowService.executeSanitization({
           case_id: createdCase.case_id,
-          operator: 'demo-operator',
-          approver: 'demo-approver',
+          operator: actor,
+          approver: form.approver.trim(),
+          approver_password: form.approver_password,
           approved: true,
           approval_notes: 'User-authorized demonstration only; simulated adapter; no device writes.',
           confirmed_device_id: demoDevice.device_id,
@@ -412,7 +423,7 @@ export default function CaseWorkflow() {
           case_id: createdCase.case_id,
           job_id: demoJob?.job_id,
           verification_procedure: 'full_readback_zero_check',
-          verified_by: 'demo-verifier',
+          verified_by: actor,
           simulate_outcome: 'unknown',
           coverage_pct: 0,
         }),
@@ -425,7 +436,7 @@ export default function CaseWorkflow() {
           device_id: demoDevice.device_id,
           acquisition_scope: 'targeted_sample',
           coverage_pct: 0,
-          acquired_by: 'demo-analyst',
+          acquired_by: actor,
         }),
         'risk'
       );
@@ -452,7 +463,7 @@ export default function CaseWorkflow() {
       );
       currentBundle = await runDemoStage(
         'Issuing the final certificate',
-        () => workflowService.issueCertificate(createdCase.case_id, 'demo-governance'),
+        () => workflowService.issueCertificate(createdCase.case_id),
         'certificate'
       );
 
@@ -505,7 +516,7 @@ export default function CaseWorkflow() {
 
   function handlePolicyPlan(event) {
     event.preventDefault();
-    const payload = { case_id: caseId, reviewer: form.reviewer.trim() };
+    const payload = { case_id: caseId, reviewer: actor };
     if (form.policy_sensitivity) payload.override_sensitivity = form.policy_sensitivity;
     if (form.policy_disposition) payload.override_disposition = form.policy_disposition;
     return runStage(
@@ -517,11 +528,14 @@ export default function CaseWorkflow() {
 
   function handleSanitization(event) {
     event.preventDefault();
+    const approverPassword = form.approver_password;
+    updateField('approver_password', '');
     return runStage(
       () => workflowService.executeSanitization({
         case_id: caseId,
-        operator: form.operator.trim(),
+        operator: actor,
         approver: form.approver.trim(),
+        approver_password: approverPassword,
         approved: form.approved,
         approval_notes: form.approval_notes.trim(),
         confirmed_device_id: form.confirmed_device_id.trim(),
@@ -541,7 +555,7 @@ export default function CaseWorkflow() {
     const payload = {
       case_id: caseId,
       verification_procedure: form.verification_procedure,
-      verified_by: form.verified_by.trim(),
+      verified_by: actor,
     };
     if (form.verification_coverage_pct !== '') {
       payload.coverage_pct = Number(form.verification_coverage_pct);
@@ -560,7 +574,7 @@ export default function CaseWorkflow() {
       device_id: bundle.case.device_id,
       acquisition_scope: form.acquisition_scope,
       coverage_pct: Number(form.evidence_coverage_pct),
-      acquired_by: form.acquired_by.trim(),
+      acquired_by: actor,
     };
     if (form.source_path.trim()) payload.source_path = form.source_path.trim();
     if (form.expected_sha256.trim()) payload.expected_sha256 = form.expected_sha256.trim();
@@ -589,7 +603,7 @@ export default function CaseWorkflow() {
     setError('');
     setNotice('');
     try {
-      const certificate = await workflowService.issueCertificate(caseId, form.issued_by.trim());
+      const certificate = await workflowService.issueCertificate(caseId);
       setBundle((current) => current ? { ...current, certificate } : current);
       setStep('certificate');
       setNotice('The certificate was issued and added to the case record.');
@@ -608,6 +622,8 @@ export default function CaseWorkflow() {
 
   async function handleAutomateWorkflow() {
     if (!caseId || !automationReady) return;
+    const approverPassword = automationApproval.approver_password;
+    setAutomationApproval((current) => ({ ...current, approver_password: '' }));
     setLoading(true);
     setError('');
     setNotice('');
@@ -630,7 +646,7 @@ export default function CaseWorkflow() {
           'Planning sanitization policy',
           () => workflowService.planPolicy({
             case_id: caseId,
-            reviewer: form.reviewer.trim() || 'policy-engine',
+            reviewer: actor,
           })
         );
       }
@@ -641,8 +657,9 @@ export default function CaseWorkflow() {
           'Running approved dry-run sanitization',
           () => workflowService.executeSanitization({
             case_id: caseId,
-            operator: automationApproval.operator.trim(),
+            operator: actor,
             approver: automationApproval.approver.trim(),
+            approver_password: approverPassword,
             approved: automationApproval.approved,
             approval_notes: automationApproval.approval_notes.trim(),
             confirmed_device_id: automationApproval.confirmed_device_id.trim(),
@@ -663,7 +680,7 @@ export default function CaseWorkflow() {
             case_id: caseId,
             job_id: latestJob.job_id,
             verification_procedure: 'full_readback_zero_check',
-            verified_by: 'asvrf-verifier',
+            verified_by: actor,
           })
         );
       }
@@ -676,7 +693,7 @@ export default function CaseWorkflow() {
             device_id: currentBundle.case.device_id,
             acquisition_scope: 'targeted_sample',
             coverage_pct: 0,
-            acquired_by: 'forensic-analyst',
+            acquired_by: actor,
           })
         );
       }
@@ -694,7 +711,7 @@ export default function CaseWorkflow() {
       if (!currentBundle.certificate) {
         currentBundle = await runAction(
           'Issuing governance certificate',
-          () => workflowService.issueCertificate(caseId, 'asvrf-governance')
+          () => workflowService.issueCertificate(caseId)
         );
       }
 
@@ -732,24 +749,13 @@ export default function CaseWorkflow() {
     form.confirmed_device_id.trim() === device.device_id &&
     form.confirmed_device_node.trim() === device.name
   );
-  const physicalConfirmationMatches = Boolean(
-    device &&
-    device.discovery_source === 'windows_powershell' &&
-    String(device.device_type || '').toLowerCase() === 'hdd' &&
-    device.serial_number &&
-    String(device.serial_number).toLowerCase() !== 'unknown' &&
-    form.confirmed_device_serial.trim() &&
-    form.confirmed_device_serial.trim() === device.serial_number &&
-    form.erase_confirmation.trim() === `ERASE ${device.device_id}` &&
-    form.acknowledge_data_loss &&
-    form.operator.trim().toLowerCase() !== form.approver.trim().toLowerCase()
-  );
   const sanitizationReady = Boolean(
     form.approved &&
-    form.operator.trim() &&
+    actor.trim() &&
     form.approver.trim() &&
+    form.approver_password &&
     targetConfirmationMatches &&
-    (form.execution_mode !== 'physical' || physicalConfirmationMatches)
+    form.execution_mode !== 'physical'
   );
   const automationTargetMatches = Boolean(
     device &&
@@ -758,8 +764,9 @@ export default function CaseWorkflow() {
   );
   const automationReady = Boolean(
     automationApproval.approved &&
-    automationApproval.operator.trim() &&
+    actor.trim() &&
     automationApproval.approver.trim() &&
+    automationApproval.approver_password &&
     automationTargetMatches &&
     !bundle?.certificate
   );
@@ -772,9 +779,11 @@ export default function CaseWorkflow() {
             <h2>Case workflow</h2>
             <p className="muted-text">Create or resume a case and record each API-backed workflow stage.</p>
           </div>
-          <button type="button" className="button button-secondary workflow-action-button workspace-utility-button" onClick={startNewCase} disabled={loading || initialLoading}>
-            New case
-          </button>
+          {canCreateCase && (
+            <button type="button" className="button button-secondary workflow-action-button workspace-utility-button" onClick={startNewCase} disabled={loading || initialLoading}>
+              New case
+            </button>
+          )}
         </div>
 
         <div className="workflow-case-controls">
@@ -787,7 +796,7 @@ export default function CaseWorkflow() {
               onChange={(event) => selectCase(event.target.value)}
               disabled={loading || initialLoading}
             >
-              <option value="">Create a new case</option>
+              {canCreateCase && <option value="">Create a new case</option>}
               {cases.map((item) => (
                 <option key={item.case_id} value={item.case_id}>
                   {item.title} · {item.case_id} · {item.status}
@@ -858,7 +867,14 @@ export default function CaseWorkflow() {
         })}
       </nav>
 
-      {step === 'create' && (
+      {step === 'create' && !canCreateCase && (
+        <section className="workspace-panel">
+          <h3>No case selected</h3>
+          <p className="muted-text">Your role can review and approve existing cases but cannot create a new case. Select an existing case above or ask an operator to register one.</p>
+        </section>
+      )}
+
+      {step === 'create' && canCreateCase && (
         <section className="workspace-panel">
           <div className="panel-heading">
             <div>
@@ -896,7 +912,7 @@ export default function CaseWorkflow() {
                   })),
                 ]}
               />
-              <Field id="case-owner" label="Case owner" value={form.owner} onChange={(event) => updateField('owner', event.target.value)} required maxLength={120} />
+              <Field id="case-owner" label="Case owner (record metadata)" value={form.owner} onChange={(event) => updateField('owner', event.target.value)} required maxLength={120} />
               <Field id="case-purpose" label="Purpose" value={form.purpose} onChange={(event) => updateField('purpose', event.target.value)} required maxLength={255} />
               <SelectField
                 id="case-sensitivity"
@@ -932,7 +948,7 @@ export default function CaseWorkflow() {
             <button className="button button-primary workflow-action-button workflow-click-transparent" type="submit" disabled={loading || !devices.length}>
               {loading ? 'Creating case...' : 'Create case'}
             </button>
-            <div className="workflow-demo-panel">
+            {role === 'admin' && <div className="workflow-demo-panel">
               <h4>Run a complete simulated case</h4>
               <p className="muted-text">
                 Uses a mock device only. Sanitization performs no disk writes; verification is recorded as unknown;
@@ -950,6 +966,22 @@ export default function CaseWorkflow() {
               {!demoDevice && (
                 <p className="workflow-help">Select or load a mock device to enable the safe simulation.</p>
               )}
+              <div className="workflow-form-grid">
+                <Field
+                  id="demo-approver"
+                  label="Approver account"
+                  value={form.approver}
+                  onChange={(event) => updateField('approver', event.target.value)}
+                />
+                <Field
+                  id="demo-approver-password"
+                  label="Approver password"
+                  value={form.approver_password}
+                  onChange={(event) => updateField('approver_password', event.target.value)}
+                  type="password"
+                  autoComplete="current-password"
+                />
+              </div>
               {automationStatus && (
                 <p
                   className={unmarkedManifestRecord ? 'module-error' : 'workflow-automation-status'}
@@ -970,12 +1002,14 @@ export default function CaseWorkflow() {
                   !demoAuthorized ||
                   !form.title.trim() ||
                   !form.owner.trim() ||
-                  !form.purpose.trim()
+                  !form.purpose.trim() ||
+                  !form.approver.trim() ||
+                  !form.approver_password
                 }
               >
                 {loading ? automationStatus || 'Running simulation...' : 'Create case, run all modules & issue certificate'}
               </button>
-            </div>
+            </div>}
           </form>
         </section>
       )}
@@ -994,10 +1028,10 @@ export default function CaseWorkflow() {
               <ResultCard title="Latest policy decision" data={bundle.policy_decision} />
               <button type="button" className="button button-primary" onClick={() => setStep('sanitize')}>Continue to sanitization</button>
             </>
-          ) : (
+          ) : canPlanPolicy ? (
             <form onSubmit={handlePolicyPlan} className="workflow-form">
               <div className="workflow-form-grid">
-                <Field id="policy-reviewer" label="Reviewer" value={form.reviewer} onChange={(event) => updateField('reviewer', event.target.value)} required maxLength={120} />
+                <Field id="policy-reviewer" label="Reviewer account" value={actor} readOnly />
                 <SelectField
                   id="policy-sensitivity"
                   label="Sensitivity override (optional)"
@@ -1026,7 +1060,7 @@ export default function CaseWorkflow() {
                 {loading ? 'Planning...' : 'Generate policy plan'}
               </button>
             </form>
-          )}
+          ) : <p className="muted-text">Policy planning requires an operator, approver, or administrator account.</p>}
         </section>
       )}
 
@@ -1035,16 +1069,17 @@ export default function CaseWorkflow() {
           <div className="panel-heading">
             <div>
               <h3>Sanitization execution</h3>
-              <p className="muted-text">Physical HDD Clear is irreversible, requires separate operator/approver identities, and is never offered for USB flash, SSD, or NVMe media.</p>
+              <p className="muted-text">This deployment allows only dry runs and a simulated adapter. Physical sanitization is disabled.</p>
             </div>
-            <span className="status-pill">{form.execution_mode === 'physical' ? 'Physical HDD Clear' : 'Non-destructive mode'}</span>
+            <span className="status-pill">Non-destructive mode</span>
           </div>
           {bundle.policy_decision && <ResultCard title="Policy recommendation" data={bundle.policy_decision} />}
           {latestJob?.execution_status === 'blocked' && <ResultCard title="Most recent blocked attempt" data={latestJob} />}
-          <form onSubmit={handleSanitization} className="workflow-form">
+          {canSanitize ? <form onSubmit={handleSanitization} className="workflow-form">
             <div className="workflow-form-grid">
-              <Field id="san-operator" label="Operator" value={form.operator} onChange={(event) => updateField('operator', event.target.value)} required maxLength={120} />
+              <Field id="san-operator" label="Operator account" value={actor} readOnly />
               <Field id="san-approver" label="Approver" value={form.approver} onChange={(event) => updateField('approver', event.target.value)} required maxLength={120} />
+              <Field id="san-approver-password" label="Approver password" value={form.approver_password} onChange={(event) => updateField('approver_password', event.target.value)} required type="password" autoComplete="current-password" />
               <SelectField
                 id="san-mode"
                 label="Execution mode"
@@ -1053,41 +1088,23 @@ export default function CaseWorkflow() {
                 options={[
                   { value: 'dry_run', label: 'Dry run (no disk writes)' },
                   { value: 'simulated_adapter', label: 'Simulated adapter (no disk writes)' },
-                  { value: 'physical', label: 'Physical Clear — supported HDDs only (irreversible)' },
                 ]}
               />
               <Field id="san-confirm-device" label={`Confirm device ID: ${device?.device_id || bundle.case.device_id}`} value={form.confirmed_device_id} onChange={(event) => updateField('confirmed_device_id', event.target.value)} required autoComplete="off" />
               <Field id="san-confirm-node" label={`Confirm device node: ${device?.name || 'Unavailable'}`} value={form.confirmed_device_node} onChange={(event) => updateField('confirmed_device_node', event.target.value)} required autoComplete="off" />
-              {form.execution_mode === 'physical' && (
-                <>
-                  <Field id="san-confirm-serial" label={`Confirm hardware serial: ${device?.serial_number || 'Unavailable'}`} value={form.confirmed_device_serial} onChange={(event) => updateField('confirmed_device_serial', event.target.value)} required autoComplete="off" />
-                  <Field id="san-erase-confirmation" label={`Type ERASE ${device?.device_id || bundle.case.device_id}`} value={form.erase_confirmation} onChange={(event) => updateField('erase_confirmation', event.target.value)} required autoComplete="off" />
-                </>
-              )}
               <Field id="san-approval-notes" label="Approval notes" value={form.approval_notes} onChange={(event) => updateField('approval_notes', event.target.value)} maxLength={2000} />
             </div>
             <label className="workflow-check">
               <input type="checkbox" checked={form.approved} onChange={(event) => updateField('approved', event.target.checked)} />
-              {form.execution_mode === 'physical'
-                ? 'I confirm the named approver independently authorized this irreversible HDD Clear.'
-                : 'I confirm this non-destructive run is authorized by the approver named above.'}
+              The separate approver authenticated above and authorizes this non-destructive run.
             </label>
-            {form.execution_mode === 'physical' && (
-              <label className="workflow-check">
-                <input type="checkbox" checked={form.acknowledge_data_loss} onChange={(event) => updateField('acknowledge_data_loss', event.target.checked)} />
-                I understand this permanently overwrites data on the selected device and may take many hours.
-              </label>
-            )}
             {!targetConfirmationMatches && (
               <p className="workflow-help">Enter the exact device ID and node shown above to enable execution.</p>
             )}
-            {form.execution_mode === 'physical' && !physicalConfirmationMatches && (
-              <p className="workflow-help">Physical Clear requires the exact serial and typed target phrase, the data-loss acknowledgement, and a different operator and approver.</p>
-            )}
             <button className="button button-primary" type="submit" disabled={loading || !sanitizationReady}>
-              {loading ? 'Executing...' : form.execution_mode === 'physical' ? 'Run irreversible HDD Clear' : 'Run approved sanitization step'}
+              {loading ? 'Executing...' : 'Run approved sanitization step'}
             </button>
-          </form>
+          </form> : <p className="muted-text">Only administrators and operators can execute sanitization steps.</p>}
         </section>
       )}
 
@@ -1101,7 +1118,7 @@ export default function CaseWorkflow() {
           </div>
           <ResultCard title="Latest sanitization job" data={latestJob} />
           {latestVerification && <ResultCard title="Latest verification" data={latestVerification} />}
-          <form onSubmit={handleVerification} className="workflow-form">
+          {canVerify ? <form onSubmit={handleVerification} className="workflow-form">
             <div className="workflow-form-grid">
               <SelectField
                 id="verification-procedure"
@@ -1114,13 +1131,13 @@ export default function CaseWorkflow() {
                   { value: 'smart_sanitize_status_check', label: 'SMART sanitize status check' },
                 ]}
               />
-              <Field id="verification-actor" label="Verified by" value={form.verified_by} onChange={(event) => updateField('verified_by', event.target.value)} required maxLength={120} />
+              <Field id="verification-actor" label="Verifier account" value={actor} readOnly />
               <Field id="verification-coverage" label="Coverage (0-100%, optional)" type="number" min="0" max="100" step="0.1" value={form.verification_coverage_pct} onChange={(event) => updateField('verification_coverage_pct', event.target.value)} />
             </div>
             <button className="button button-primary" type="submit" disabled={loading || !latestJob}>
               {loading ? 'Verifying...' : 'Record verification'}
             </button>
-          </form>
+          </form> : <p className="muted-text">Verification can be recorded only by an administrator or approver.</p>}
         </section>
       )}
 
@@ -1134,7 +1151,7 @@ export default function CaseWorkflow() {
           </div>
           {latestEvidence && <ResultCard title="Latest evidence record" data={latestEvidence} />}
           {bundle.evidence_quality && <ResultCard title="Evidence quality gates" data={bundle.evidence_quality} />}
-          <form onSubmit={handleForensics} className="workflow-form">
+          {canAcquireEvidence ? <form onSubmit={handleForensics} className="workflow-form">
             <div className="workflow-form-grid">
               <Field id="evidence-source" label="Evidence source path (optional)" value={form.source_path} onChange={(event) => updateField('source_path', event.target.value)} placeholder="Path on the backend host" />
               <SelectField
@@ -1150,12 +1167,12 @@ export default function CaseWorkflow() {
               />
               <Field id="evidence-coverage" label="Coverage (%)" type="number" min="0" max="100" step="0.1" value={form.evidence_coverage_pct} onChange={(event) => updateField('evidence_coverage_pct', event.target.value)} required />
               <Field id="evidence-hash" label="Expected SHA-256 (optional)" value={form.expected_sha256} onChange={(event) => updateField('expected_sha256', event.target.value)} pattern="[a-fA-F0-9]{64}" maxLength={64} />
-              <Field id="evidence-actor" label="Acquired by" value={form.acquired_by} onChange={(event) => updateField('acquired_by', event.target.value)} required maxLength={120} />
+              <Field id="evidence-actor" label="Acquisition account" value={actor} readOnly />
             </div>
             <button className="button button-primary" type="submit" disabled={loading}>
               {loading ? 'Acquiring...' : 'Acquire evidence and evaluate quality'}
             </button>
-          </form>
+          </form> : <p className="muted-text">Evidence acquisition is limited to administrators and operators.</p>}
         </section>
       )}
 
@@ -1169,7 +1186,7 @@ export default function CaseWorkflow() {
           </div>
           {bundle.evidence_quality && <ResultCard title="Evidence quality gates" data={bundle.evidence_quality} />}
           {bundle.risk_assessment && <ResultCard title="Latest risk assessment" data={bundle.risk_assessment} />}
-          <form onSubmit={handleRiskAssessment} className="workflow-form">
+          {canAssessRisk ? <form onSubmit={handleRiskAssessment} className="workflow-form">
             <div className="workflow-form-grid">
               <Field
                 id="risk-threshold"
@@ -1186,7 +1203,7 @@ export default function CaseWorkflow() {
             <button className="button button-primary" type="submit" disabled={loading || !latestEvidence}>
               {loading ? 'Assessing...' : 'Run risk assessment'}
             </button>
-          </form>
+          </form> : <p className="muted-text">Risk assessments can be run by administrators and operators.</p>}
         </section>
       )}
 
@@ -1215,18 +1232,17 @@ export default function CaseWorkflow() {
               <CertificateDownloadButton certificate={bundle.certificate} caseBundle={bundle} />
               {bundle.audit_events?.length > 0 && <ResultCard title="Case audit trail" data={bundle.audit_events} />}
             </>
-          ) : (
+          ) : canIssueCertificate ? (
             <form onSubmit={handleCertificate} className="workflow-form">
-              <Field id="certificate-issuer" label="Issued by" value={form.issued_by} onChange={(event) => updateField('issued_by', event.target.value)} required maxLength={120} />
               <button className="button button-primary" type="submit" disabled={loading}>
                 {loading ? 'Issuing...' : 'Issue certificate'}
               </button>
             </form>
-          )}
+          ) : <p className="muted-text">Certificate issuance requires an administrator or approver account.</p>}
         </section>
       )}
 
-      {bundle?.case && (
+      {canAutomateWorkflow && bundle?.case && (
         <section className="workspace-panel">
           <div className="panel-heading">
             <div>
@@ -1243,14 +1259,7 @@ export default function CaseWorkflow() {
             The certificate preserves those limitations; no disk writes are performed.
           </p>
           <div className="workflow-form-grid">
-            <Field
-              id="automation-operator"
-              label="Operator"
-              value={automationApproval.operator}
-              onChange={(event) => setAutomationApproval((current) => ({ ...current, operator: event.target.value }))}
-              required
-              maxLength={120}
-            />
+            <Field id="automation-operator" label="Operator account" value={actor} readOnly />
             <Field
               id="automation-approver"
               label="Approver"
@@ -1258,6 +1267,15 @@ export default function CaseWorkflow() {
               onChange={(event) => setAutomationApproval((current) => ({ ...current, approver: event.target.value }))}
               required
               maxLength={120}
+            />
+            <Field
+              id="automation-approver-password"
+              label="Approver password"
+              value={automationApproval.approver_password}
+              onChange={(event) => setAutomationApproval((current) => ({ ...current, approver_password: event.target.value }))}
+              type="password"
+              autoComplete="current-password"
+              required
             />
             <Field
               id="automation-confirm-device"

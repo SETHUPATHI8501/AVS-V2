@@ -130,6 +130,32 @@ def execute_sanitization_job(
 
     now = datetime.now(timezone.utc)
     if execution_mode == "physical":
+        if os.getenv("ASVRF_ALLOW_PHYSICAL_SANITIZATION", "").casefold() != "true":
+            reason = "BLOCKED: Physical sanitization is disabled by the runtime configuration."
+            return (
+                {
+                    "job_id": job_id,
+                    "approved_method": method,
+                    "operator": operator,
+                    "approver": approver.strip(),
+                    "approval_timestamp": now,
+                    "approval_notes": approval_notes or "",
+                    "target_confirmed": True,
+                    "confirmed_device_id": confirmed_device_id,
+                    "confirmed_device_node": confirmed_device_node,
+                    "execution_mode": execution_mode,
+                    "command_preview": "BLOCKED_PHYSICAL_MODE_DISABLED",
+                    "tool_name": "asvrf-sanitizer-adapter",
+                    "tool_version": "1.0.0",
+                    "execution_status": "blocked",
+                    "error_code": "PHYSICAL_MODE_DISABLED",
+                    "execution_log": reason,
+                    "completed_at": now,
+                },
+                False,
+                reason,
+            )
+
         if simulate_failure:
             reason = "BLOCKED: Physical Clear cannot be combined with the simulation-only failure flag."
             return (

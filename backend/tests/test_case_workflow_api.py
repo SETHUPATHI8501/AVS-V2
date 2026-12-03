@@ -11,6 +11,8 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from database import Base, get_db
 from main import app
+from models import AuthUser
+from services.auth import hash_password
 
 
 @pytest.fixture
@@ -32,8 +34,33 @@ def client():
 
     previous_override = app.dependency_overrides.get(get_db)
     app.dependency_overrides[get_db] = override_get_db
+    with testing_session() as db:
+        db.add_all(
+            [
+                AuthUser(
+                    username="test-admin",
+                    password_hash=hash_password("test-password-with-enough-length"),
+                    role="admin",
+                    is_active=True,
+                ),
+                AuthUser(
+                    username="test-approver",
+                    password_hash=hash_password("test-password-with-enough-length"),
+                    role="approver",
+                    is_active=True,
+                ),
+            ]
+        )
+        db.commit()
     try:
-        yield TestClient(app)
+        test_client = TestClient(app)
+        login = test_client.post(
+            "/api/auth/login",
+            json={"username": "test-admin", "password": "test-password-with-enough-length"},
+        )
+        assert login.status_code == 200
+        test_client.headers.update({"Authorization": f"Bearer {login.json()['access_token']}"})
+        yield test_client
     finally:
         if previous_override is None:
             app.dependency_overrides.pop(get_db, None)
@@ -70,12 +97,28 @@ def test_case_workflow_completes_against_api(client):
     )
     assert policy.status_code == 200
 
+    invalid_approval = client.post(
+        "/api/sanitization/execute",
+        json={
+            "case_id": case_id,
+            "operator": "operator",
+            "approver": "test-approver",
+            "approver_password": "incorrect-password",
+            "approved": True,
+            "confirmed_device_id": device["device_id"],
+            "confirmed_device_node": device["name"],
+            "execution_mode": "dry_run",
+        },
+    )
+    assert invalid_approval.status_code == 401
+
     execution = client.post(
         "/api/sanitization/execute",
         json={
             "case_id": case_id,
             "operator": "operator",
-            "approver": "approver",
+            "approver": "test-approver",
+            "approver_password": "test-password-with-enough-length",
             "approved": True,
             "approval_notes": "Authorized dry run",
             "confirmed_device_id": device["device_id"],

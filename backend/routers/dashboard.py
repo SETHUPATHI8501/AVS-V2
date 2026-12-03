@@ -6,6 +6,7 @@ from sqlalchemy.orm import Session
 
 from database import get_db
 from models import (
+    AuthUser,
     Certificate,
     EafraRiskAssessment,
     EvidenceItem,
@@ -15,6 +16,7 @@ from models import (
     VerificationRecord,
 )
 from schemas import DashboardSummaryResponse
+from services.auth import require_roles
 
 router = APIRouter(prefix="/dashboard", tags=["dashboard"])
 
@@ -27,7 +29,10 @@ RISK_SEVERITY = {
 
 
 @router.get("/summary", response_model=DashboardSummaryResponse)
-def get_dashboard_summary(db: Session = Depends(get_db)):
+def get_dashboard_summary(
+    db: Session = Depends(get_db),
+    _: AuthUser = Depends(require_roles("admin", "operator", "approver", "auditor")),
+):
     devices = db.query(StorageDevice).all()
     cases = db.query(SanitizationCase).all()
     jobs = db.query(SanitizationJob).all()

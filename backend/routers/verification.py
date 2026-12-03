@@ -2,10 +2,11 @@ from fastapi import APIRouter, Depends
 from sqlalchemy.orm import Session
 
 from database import get_db
-from models import Fingerprint, RiskAssessment, VerificationCase
+from models import AuthUser, Fingerprint, RiskAssessment, VerificationCase
 from schemas import VerificationCaseCreate, VerificationCaseRead, VerificationResult
 from services.ai_service import AIService
 from services.storage_service import generate_fingerprint
+from services.auth import require_roles
 
 router = APIRouter()
 ai_service = AIService()
@@ -17,7 +18,11 @@ def api_health() -> dict[str, str]:
 
 
 @router.post("/verification/run", response_model=VerificationResult)
-def run_verification(payload: VerificationCaseCreate, db: Session = Depends(get_db)):
+def run_verification(
+    payload: VerificationCaseCreate,
+    db: Session = Depends(get_db),
+    _: AuthUser = Depends(require_roles("admin", "operator")),
+):
     verification_case = VerificationCase(
         case_name=payload.case_name,
         target_path=payload.target_path,
@@ -54,5 +59,8 @@ def run_verification(payload: VerificationCaseCreate, db: Session = Depends(get_
 
 
 @router.get("/verification/cases", response_model=list[VerificationCaseRead])
-def list_cases(db: Session = Depends(get_db)):
+def list_cases(
+    db: Session = Depends(get_db),
+    _: AuthUser = Depends(require_roles("admin", "operator", "approver", "auditor")),
+):
     return db.query(VerificationCase).order_by(VerificationCase.id.desc()).all()

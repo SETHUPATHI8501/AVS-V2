@@ -8,6 +8,7 @@ from sqlalchemy.orm import Session
 from database import get_db
 from models import (
     AuditEvent,
+    AuthUser,
     Certificate,
     DeviceFingerprint,
     EafraRiskAssessment,
@@ -48,6 +49,7 @@ from services.governance_service import (
 )
 from services.policy_engine import evaluate_sanitization_policy
 from services.sanitization_service import execute_sanitization_job, run_verification_procedure
+from services.auth import require_roles, verify_password
 
 router = APIRouter(tags=["asvrf-workflow"])
 
@@ -96,7 +98,11 @@ def _device_to_dict(dev: StorageDevice) -> Dict[str, Any]:
 
 
 @router.post("/cases", response_model=SanitizationCaseRead)
-def create_case(payload: SanitizationCaseCreate, db: Session = Depends(get_db)):
+def create_case(
+    payload: SanitizationCaseCreate,
+    db: Session = Depends(get_db),
+    user: AuthUser = Depends(require_roles("admin", "operator")),
+):
     """Registers a new ASVRF sanitization & forensic risk assessment case bound to a scanned device."""
     device = _get_device_or_404(db, payload.device_id)
     case_id = f"CASE-{uuid.uuid4().hex[:8].upper()}"
@@ -118,7 +124,7 @@ def create_case(payload: SanitizationCaseCreate, db: Session = Depends(get_db)):
 
     record_audit_event(
         db=db,
-        actor=payload.owner,
+        actor=user.username,
         action="CASE_REGISTERED",
         target_type="SanitizationCase",
         target_id=case_obj.case_id,
@@ -134,12 +140,19 @@ def create_case(payload: SanitizationCaseCreate, db: Session = Depends(get_db)):
 
 
 @router.get("/cases", response_model=List[SanitizationCaseRead])
-def list_cases(db: Session = Depends(get_db)):
+def list_cases(
+    db: Session = Depends(get_db),
+    _: AuthUser = Depends(require_roles("admin", "operator", "approver", "auditor")),
+):
     return db.query(SanitizationCase).order_by(SanitizationCase.id.desc()).all()
 
 
 @router.get("/cases/{case_id}", response_model=CaseBundleResponse)
-def get_case_bundle(case_id: str, db: Session = Depends(get_db)):
+def get_case_bundle(
+    case_id: str,
+    db: Session = Depends(get_db),
+    user: AuthUser = Depends(require_roles("admin", "operator", "approver", "auditor")),
+):
     """Returns the complete traceable artifact bundle for a case."""
     case_obj = _get_case_or_404(db, case_id)
     device = db.query(StorageDevice).filter(StorageDevice.device_id == case_obj.device_id).first()
@@ -191,12 +204,14 @@ def get_case_bundle(case_id: str, db: Session = Depends(get_db)):
         .order_by(Certificate.id.desc())
         .first()
     )
-    audits = (
-        db.query(AuditEvent)
-        .filter(AuditEvent.case_id == case_obj.case_id)
-        .order_by(AuditEvent.id.desc())
-        .all()
-    )
+    audits = []
+    if user.role in {"admin", "auditor"}:
+        audits = (
+            db.query(AuditEvent)
+            .filter(AuditEvent.case_id == case_obj.case_id)
+            .order_by(AuditEvent.id.desc())
+            .all()
+        )
 
     return CaseBundleResponse(
         case=case_obj,
@@ -214,7 +229,11 @@ def get_case_bundle(case_id: str, db: Session = Depends(get_db)):
 
 
 @router.post("/policy/plan", response_model=PolicyDecisionRead)
-def plan_sanitization_policy(payload: PolicyPlanRequest, db: Session = Depends(get_db)):
+def plan_sanitization_policy(
+    payload: PolicyPlanRequest,
+    db: Session = Depends(get_db),
+    user: AuthUser = Depends(require_roles("admin", "operator", "approver")),
+):
     """M3 — Generates a deterministic NIST SP 800-88 Rev. 2 sanitization policy decision."""
     case_obj = _get_case_or_404(db, payload.case_id)
     device = _get_device_or_404(db, case_obj.device_id)
@@ -251,7 +270,7 @@ def plan_sanitization_policy(payload: PolicyPlanRequest, db: Session = Depends(g
         baseline_compatible=plan["baseline_compatible"],
         rationale=plan["rationale"],
         standards_reference=plan["standards_reference"],
-        reviewer=payload.reviewer or "policy-engine",
+        reviewer=user.username,
     )
     db.add(record)
     case_obj.status = "planned"
@@ -260,7 +279,7 @@ def plan_sanitization_policy(payload: PolicyPlanRequest, db: Session = Depends(g
 
     record_audit_event(
         db=db,
-        actor=payload.reviewer or "policy-engine",
+        actor=user.username,
         action="POLICY_PLANNED",
         target_type="PolicyDecision",
         target_id=str(record.id),
@@ -276,13 +295,44 @@ def plan_sanitization_policy(payload: PolicyPlanRequest, db: Session = Depends(g
 
 
 @router.post("/sanitization/execute", response_model=SanitizationJobRead)
-def execute_sanitization(payload: SanitizationExecuteRequest, db: Session = Depends(get_db)):
+def execute_sanitization(
+    payload: SanitizationExecuteRequest,
+    db: Session = Depends(get_db),
+    user: AuthUser = Depends(require_roles("admin", "operator")),
+):
     """
     M4 — Executes approved sanitization ONLY after explicit approval and matching target-device confirmation.
     Blocked attempts are persisted to SanitizationJob and AuditEvent and return HTTP 403.
     """
     case_obj = _get_case_or_404(db, payload.case_id)
     device = _get_device_or_404(db, case_obj.device_id)
+    approver = payload.approver
+    if payload.approved:
+        approver_user = (
+            db.query(AuthUser)
+            .filter(
+                AuthUser.username == (payload.approver or "").strip().casefold(),
+                AuthUser.role == "approver",
+                AuthUser.is_active.is_(True),
+            )
+            .first()
+        )
+        if approver_user is None or approver_user.username == user.username:
+            raise HTTPException(
+                status_code=status.HTTP_403_FORBIDDEN,
+                detail="Approval requires a separate active approver account.",
+            )
+        if not payload.approver_password or not verify_password(
+            payload.approver_password,
+            approver_user.password_hash,
+        ):
+            raise HTTPException(
+                status_code=status.HTTP_401_UNAUTHORIZED,
+                detail="Approver authentication failed.",
+                headers={"WWW-Authenticate": "Bearer"},
+            )
+        approver = approver_user.username
+
     policy = (
         db.query(PolicyDecision)
         .filter(PolicyDecision.case_id == case_obj.case_id)
@@ -303,8 +353,8 @@ def execute_sanitization(payload: SanitizationExecuteRequest, db: Session = Depe
     job_dict, allowed, block_reason = execute_sanitization_job(
         device_dict=_device_to_dict(device),
         policy_decision=policy_dict,
-        operator=payload.operator,
-        approver=payload.approver,
+        operator=user.username,
+        approver=approver,
         approved=payload.approved,
         approval_notes=payload.approval_notes,
         confirmed_device_id=payload.confirmed_device_id,
@@ -332,7 +382,7 @@ def execute_sanitization(payload: SanitizationExecuteRequest, db: Session = Depe
 
     record_audit_event(
         db=db,
-        actor=payload.operator,
+        actor=user.username,
         action=(
             "SANITIZATION_BLOCKED" if not allowed
             else "SANITIZATION_DRY_RUN" if job.execution_mode == "dry_run"
@@ -362,7 +412,11 @@ def execute_sanitization(payload: SanitizationExecuteRequest, db: Session = Depe
 
 
 @router.post("/sanitization/verify", response_model=VerificationRecordRead)
-def verify_sanitization(payload: VerificationRunRequest, db: Session = Depends(get_db)):
+def verify_sanitization(
+    payload: VerificationRunRequest,
+    db: Session = Depends(get_db),
+    user: AuthUser = Depends(require_roles("admin", "approver")),
+):
     """M4 — Executes separate verification procedure on a sanitization job."""
     case_obj = _get_case_or_404(db, payload.case_id)
     job_q = db.query(SanitizationJob).filter(SanitizationJob.case_id == case_obj.case_id)
@@ -378,7 +432,7 @@ def verify_sanitization(payload: VerificationRunRequest, db: Session = Depends(g
     verif_dict = run_verification_procedure(
         job_dict={"job_id": job.job_id, "execution_status": job.execution_status, "execution_mode": job.execution_mode},
         verification_procedure=payload.verification_procedure,
-        verified_by=payload.verified_by,
+        verified_by=user.username,
         simulate_outcome=payload.simulate_outcome,
         coverage_pct=payload.coverage_pct,
     )
@@ -394,7 +448,7 @@ def verify_sanitization(payload: VerificationRunRequest, db: Session = Depends(g
 
     record_audit_event(
         db=db,
-        actor=payload.verified_by,
+        actor=user.username,
         action=(
             "SANITIZATION_VERIFIED" if verif.outcome == "passed"
             else "SANITIZATION_VERIFICATION_UNKNOWN" if verif.outcome == "unknown"
@@ -409,7 +463,11 @@ def verify_sanitization(payload: VerificationRunRequest, db: Session = Depends(g
 
 
 @router.post("/forensics/acquire", response_model=dict)
-def acquire_forensics_and_evaluate_quality(payload: ForensicAcquireRequest, db: Session = Depends(get_db)):
+def acquire_forensics_and_evaluate_quality(
+    payload: ForensicAcquireRequest,
+    db: Session = Depends(get_db),
+    user: AuthUser = Depends(require_roles("admin", "operator")),
+):
     """
     M5 + M6 — Acquires forensic evidence with SHA-256 provenance and immediately evaluates
     EvidenceQuality hard gates (G1-G5).
@@ -432,7 +490,7 @@ def acquire_forensics_and_evaluate_quality(payload: ForensicAcquireRequest, db: 
         signature_hits=payload.signature_hits,
         metadata_remnants_found=payload.metadata_remnants_found,
         unallocated_entropy=payload.unallocated_entropy,
-        acquired_by=payload.acquired_by,
+        acquired_by=user.username,
     )
 
     ev_item = EvidenceItem(**ev_dict)
@@ -485,7 +543,7 @@ def acquire_forensics_and_evaluate_quality(payload: ForensicAcquireRequest, db: 
 
     record_audit_event(
         db=db,
-        actor=payload.acquired_by,
+        actor=user.username,
         action="FORENSIC_EVIDENCE_ACQUIRED",
         target_type="EvidenceItem",
         target_id=ev_item.evidence_id,
@@ -506,7 +564,11 @@ def acquire_forensics_and_evaluate_quality(payload: ForensicAcquireRequest, db: 
 
 
 @router.post("/risk/assess", response_model=EafraRiskAssessmentRead)
-def run_eafra_risk_assessment(payload: EafraRiskRunRequest, db: Session = Depends(get_db)):
+def run_eafra_risk_assessment(
+    payload: EafraRiskRunRequest,
+    db: Session = Depends(get_db),
+    user: AuthUser = Depends(require_roles("admin", "operator")),
+):
     """
     M7 + M8 — Runs EAFRA hybrid fusion [P_RF(X), P_XGB(X), E, Q], enforces hard evidence gates,
     computes calibrated probabilities & SHAP attributions, and abstains if evidence is inadequate.
@@ -576,7 +638,7 @@ def run_eafra_risk_assessment(payload: EafraRiskRunRequest, db: Session = Depend
 
     record_audit_event(
         db=db,
-        actor="eafra-engine",
+        actor=user.username,
         action="EAFRA_RISK_ASSESSED",
         target_type="EafraRiskAssessment",
         target_id=str(rec.id),
@@ -592,7 +654,11 @@ def run_eafra_risk_assessment(payload: EafraRiskRunRequest, db: Session = Depend
 
 
 @router.post("/certificates/issue/{case_id}", response_model=CertificateRead)
-def issue_certificate(case_id: str, issued_by: str = "asvrf-governance", db: Session = Depends(get_db)):
+def issue_certificate(
+    case_id: str,
+    db: Session = Depends(get_db),
+    user: AuthUser = Depends(require_roles("admin", "approver")),
+):
     """M9 — Generates a traceable evidence-linked platform report/certificate."""
     case_obj = _get_case_or_404(db, case_id)
     device = _get_device_or_404(db, case_obj.device_id)
@@ -613,14 +679,14 @@ def issue_certificate(case_id: str, issued_by: str = "asvrf-governance", db: Ses
         evidence_objs=evidences,
         quality_obj=quality,
         risk_obj=risk,
-        issued_by=issued_by,
+        issued_by=user.username,
     )
     case_obj.status = "certified"
     db.commit()
 
     record_audit_event(
         db=db,
-        actor=issued_by,
+        actor=user.username,
         action="CERTIFICATE_ISSUED",
         target_type="Certificate",
         target_id=cert.certificate_id,
@@ -631,7 +697,11 @@ def issue_certificate(case_id: str, issued_by: str = "asvrf-governance", db: Ses
 
 
 @router.get("/certificates/{certificate_id}", response_model=CertificateRead)
-def get_certificate(certificate_id: str, db: Session = Depends(get_db)):
+def get_certificate(
+    certificate_id: str,
+    db: Session = Depends(get_db),
+    _: AuthUser = Depends(require_roles("admin", "operator", "approver", "auditor")),
+):
     cert = db.query(Certificate).filter(Certificate.certificate_id == certificate_id).first()
     if not cert:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=f"Certificate '{certificate_id}' not found.")
@@ -639,7 +709,11 @@ def get_certificate(certificate_id: str, db: Session = Depends(get_db)):
 
 
 @router.get("/audit", response_model=List[AuditEventRead])
-def list_audit_events(case_id: str | None = None, db: Session = Depends(get_db)):
+def list_audit_events(
+    case_id: str | None = None,
+    db: Session = Depends(get_db),
+    _: AuthUser = Depends(require_roles("admin", "auditor")),
+):
     q = db.query(AuditEvent)
     if case_id:
         q = q.filter(AuditEvent.case_id == case_id.strip())
@@ -647,6 +721,8 @@ def list_audit_events(case_id: str | None = None, db: Session = Depends(get_db))
 
 
 @router.get("/research/benchmarks", response_model=GenericInfoResponse)
-def get_research_benchmarks():
+def get_research_benchmarks(
+    _: AuthUser = Depends(require_roles("admin", "operator", "approver", "auditor")),
+):
     """M10 — Returns dataset provenance manifest, ADFI v2 comparison, and EAFRA B0-B6 ablation results."""
     return GenericInfoResponse(status="ok", data=load_research_benchmarks())

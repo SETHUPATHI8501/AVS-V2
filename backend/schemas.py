@@ -186,6 +186,7 @@ class SanitizationExecuteRequest(BaseModel):
     case_id: str
     operator: str = Field(min_length=1, max_length=120)
     approver: str | None = None
+    approver_password: str | None = Field(default=None, min_length=1, max_length=128)
     approved: bool = False
     approval_notes: str | None = ""
     confirmed_device_id: str | None = None
@@ -380,6 +381,48 @@ class AuditEventRead(BaseModel):
     details_json: str
     event_hash: str
     created_at: datetime | None = None
+
+
+class AuthUserRead(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: int
+    username: str
+    role: str
+    is_active: bool
+    created_at: datetime | None = None
+
+
+class LoginRequest(BaseModel):
+    username: str = Field(min_length=3, max_length=64)
+    password: str = Field(min_length=1, max_length=256)
+
+
+class LoginResponse(BaseModel):
+    access_token: str
+    token_type: Literal["bearer"]
+    expires_at: datetime
+    user: AuthUserRead
+
+
+class UserCreateRequest(BaseModel):
+    username: str = Field(pattern=r"^[A-Za-z0-9._-]{3,64}$")
+    password: str = Field(min_length=14, max_length=128)
+    role: Literal["admin", "operator", "approver", "auditor"]
+
+
+class UserUpdateRequest(BaseModel):
+    role: Literal["admin", "operator", "approver", "auditor"] | None = None
+    is_active: bool | None = None
+
+
+class UserPasswordResetRequest(BaseModel):
+    password: str = Field(min_length=14, max_length=128)
+
+
+class PasswordChangeRequest(BaseModel):
+    current_password: str = Field(min_length=1, max_length=128)
+    new_password: str = Field(min_length=14, max_length=128)
 
 
 class CaseBundleResponse(BaseModel):

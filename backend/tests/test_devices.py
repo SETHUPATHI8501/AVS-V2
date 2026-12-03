@@ -11,6 +11,8 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from database import Base, get_db
 from main import app
+from models import AuthUser
+from services.auth import hash_password
 from services.device_scanner import (
     categorize_device_type,
     categorize_interface,
@@ -40,8 +42,24 @@ def client():
     previous_override = app.dependency_overrides.get(get_db)
     app.dependency_overrides[get_db] = override_get_db
     Base.metadata.create_all(bind=test_engine)
+    with testing_session() as db:
+        db.add(
+            AuthUser(
+                username="test-admin",
+                password_hash=hash_password("test-password-with-enough-length"),
+                role="admin",
+                is_active=True,
+            )
+        )
+        db.commit()
     test_client = TestClient(app)
     try:
+        login = test_client.post(
+            "/api/auth/login",
+            json={"username": "test-admin", "password": "test-password-with-enough-length"},
+        )
+        assert login.status_code == 200
+        test_client.headers.update({"Authorization": f"Bearer {login.json()['access_token']}"})
         yield test_client
     finally:
         test_client.close()
