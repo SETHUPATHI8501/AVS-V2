@@ -8,7 +8,7 @@ ASVRF is a self-hosted case-management and research application built with FastA
 - Provides built-in accounts with role-based API access and separate approver-password confirmation for sanitization runs.
 - Keeps access tokens in browser memory only. Sessions expire after 30 minutes; reloading the page requires signing in again.
 - Supports live Windows and Linux device inventory scans. A scan reads inventory metadata; it does not inspect media contents.
-- Uses explicit simulated and dry-run modes. Physical sanitization is disabled in the production Compose configuration and is not exposed in the web interface.
+- Provides dry-run and simulated modes by default. Real physical sanitization is opt-in and requires a separately installed, elevated host agent.
 - Generated demo evidence is a manifest, not a media acquisition. Simulation does not write to storage; verification remains unknown unless independent read-back evidence exists.
 - Experimental classifier and risk-scoring outputs are not validated forensic conclusions. Validate model artifacts and runtime versions before any research or operational use.
 - Forensic tool links are references only; the application does not download, run, or validate those tools.
@@ -52,6 +52,35 @@ Use a private server with Docker Engine and the Docker Compose plugin. Put a TLS
 
 The production frontend is a static Nginx image; it proxies `/api/` to the backend and rate-limits sign-in requests. The backend runs as a non-root user on a read-only filesystem. The PostgreSQL service is on a private internal network.
 
+## Physical sanitization (advanced)
+
+Physical erasure is disabled by default. Do not enable it until the host agent is installed on the machine that owns the disks, a trusted TLS certificate is configured, and the host firewall restricts the agent port to the Compose backend. The backend container remains non-root and is never given raw host-disk access.
+
+The host agent requires Windows Administrator or Linux root privileges and a TLS certificate/key. Run it from `backend/` after installing its small dependency set (`py -m pip install -r host_agent/requirements.txt`):
+
+```powershell
+$env:ASVRF_SANITIZER_AGENT_TOKEN = "<same unique 32+ character token as the backend .env>"
+$env:ASVRF_SANITIZER_AGENT_CERT_FILE = "C:\secure\agent.crt"
+$env:ASVRF_SANITIZER_AGENT_KEY_FILE = "C:\secure\agent.key"
+$env:ASVRF_SANITIZER_AGENT_HOST = "0.0.0.0"
+py -m host_agent.main
+```
+
+For Linux, set the same variables in a root-readable service environment and run `python -m host_agent.main` as root. The default listener is `127.0.0.1:8765`; a Docker deployment must bind the agent to a host interface reachable through `host.docker.internal`, then firewall port 8765 so only the backend can connect. The TLS certificate must be valid for that hostname. Use an organization-trusted certificate; if it uses a private CA, mount that CA certificate read-only into the backend and set `ASVRF_SANITIZER_AGENT_CA_FILE` to its container path.
+
+Only after the agent is reachable over verified HTTPS, set these root `.env` values and restart Compose:
+
+```text
+ASVRF_ALLOW_PHYSICAL_SANITIZATION=true
+ASVRF_SANITIZER_AGENT_URL=https://host.docker.internal:8765
+ASVRF_SANITIZER_AGENT_TOKEN=<same token configured on the host agent>
+ASVRF_SANITIZER_AGENT_CA_FILE=
+```
+
+The host agent re-scans the device immediately before execution, requires separate operator/approver identities, exact device ID/node/serial confirmation, and typed `ERASE <device-id>` plus explicit data-loss acknowledgement. It rejects system/boot, mounted, active-swap, read-only, unknown, and unsupported targets. Current generic methods are limited to Windows HDD Clear, Linux HDD logical Clear, and Linux NVMe Block Erase Sanitize when the controller advertises that capability and exactly one namespace/controller is present. USB is conditional: positively identified HDDs may use logical Clear; an NVMe USB bridge is eligible only if it exposes the native controller and passes the same capability/scope checks. Generic USB flash, unsupported bridges, Windows SSD/NVMe, and Linux SATA SSD are rejected; there is no overwrite fallback for flash media. Physical command completion is not independent read-back verification and does not by itself prove sanitization.
+
+Never run real erasure in tests or against a production/system disk. The test suite mocks command execution; hardware-specific capability and compliance claims require separate validation for each model and firmware.
+
 ## Operations
 
 - Check readiness and logs with `docker compose ps` and `docker compose logs --tail=100 backend frontend db`.
@@ -65,7 +94,7 @@ The production frontend is a static Nginx image; it proxies `/api/` to the backe
 - The Compose file uses the `ard_postgres_data` volume name by default to preserve the existing local demo database. Set `POSTGRES_VOLUME_NAME` intentionally when deploying a separate instance.
 - Apply upgrades with `docker compose up --build -d` after backing up. Review release notes and test schema changes against a restored copy before production updates.
 - The application currently creates missing SQLAlchemy tables at startup and has a small additive compatibility helper; it does not yet provide a versioned database-migration workflow. Treat schema-changing upgrades as maintenance requiring a tested backup/restore.
-- Physical sanitization remains disabled (`ASVRF_ALLOW_PHYSICAL_SANITIZATION=false`). The Compose setting is intentionally fixed; do not enable physical operations on a production server without a separately reviewed hardware, authorization, and recovery procedure.
+- Physical sanitization remains disabled unless explicitly enabled as documented above. Enabling it does not make unsupported hardware eligible.
 - Terminate TLS at the reverse proxy. Do not expose the database or backend ports directly to the internet.
 
 ## Development and validation

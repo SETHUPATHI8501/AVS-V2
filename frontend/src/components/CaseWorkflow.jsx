@@ -117,7 +117,9 @@ function SelectField({ label, id, options, ...props }) {
       <span>{label}</span>
       <select id={id} className={fieldClass()} {...props}>
         {options.map((option) => (
-          <option key={option.value} value={option.value}>{option.label}</option>
+          <option key={option.value} value={option.value} disabled={option.disabled}>
+            {option.label}
+          </option>
         ))}
       </select>
     </label>
@@ -139,6 +141,10 @@ export default function CaseWorkflow({ role, actor }) {
     ...INITIAL_FORM,
   }));
   const [devices, setDevices] = useState([]);
+  const [physicalStatus, setPhysicalStatus] = useState({
+    enabled: false,
+    message: 'Checking host sanitizer configuration.',
+  });
   const [cases, setCases] = useState([]);
   const [bundle, setBundle] = useState(null);
   const [step, setStep] = useState('create');
@@ -227,6 +233,26 @@ export default function CaseWorkflow({ role, actor }) {
     loadInitialData();
     return () => { cancelled = true; };
   }, []);
+
+  useEffect(() => {
+    if (step !== 'sanitize' || !canSanitize) return undefined;
+    let cancelled = false;
+    deviceService.getPhysicalSanitizationStatus()
+      .then((status) => {
+        if (!cancelled) setPhysicalStatus(status);
+      })
+      .catch((requestError) => {
+        if (!cancelled) {
+          setPhysicalStatus({
+            enabled: false,
+            message: messageFrom(requestError, 'Unable to verify host sanitizer configuration.'),
+          });
+        }
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [step, canSanitize]);
 
   function updateField(name, value) {
     setForm((current) => ({ ...current, [name]: value }));
@@ -755,7 +781,17 @@ export default function CaseWorkflow({ role, actor }) {
     form.approver.trim() &&
     form.approver_password &&
     targetConfirmationMatches &&
-    form.execution_mode !== 'physical'
+    (
+      form.execution_mode !== 'physical' ||
+      (
+        physicalStatus.enabled &&
+        Boolean(device?.serial_number) &&
+        String(device.serial_number).toLowerCase() !== 'unknown' &&
+        form.confirmed_device_serial.trim() === String(device?.serial_number || '') &&
+        form.erase_confirmation.trim() === `ERASE ${device?.device_id || ''}` &&
+        form.acknowledge_data_loss
+      )
+    )
   );
   const automationTargetMatches = Boolean(
     device &&
@@ -1069,10 +1105,11 @@ export default function CaseWorkflow({ role, actor }) {
           <div className="panel-heading">
             <div>
               <h3>Sanitization execution</h3>
-              <p className="muted-text">This deployment allows only dry runs and a simulated adapter. Physical sanitization is disabled.</p>
+              <p className="muted-text">Physical erasure is irreversible. The host agent re-identifies the target and rejects unsupported devices; command completion is not independent proof of sanitization.</p>
             </div>
-            <span className="status-pill">Non-destructive mode</span>
+            <span className="status-pill">{physicalStatus.enabled ? 'Host agent configured' : 'Physical mode disabled'}</span>
           </div>
+          <p className="workflow-help" role="status">{physicalStatus.message}</p>
           {bundle.policy_decision && <ResultCard title="Policy recommendation" data={bundle.policy_decision} />}
           {latestJob?.execution_status === 'blocked' && <ResultCard title="Most recent blocked attempt" data={latestJob} />}
           {canSanitize ? <form onSubmit={handleSanitization} className="workflow-form">
@@ -1088,15 +1125,50 @@ export default function CaseWorkflow({ role, actor }) {
                 options={[
                   { value: 'dry_run', label: 'Dry run (no disk writes)' },
                   { value: 'simulated_adapter', label: 'Simulated adapter (no disk writes)' },
+                  {
+                    value: 'physical',
+                    label: physicalStatus.enabled ? 'Physical erasure (irreversible)' : 'Physical erasure (host agent unavailable)',
+                    disabled: !physicalStatus.enabled,
+                  },
                 ]}
               />
               <Field id="san-confirm-device" label={`Confirm device ID: ${device?.device_id || bundle.case.device_id}`} value={form.confirmed_device_id} onChange={(event) => updateField('confirmed_device_id', event.target.value)} required autoComplete="off" />
               <Field id="san-confirm-node" label={`Confirm device node: ${device?.name || 'Unavailable'}`} value={form.confirmed_device_node} onChange={(event) => updateField('confirmed_device_node', event.target.value)} required autoComplete="off" />
               <Field id="san-approval-notes" label="Approval notes" value={form.approval_notes} onChange={(event) => updateField('approval_notes', event.target.value)} maxLength={2000} />
+              {form.execution_mode === 'physical' && (
+                <>
+                  <Field
+                    id="san-confirm-serial"
+                    label="Confirm hardware serial"
+                    value={form.confirmed_device_serial}
+                    onChange={(event) => updateField('confirmed_device_serial', event.target.value)}
+                    required
+                    autoComplete="off"
+                  />
+                  <Field
+                    id="san-erase-confirmation"
+                    label={`Type ERASE ${device?.device_id || ''}`}
+                    value={form.erase_confirmation}
+                    onChange={(event) => updateField('erase_confirmation', event.target.value)}
+                    required
+                    autoComplete="off"
+                  />
+                </>
+              )}
             </div>
+            {form.execution_mode === 'physical' && (
+              <label className="workflow-check">
+                <input
+                  type="checkbox"
+                  checked={form.acknowledge_data_loss}
+                  onChange={(event) => updateField('acknowledge_data_loss', event.target.checked)}
+                />
+                I understand this permanently destroys data on the confirmed device.
+              </label>
+            )}
             <label className="workflow-check">
               <input type="checkbox" checked={form.approved} onChange={(event) => updateField('approved', event.target.checked)} />
-              The separate approver authenticated above and authorizes this non-destructive run.
+              The separate approver authenticated above and authorizes this {form.execution_mode === 'physical' ? 'irreversible erase' : 'non-destructive run'}.
             </label>
             {!targetConfirmationMatches && (
               <p className="workflow-help">Enter the exact device ID and node shown above to enable execution.</p>

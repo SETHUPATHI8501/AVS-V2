@@ -1,15 +1,21 @@
 import json
 import os
 import platform
-import shutil
 import subprocess
 import uuid
 from typing import Any, Dict, List, Tuple
 
-# Supported Linux detection utilities with fixed binary names
-LSBLK_PATH = shutil.which("lsblk") or "/usr/bin/lsblk"
-BLKID_PATH = shutil.which("blkid") or "/sbin/blkid"
-SMARTCTL_PATH = shutil.which("smartctl") or "/usr/bin/smartctl"
+def _trusted_linux_tool(name: str) -> str:
+    for directory in ("/usr/bin", "/usr/sbin", "/bin", "/sbin"):
+        candidate = os.path.join(directory, name)
+        if os.path.isfile(candidate):
+            return candidate
+    return os.path.join("/usr/bin", name)
+
+
+LSBLK_PATH = _trusted_linux_tool("lsblk")
+BLKID_PATH = _trusted_linux_tool("blkid")
+SMARTCTL_PATH = _trusted_linux_tool("smartctl")
 
 
 def is_linux_supported() -> bool:
@@ -43,7 +49,7 @@ def categorize_device_type(tran: str, dev_type: str, model: str, name: str, rota
     if "nvme" in tran_str or "nvme" in model_str or "nvme" in name_str:
         return "NVMe SSD"
     if "usb" in tran_str:
-        return "USB flash drive"
+        return "HDD" if rota == 1 or rota == "1" else "USB flash drive"
     if rota == 0 or rota == "0" or "ssd" in model_str:
         return "SATA SSD"
     if rota == 1 or rota == "1" or "hdd" in model_str or "hard" in model_str:
@@ -204,6 +210,18 @@ ConvertTo-Json -InputObject $disks -Depth 4 -Compress
 """
 
 
+def windows_powershell_path() -> str | None:
+    system_root = os.environ.get("SystemRoot", r"C:\Windows")
+    candidate = os.path.join(
+        system_root,
+        "System32",
+        "WindowsPowerShell",
+        "v1.0",
+        "powershell.exe",
+    )
+    return candidate if os.path.isfile(candidate) else None
+
+
 def parse_windows_disk_output(windows_data: Any) -> List[Dict[str, Any]]:
     """Normalizes read-only Get-Disk output into the common storage-device schema."""
     if isinstance(windows_data, dict):
@@ -276,7 +294,7 @@ def scan_system_devices() -> Tuple[List[Dict[str, Any]], bool, str]:
     """
     current_os = platform.system()
     if current_os == "Windows":
-        powershell_path = shutil.which("powershell.exe") or shutil.which("powershell")
+        powershell_path = windows_powershell_path()
         if not powershell_path:
             return [], False, "Windows PowerShell is unavailable; no native storage devices were scanned."
         try:
@@ -312,7 +330,7 @@ def scan_system_devices() -> Tuple[List[Dict[str, Any]], bool, str]:
 
     try:
         # Safe read-only command execution with fixed binary path and strict list arguments
-        cmd = [LSBLK_PATH, "-J", "-b", "-o", "NAME,MODEL,VENDOR,SERIAL,TYPE,SIZE,FSTYPE,MOUNTPOINT,RO,TRAN,ROTA"]
+        cmd = [LSBLK_PATH, "-J", "--tree", "-b", "-o", "NAME,MODEL,VENDOR,SERIAL,TYPE,SIZE,FSTYPE,MOUNTPOINTS,RO,TRAN,ROTA"]
         res = subprocess.run(cmd, capture_output=True, text=True, timeout=10, check=True)
         lsblk_json = json.loads(res.stdout)
         devices = parse_lsblk_output(lsblk_json)

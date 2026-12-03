@@ -1,3 +1,4 @@
+import os
 import platform
 from typing import List
 
@@ -16,6 +17,11 @@ from services.device_scanner import (
     scan_system_devices,
 )
 from services.auth import require_roles
+from services.sanitizer_agent_client import (
+    SanitizerAgentError,
+    is_agent_configured,
+    scan_host_devices,
+)
 
 router = APIRouter(prefix="/devices", tags=["devices"])
 
@@ -27,6 +33,23 @@ def list_devices(
 ):
     """Retrieves all previously scanned storage device records from database."""
     return db.query(StorageDevice).order_by(StorageDevice.id.desc()).all()
+
+
+@router.get("/physical-sanitization/status")
+def physical_sanitization_status(
+    _: AuthUser = Depends(require_roles("admin", "operator")),
+):
+    enabled = os.getenv("ASVRF_ALLOW_PHYSICAL_SANITIZATION", "").casefold() == "true"
+    agent_configured = is_agent_configured()
+    return {
+        "enabled": enabled and agent_configured,
+        "agent_configured": agent_configured,
+        "message": (
+            "Physical sanitization is available only for host-verified, supported devices."
+            if enabled and agent_configured
+            else "Physical sanitization is disabled or its authenticated HTTPS host agent is not configured."
+        ),
+    }
 
 
 @router.post("/scan", response_model=StorageDeviceScanResponse)
@@ -42,10 +65,28 @@ def scan_devices(
     force_mock = payload.use_mock if payload else False
     current_os = platform.system()
 
+    agent_configured = is_agent_configured()
     if force_mock:
         detected_list = get_mock_devices()
         platform_supported = False
         scan_msg = "Scan executed using mock hardware mode (explicitly requested)."
+    elif agent_configured:
+        try:
+            agent_result = scan_host_devices()
+        except SanitizerAgentError as error:
+            raise HTTPException(
+                status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+                detail=f"Host device scan failed: {error}",
+            ) from error
+        detected_list = agent_result.get("devices")
+        if not isinstance(detected_list, list):
+            raise HTTPException(
+                status_code=status.HTTP_502_BAD_GATEWAY,
+                detail="Host sanitizer agent returned an invalid device list.",
+            )
+        current_os = str(agent_result.get("platform") or "Unknown")
+        platform_supported = True
+        scan_msg = str(agent_result.get("message") or "Scanned devices through the host sanitizer agent.")
     else:
         detected_list, platform_supported, scan_msg = scan_system_devices()
 

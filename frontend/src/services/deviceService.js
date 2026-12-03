@@ -15,10 +15,16 @@ export async function getDeviceDetails(deviceId) {
   return response.data;
 }
 
+export async function getPhysicalSanitizationStatus() {
+  const response = await api.get('/devices/physical-sanitization/status');
+  return response.data;
+}
+
 const deviceService = {
   fetchDevices,
   scanDevices,
   getDeviceDetails,
+  getPhysicalSanitizationStatus,
 };
 
 export default deviceService;

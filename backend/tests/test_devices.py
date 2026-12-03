@@ -83,7 +83,8 @@ def test_device_helpers():
     assert dev_id1.startswith("DEV-")
 
     assert categorize_device_type("nvme", "disk", "Samsung SSD", "nvme0n1", 0) == "NVMe SSD"
-    assert categorize_device_type("usb", "disk", "USB Drive", "sdb", 1) == "USB flash drive"
+    assert categorize_device_type("usb", "disk", "USB HDD", "sdb", 1) == "HDD"
+    assert categorize_device_type("usb", "disk", "USB Drive", "sdb", 0) == "USB flash drive"
     assert categorize_device_type("sata", "disk", "HDD Drive", "sda", 1) == "HDD"
     assert categorize_device_type("sata", "disk", "SSD Drive", "sdc", 0) == "SATA SSD"
 
@@ -184,6 +185,18 @@ def test_get_all_devices_endpoint(client):
     devices = res.json()
     assert isinstance(devices, list)
     assert len(devices) >= 4
+
+
+def test_physical_sanitization_status_is_disabled_without_runtime_opt_in(client, monkeypatch):
+    monkeypatch.delenv("ASVRF_ALLOW_PHYSICAL_SANITIZATION", raising=False)
+    monkeypatch.delenv("ASVRF_SANITIZER_AGENT_URL", raising=False)
+    monkeypatch.delenv("ASVRF_SANITIZER_AGENT_TOKEN", raising=False)
+
+    response = client.get("/api/devices/physical-sanitization/status")
+
+    assert response.status_code == 200
+    assert response.json()["enabled"] is False
+    assert response.json()["agent_configured"] is False
 
 
 def test_get_single_device_endpoint(client):

@@ -5,7 +5,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Dict
 
-from services.physical_sanitization import run_windows_hdd_clear
+from services.sanitizer_agent_client import SanitizerAgentError, erase_host_device
 
 TEST_SANDBOX_DIR = Path(__file__).resolve().parent.parent / "test_media_sandbox"
 
@@ -28,7 +28,7 @@ def execute_sanitization_job(
 ) -> tuple[Dict[str, Any], bool, str | None]:
     """
     Executes an approved plan behind authorization and target-confirmation gates.
-    Physical mode is restricted to guarded Windows HDD Clear; it never claims read-back verification.
+    Physical mode requires an authenticated host agent and never claims read-back verification.
     Returns (job_record_dict, allowed_flag, block_reason).
     """
     job_id = f"JOB-{uuid.uuid4().hex[:10].upper()}"
@@ -157,7 +157,7 @@ def execute_sanitization_job(
             )
 
         if simulate_failure:
-            reason = "BLOCKED: Physical Clear cannot be combined with the simulation-only failure flag."
+            reason = "BLOCKED: Physical sanitization cannot be combined with the simulation-only failure flag."
             return (
                 {
                     "job_id": job_id,
@@ -182,17 +182,47 @@ def execute_sanitization_job(
                 reason,
             )
 
-        physical_result, physical_code, physical_reason = run_windows_hdd_clear(
-            device=device_dict,
-            policy=policy_decision,
-            operator=operator,
-            approver=approver.strip(),
-            confirmed_serial=confirmed_device_serial,
-            erase_confirmation=erase_confirmation,
-            acknowledge_data_loss=acknowledge_data_loss,
-        )
+        try:
+            agent_response = erase_host_device(
+                {
+                    "device_id": target_dev_id,
+                    "device_node": target_node,
+                    "serial_number": confirmed_device_serial or "",
+                    "recommended_action": policy_decision.get("recommended_action", ""),
+                    "recommended_method": method,
+                    "capability_compatible": not incompatible,
+                    "operator": operator,
+                    "approver": approver.strip(),
+                    "erase_confirmation": erase_confirmation or "",
+                    "acknowledge_data_loss": acknowledge_data_loss,
+                }
+            )
+        except SanitizerAgentError as error:
+            if error.code == "SANITIZER_AGENT_TIMEOUT":
+                physical_result = {
+                    "execution_status": "failed",
+                    "error_code": error.code,
+                    "command_preview": "HOST_AGENT_OPERATION_STATUS_UNKNOWN",
+                    "execution_log": (
+                        f"{error}. The operation may still be running on the host; do not reuse the target "
+                        "until its state is independently checked."
+                    ),
+                }
+                physical_code = None
+                physical_reason = None
+            else:
+                physical_result = None
+                physical_code = error.code
+                physical_reason = str(error)
+        else:
+            physical_result = agent_response.get("result")
+            physical_code = agent_response.get("error_code")
+            physical_reason = agent_response.get("reason")
+            if not agent_response.get("allowed") or not isinstance(physical_result, dict):
+                physical_result = None
+
         if physical_result is None:
-            reason = physical_reason or "BLOCKED: Physical Clear failed a safety check."
+            reason = physical_reason or "BLOCKED: Physical sanitization failed a safety check."
             return (
                 {
                     "job_id": job_id,
@@ -230,8 +260,8 @@ def execute_sanitization_job(
                 "confirmed_device_node": confirmed_device_node,
                 "execution_mode": execution_mode,
                 "command_preview": physical_result["command_preview"],
-                "tool_name": "Microsoft DiskPart",
-                "tool_version": "Windows inbox",
+                "tool_name": physical_result.get("tool_name", "ASVRF Host Sanitizer Agent"),
+                "tool_version": physical_result.get("tool_version", "1.0.0"),
                 "execution_status": physical_result["execution_status"],
                 "error_code": physical_result["error_code"],
                 "execution_log": physical_result["execution_log"],

@@ -387,7 +387,7 @@ def execute_sanitization(
             "SANITIZATION_BLOCKED" if not allowed
             else "SANITIZATION_DRY_RUN" if job.execution_mode == "dry_run"
             else "SANITIZATION_SIMULATED" if job.execution_mode == "simulated_adapter"
-            else "SANITIZATION_PHYSICAL_CLEAR" if job.execution_mode == "physical"
+            else "SANITIZATION_PHYSICAL" if job.execution_mode == "physical"
             else "SANITIZATION_TEST_ARTIFACT"
         ),
         target_type="SanitizationJob",
