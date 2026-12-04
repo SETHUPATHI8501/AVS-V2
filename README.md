@@ -61,6 +61,19 @@ Use a private server with Docker Engine and the Docker Compose plugin. Put a TLS
 
 The production frontend is a static Nginx image; it proxies `/api/` to the backend and rate-limits sign-in requests. The backend runs as a non-root user on a read-only filesystem. The PostgreSQL service is on a private internal network.
 
+## Deploy frontend to Vercel and API to Render
+
+The repository includes `frontend/vercel.json` for Vite single-page routing and a root `render.yaml` Blueprint for the FastAPI service. Connect the GitHub repository to both providers:
+
+1. In Vercel, create a project for this repository and set **Root Directory** to `frontend`. Keep the detected Vite build settings (`npm run build`, output directory `dist`).
+2. In Render, create a Blueprint from the repository and review the `asvrf-api` web service. Its health check is `/health`; it starts Uvicorn on Render's `$PORT`.
+3. Set the Render service's `DATABASE_URL` to the Neon pooled PostgreSQL connection string in Render's secret environment settings. Do not put database credentials in Vercel or any `VITE_` variable.
+4. After the first Vercel deployment, set `ASVRF_CORS_ORIGINS` in Render to the exact Vercel production origin, for example `https://your-project.vercel.app` (no path or trailing slash). Add any custom production domain explicitly. Redeploy the Render service after changing it.
+5. In Vercel's production environment variables, set `VITE_API_BASE_URL` to the Render API origin followed by `/api`, for example `https://asvrf-api.onrender.com/api`. Redeploy Vercel after setting it.
+6. Set a unique `ASVRF_BOOTSTRAP_ADMIN_PASSWORD` of at least 20 characters in Render's secret settings if the Neon database has no users yet. Existing migrated users keep their current passwords. Keep `ASVRF_ALLOW_PHYSICAL_SANITIZATION` set to `false` unless the separately secured host agent is installed and configured.
+
+The Render Blueprint marks `DATABASE_URL`, CORS origins, and the bootstrap password as dashboard-provided values; it does not put secrets in the repository. The frontend and API are separate origins, so the API only allows the production Vercel origin configured in Render. Free Render services may sleep when idle and take longer to answer the first request after inactivity. Keep physical sanitization disabled on Render: a cloud service is not the trusted, disk-owning host required for the local elevated host agent.
+
 ## Physical sanitization (advanced)
 
 Physical erasure is disabled by default. Do not enable it until the host agent is installed on the machine that owns the disks, a trusted TLS certificate is configured, and the host firewall restricts the agent port to the Compose backend. The backend container remains non-root and is never given raw host-disk access.

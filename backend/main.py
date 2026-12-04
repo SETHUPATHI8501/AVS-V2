@@ -1,7 +1,9 @@
 from contextlib import asynccontextmanager
+import os
 import time
 
 from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
 
 from database import Base, SessionLocal, engine, ensure_schema_columns
 from routers.auth import router as auth_router
@@ -33,6 +35,20 @@ async def lifespan(_: FastAPI):
 
 
 app = FastAPI(title="ASVRF Platform", version="1.0.0", lifespan=lifespan)
+cors_origins = [
+    origin.strip()
+    for origin in os.getenv(
+        "ASVRF_CORS_ORIGINS",
+        "http://localhost:5173,http://localhost:3000",
+    ).split(",")
+    if origin.strip()
+]
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=cors_origins,
+    allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+    allow_headers=["Authorization", "Content-Type", "Accept"],
+)
 
 app.include_router(auth_router, prefix="/api")
 app.include_router(verification_router, prefix="/api", tags=["verification"])
