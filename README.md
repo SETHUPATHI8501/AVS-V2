@@ -8,7 +8,7 @@ ASVRF is a self-hosted case-management and research application built with FastA
 - Provides built-in accounts with role-based API access and separate approver-password confirmation for sanitization runs.
 - Keeps access tokens in browser memory only. Sessions expire after 30 minutes; reloading the page requires signing in again.
 - Supports read-only Windows and Linux device inventory scans when the API runs on the device-owning host. A hosted Render API can only see its own host, not USB devices plugged into a user's PC.
-- Provides a browser-based SHA-256 scan for a user-selected USB folder. Files are read in streamed chunks in the browser; file names, hashes, and contents are not uploaded. Folder selection is manual and does not automatically detect USB insertion or expose hardware model/capacity.
+- Provides an optional read-only local USB scanner for Windows and Linux. It detects USB storage attached to the visitor's PC, streams SHA-256 results to that PC's browser, and never uploads file paths, hashes, or contents to the hosted API.
 - Provides dry-run and simulated modes by default. Real physical sanitization is opt-in and requires a separately installed, elevated host agent.
 - Generated demo evidence is a manifest, not a media acquisition. Simulation does not write to storage; verification remains unknown unless independent read-back evidence exists.
 - Experimental classifier and risk-scoring outputs are not validated forensic conclusions. Validate model artifacts and runtime versions before any research or operational use.
@@ -75,7 +75,25 @@ The repository includes `frontend/vercel.json` for Vite single-page routing and 
 
 The Render Blueprint marks `DATABASE_URL`, CORS origins, and the bootstrap password as dashboard-provided values; it does not put secrets in the repository. The frontend and API are separate origins, so the API only allows the production Vercel origin configured in Render. Free Render services may sleep when idle and take longer to answer the first request after inactivity. Keep physical sanitization disabled on Render: a cloud service is not the trusted, disk-owning host required for the local elevated host agent.
 
-The **Scan API Host Devices** action runs on Render in this deployment and does not enumerate storage attached to a visitor's computer. For local file hashing, use **Choose USB folder and hash** in the device page, select the USB root or a folder, and optionally download the manifest. Hashes and file paths exist only in the current browser session and the user-triggered local download; they are not sent to Render.
+The **Scan API Host Devices** action runs on Render in this deployment and does not enumerate storage attached to a visitor's computer. To detect and scan a USB drive on your own Windows or Linux computer, install and start the read-only local scanner there:
+
+**Windows (PowerShell):**
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\backend\local_scanner_agent\install_windows.ps1
+powershell -ExecutionPolicy Bypass -File .\backend\local_scanner_agent\start_windows.ps1
+```
+
+**Linux:**
+
+```bash
+bash backend/local_scanner_agent/install_linux.sh
+bash backend/local_scanner_agent/start_linux.sh
+```
+
+The scanner requires Python 3.10 or newer and runs as the current user, bound only to `127.0.0.1:8765`. Keep its terminal open; it displays an ephemeral pairing token each time it starts. In the HTTPS web app, paste that token into **Connect local scanner** and approve the browser's loopback/local-network permission. USB storage detection refreshes every five seconds. Select a mounted USB drive and click **Scan USB files** to hash it; scanning is read-only and can be canceled. The app displays up to 50 results and lets you download a local CSV manifest after completion.
+
+Run the scanner separately on every computer that needs USB detection. Only mounted, readable volumes are scanned. The scanner skips symbolic links/reparse points, nested filesystems, and files that change while being hashed; it does not erase, modify, or upload files. Hashes and paths remain in that browser session unless you explicitly download the manifest. Stop the local scanner with Ctrl+C. If your Vercel site uses a custom domain, set `ASVRF_LOCAL_SCANNER_ORIGINS` before starting the agent to a comma-separated list of exact trusted origins, including the production origin; do not use `*`.
 
 ## Physical sanitization (advanced)
 

@@ -2,7 +2,7 @@
 import deviceService from '../services/deviceService';
 import DeviceTable from './DeviceTable';
 import DeviceDetails from './DeviceDetails';
-import FileContentHashScan from './FileContentHashScan';
+import LocalUsbScanner from './LocalUsbScanner';
 
 const panelStyle = {
   background: 'var(--asvrf-surface)',
@@ -84,7 +84,7 @@ export default function StorageDevices() {
           </p>
           <h2 style={{ fontSize: '1.8rem', margin: '4px 0 0 0', color: 'var(--asvrf-ink)' }}>Connected Storage Devices</h2>
           <p style={{ color: 'var(--asvrf-muted)', fontSize: '0.85rem', margin: '8px 0 0', maxWidth: 700 }}>
-            Inventory scans run on the API host. The hosted API cannot detect USB devices plugged into your computer; use the browser scan below to select files from a USB drive.
+            Use the local scanner below to detect USB drives attached to this computer. The hosted API can only scan devices attached to its own host.
           </p>
         </div>
 
@@ -202,7 +202,7 @@ export default function StorageDevices() {
         <MetricCard label="Read-Only Targets" value={initialLoading ? '...' : readOnlyCount} subtext="Protected Write-Block" color="#c084fc" />
       </div>
 
-      <FileContentHashScan />
+      <LocalUsbScanner />
 
       {/* Device Table Component */}
       <DeviceTable devices={devices} onSelectDevice={setSelectedDevice} />
