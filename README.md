@@ -44,6 +44,15 @@ Use a private server with Docker Engine and the Docker Compose plugin. Put a TLS
    docker compose ps
    ```
 
+   By default, the backend uses the local Compose PostgreSQL service. To use the linked Neon database instead, keep `.env` for the local Compose and application settings, and let `.env.local` override `DATABASE_URL`:
+
+   ```powershell
+   docker compose --env-file .env --env-file .env.local up --build -d
+   docker compose ps
+   ```
+
+   The local `db` container still starts, but the backend connects to Neon. `DATABASE_URL` is passed only to the backend; do not expose it through a `VITE_` variable.
+
 3. Open `http://localhost:3000` from the server and sign in with the bootstrap username/password. Create named operator, approver, and auditor accounts under **Settings & Audit Logs**.
 
 4. After the first successful bootstrap, remove `ASVRF_BOOTSTRAP_ADMIN_PASSWORD` from `.env`. Existing accounts are kept in PostgreSQL; do not remove or recreate the database volume.
@@ -107,7 +116,13 @@ npm --prefix frontend run build
 npm --prefix frontend audit
 ```
 
-For local development, set `DATABASE_URL`, `ASVRF_BOOTSTRAP_ADMIN_USERNAME`, and a bootstrap password of at least 20 characters before starting FastAPI. The Vite development server proxies `/api` to `http://localhost:8000`; set `API_PROXY_TARGET` if the backend is elsewhere.
+For local development, set `DATABASE_URL`, `ASVRF_BOOTSTRAP_ADMIN_USERNAME`, and a bootstrap password of at least 20 characters before starting FastAPI. To load the Neon variables from `.env.local`, run this from `backend/`:
+
+```powershell
+py -m uvicorn main:app --reload --env-file ..\.env.local
+```
+
+The Vite development server proxies `/api` to `http://localhost:8000`; set `API_PROXY_TARGET` if the backend is elsewhere.
 
 ## API
 

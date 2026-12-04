@@ -3,6 +3,7 @@ __pycache__/
 *.pyo
 *.pyd
 .env
+.env.local
 .venv/
 venv/
 backend/.env
@@ -26,3 +27,5 @@ test_asvrf.db
 
 # Python test artifacts
 .pytest_cache/
+.neon
+node_modules/
