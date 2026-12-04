@@ -2,15 +2,9 @@ import os
 import sys
 
 import pytest
-from fastapi.testclient import TestClient
-from sqlalchemy import create_engine
-from sqlalchemy.orm import sessionmaker
-from sqlalchemy.pool import StaticPool
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from database import Base, get_db
-from main import app
 from models import AuthUser
 from services.auth import hash_password
 
@@ -18,22 +12,8 @@ TEST_PASSWORD = "test-password-with-enough-length"
 
 
 @pytest.fixture(scope="module")
-def client():
-    test_engine = create_engine(
-        "sqlite://",
-        connect_args={"check_same_thread": False},
-        poolclass=StaticPool,
-    )
-    testing_session = sessionmaker(autocommit=False, autoflush=False, bind=test_engine)
-    Base.metadata.create_all(bind=test_engine)
-
-    def override_get_db():
-        db = testing_session()
-        try:
-            yield db
-        finally:
-            db.close()
-
+def client(isolated_test_client):
+    test_client, testing_session = isolated_test_client
     with testing_session() as db:
         for username, role in (
             ("test-admin", "admin"),
@@ -51,17 +31,7 @@ def client():
             )
         db.commit()
 
-    previous_override = app.dependency_overrides.get(get_db)
-    app.dependency_overrides[get_db] = override_get_db
-    try:
-        yield TestClient(app)
-    finally:
-        if previous_override is None:
-            app.dependency_overrides.pop(get_db, None)
-        else:
-            app.dependency_overrides[get_db] = previous_override
-        Base.metadata.drop_all(bind=test_engine)
-        test_engine.dispose()
+    return test_client
 
 
 def authenticated_headers(client, username):

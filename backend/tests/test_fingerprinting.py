@@ -1,15 +1,9 @@
 import os
 import sys
 import pytest
-from fastapi.testclient import TestClient
-from sqlalchemy import create_engine
-from sqlalchemy.orm import sessionmaker
-from sqlalchemy.pool import StaticPool
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from database import Base, get_db
-from main import app
 from models import AuthUser, StorageDevice
 from services.auth import hash_password
 from services.fingerprint_service import (
@@ -19,25 +13,8 @@ from services.fingerprint_service import (
 )
 
 @pytest.fixture(scope="module")
-def client():
-    test_engine = create_engine(
-        "sqlite://",
-        connect_args={"check_same_thread": False},
-        poolclass=StaticPool,
-    )
-    testing_session = sessionmaker(autocommit=False, autoflush=False, bind=test_engine)
-
-    def override_get_db():
-        db = testing_session()
-        try:
-            yield db
-        finally:
-            db.close()
-
-    previous_override = app.dependency_overrides.get(get_db)
-    app.dependency_overrides[get_db] = override_get_db
-    Base.metadata.create_all(bind=test_engine)
-
+def client(isolated_test_client):
+    test_client, testing_session = isolated_test_client
     with testing_session() as db:
         db.add(
             AuthUser(
@@ -93,23 +70,13 @@ def client():
         ])
         db.commit()
 
-    test_client = TestClient(app)
-    try:
-        login = test_client.post(
-            "/api/auth/login",
-            json={"username": "test-admin", "password": "test-password-with-enough-length"},
-        )
-        assert login.status_code == 200
-        test_client.headers.update({"Authorization": f"Bearer {login.json()['access_token']}"})
-        yield test_client
-    finally:
-        test_client.close()
-        if previous_override is None:
-            app.dependency_overrides.pop(get_db, None)
-        else:
-            app.dependency_overrides[get_db] = previous_override
-        Base.metadata.drop_all(bind=test_engine)
-        test_engine.dispose()
+    login = test_client.post(
+        "/api/auth/login",
+        json={"username": "test-admin", "password": "test-password-with-enough-length"},
+    )
+    assert login.status_code == 200
+    test_client.headers.update({"Authorization": f"Bearer {login.json()['access_token']}"})
+    return test_client
 
 
 def test_capacity_parser():
