@@ -2,6 +2,7 @@
 import deviceService from '../services/deviceService';
 import DeviceTable from './DeviceTable';
 import DeviceDetails from './DeviceDetails';
+import FileContentHashScan from './FileContentHashScan';
 
 const panelStyle = {
   background: 'var(--asvrf-surface)',
@@ -82,6 +83,9 @@ export default function StorageDevices() {
             Module 1: Hardware Identification
           </p>
           <h2 style={{ fontSize: '1.8rem', margin: '4px 0 0 0', color: 'var(--asvrf-ink)' }}>Connected Storage Devices</h2>
+          <p style={{ color: 'var(--asvrf-muted)', fontSize: '0.85rem', margin: '8px 0 0', maxWidth: 700 }}>
+            Inventory scans run on the API host. The hosted API cannot detect USB devices plugged into your computer; use the browser scan below to select files from a USB drive.
+          </p>
         </div>
 
         <div style={{ display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap' }}>
@@ -132,10 +136,10 @@ export default function StorageDevices() {
           >
             {loading ? (
               <>
-                <span className="spinner" style={{ animation: 'spin 1s linear infinite' }} /> Scanning Devices...
+                <span className="spinner" style={{ animation: 'spin 1s linear infinite' }} /> Scanning API Host...
               </>
             ) : (
-              <>Scan Connected Devices</>
+              <>Scan API Host Devices</>
             )}
           </button>
         </div>
@@ -197,6 +201,8 @@ export default function StorageDevices() {
         <MetricCard label="Healthy Status" value={initialLoading ? '...' : healthyCount} subtext="Reported device health" color="#34d399" />
         <MetricCard label="Read-Only Targets" value={initialLoading ? '...' : readOnlyCount} subtext="Protected Write-Block" color="#c084fc" />
       </div>
+
+      <FileContentHashScan />
 
       {/* Device Table Component */}
       <DeviceTable devices={devices} onSelectDevice={setSelectedDevice} />

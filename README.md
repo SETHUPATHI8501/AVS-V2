@@ -7,7 +7,8 @@ ASVRF is a self-hosted case-management and research application built with FastA
 - Records device inventory, case workflows, policy decisions, verification, evidence manifests, risk assessments, certificates, and audit events.
 - Provides built-in accounts with role-based API access and separate approver-password confirmation for sanitization runs.
 - Keeps access tokens in browser memory only. Sessions expire after 30 minutes; reloading the page requires signing in again.
-- Supports live Windows and Linux device inventory scans. A scan reads inventory metadata; it does not inspect media contents.
+- Supports read-only Windows and Linux device inventory scans when the API runs on the device-owning host. A hosted Render API can only see its own host, not USB devices plugged into a user's PC.
+- Provides a browser-based SHA-256 scan for a user-selected USB folder. Files are read in streamed chunks in the browser; file names, hashes, and contents are not uploaded. Folder selection is manual and does not automatically detect USB insertion or expose hardware model/capacity.
 - Provides dry-run and simulated modes by default. Real physical sanitization is opt-in and requires a separately installed, elevated host agent.
 - Generated demo evidence is a manifest, not a media acquisition. Simulation does not write to storage; verification remains unknown unless independent read-back evidence exists.
 - Experimental classifier and risk-scoring outputs are not validated forensic conclusions. Validate model artifacts and runtime versions before any research or operational use.
@@ -73,6 +74,8 @@ The repository includes `frontend/vercel.json` for Vite single-page routing and 
 6. Set a unique `ASVRF_BOOTSTRAP_ADMIN_PASSWORD` of at least 20 characters in Render's secret settings if the Neon database has no users yet. Existing migrated users keep their current passwords. Keep `ASVRF_ALLOW_PHYSICAL_SANITIZATION` set to `false` unless the separately secured host agent is installed and configured.
 
 The Render Blueprint marks `DATABASE_URL`, CORS origins, and the bootstrap password as dashboard-provided values; it does not put secrets in the repository. The frontend and API are separate origins, so the API only allows the production Vercel origin configured in Render. Free Render services may sleep when idle and take longer to answer the first request after inactivity. Keep physical sanitization disabled on Render: a cloud service is not the trusted, disk-owning host required for the local elevated host agent.
+
+The **Scan API Host Devices** action runs on Render in this deployment and does not enumerate storage attached to a visitor's computer. For local file hashing, use **Choose USB folder and hash** in the device page, select the USB root or a folder, and optionally download the manifest. Hashes and file paths exist only in the current browser session and the user-triggered local download; they are not sent to Render.
 
 ## Physical sanitization (advanced)
 
