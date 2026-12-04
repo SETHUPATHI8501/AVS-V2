@@ -19,6 +19,10 @@ backend/test_asvrf_fp.db
 asvrf.db
 test_asvrf.db
 *.db-journal
+*.db
+*.sqlite
+*.sqlite3
+*.spv
 
 # Python test artifacts
 .pytest_cache/
