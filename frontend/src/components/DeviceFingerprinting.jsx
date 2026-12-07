@@ -176,7 +176,7 @@ export default function DeviceFingerprinting() {
             <span>Target Node: <strong style={{ color: '#38bdf8' }}>{selectedDevice.name}</strong></span>
             <span>Interface: <strong style={{ color: 'var(--asvrf-ink)' }}>{selectedDevice.interface}</strong></span>
             <span>Filesystem: <strong style={{ color: 'var(--asvrf-ink)' }}>{selectedDevice.filesystem}</strong></span>
-            <span>Read-Only: <strong style={{ color: 'var(--asvrf-ink)' }}>{selectedDevice.read_only ? 'Yes' : 'No'}</strong></span>
+            <span>Drive write-protected (OS-reported): <strong style={{ color: 'var(--asvrf-ink)' }}>{selectedDevice.read_only ? 'Yes' : 'No'}</strong></span>
             <span>Scan source: <strong style={{ color: 'var(--asvrf-ink)' }}>{selectedDevice.discovery_source}</strong></span>
             <span>Last scan: <strong style={{ color: 'var(--asvrf-ink)' }}>{selectedDevice.scanned_at || 'Unavailable'}</strong></span>
           </div>

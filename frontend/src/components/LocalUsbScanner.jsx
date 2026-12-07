@@ -57,6 +57,9 @@ export default function LocalUsbScanner({ onRegistered }) {
   const [pairedToken, setPairedToken] = useState('');
   const [connected, setConnected] = useState(false);
   const [connecting, setConnecting] = useState(false);
+  const [autoScanEnabled, setAutoScanEnabled] = useState(false);
+  const [automaticScan, setAutomaticScan] = useState(false);
+  const [autoScanQueue, setAutoScanQueue] = useState([]);
   const [devices, setDevices] = useState([]);
   const [refreshing, setRefreshing] = useState(false);
   const [error, setError] = useState('');
@@ -74,7 +77,12 @@ export default function LocalUsbScanner({ onRegistered }) {
   const [registrationNotice, setRegistrationNotice] = useState('');
   const scanControllerRef = useRef(null);
   const scanResultsRef = useRef([]);
+  const autoScanSummariesRef = useRef([]);
+  const autoScanWarningCountRef = useRef(0);
   const pollInFlightRef = useRef(false);
+  const autoScanAttemptedRef = useRef(new Set());
+  const autoScanRunningRef = useRef(false);
+  const hashScanHandlerRef = useRef(null);
 
   useEffect(() => {
     if (!navigator.permissions?.query) return undefined;
@@ -186,6 +194,8 @@ export default function LocalUsbScanner({ onRegistered }) {
     setScanResults([]);
     setScanResultCount(0);
     scanResultsRef.current = [];
+    setAutoScanQueue([]);
+    autoScanAttemptedRef.current.clear();
     setError('');
     setScanError('');
   };
@@ -249,18 +259,23 @@ export default function LocalUsbScanner({ onRegistered }) {
     }
   };
 
-  const handleHashScan = async (device) => {
+  const handleHashScan = async (device, isAutomatic = false) => {
     if (!pairedToken || activeScanDevice) return;
 
     const controller = new AbortController();
     scanControllerRef.current = controller;
-    scanResultsRef.current = [];
+    if (!isAutomatic) {
+      scanResultsRef.current = [];
+      autoScanSummariesRef.current = [];
+      autoScanWarningCountRef.current = 0;
+      setScanResults([]);
+      setScanResultCount(0);
+      setScanSummary(null);
+      setScanWarningCount(0);
+    }
     setActiveScanDevice(device);
+    setAutomaticScan(isAutomatic);
     setScanProgress({ files_hashed: 0, bytes_hashed: 0, current_file: '' });
-    setScanSummary(null);
-    setScanWarningCount(0);
-    setScanResults([]);
-    setScanResultCount(0);
     setScanError('');
 
     let reader;
@@ -277,13 +292,16 @@ export default function LocalUsbScanner({ onRegistered }) {
       const decoder = new TextDecoder();
       let buffer = '';
       let completed = false;
-      let warningCount = 0;
+      let warningCount = isAutomatic ? autoScanWarningCountRef.current : 0;
 
       const handleEvent = (line) => {
         if (!line.trim()) return;
         const message = JSON.parse(line);
         if (message.type === 'file') {
-          scanResultsRef.current.push(message);
+          scanResultsRef.current.push({
+            ...message,
+            device_label: isAutomatic ? device.model || device.name : '',
+          });
           const resultCount = scanResultsRef.current.length;
           if (resultCount % 25 === 0) {
             setScanResultCount(resultCount);
@@ -302,10 +320,24 @@ export default function LocalUsbScanner({ onRegistered }) {
           });
         } else if (message.type === 'warning') {
           warningCount += 1;
+          if (isAutomatic) autoScanWarningCountRef.current = warningCount;
           setScanWarningCount(warningCount);
         } else if (message.type === 'complete') {
           completed = true;
-          setScanSummary(message.summary);
+          let summary = message.summary;
+          if (isAutomatic) {
+            autoScanSummariesRef.current.push(message.summary);
+            summary = autoScanSummariesRef.current.reduce(
+              (total, item) => ({
+                files_hashed: total.files_hashed + item.files_hashed,
+                bytes_hashed: total.bytes_hashed + item.bytes_hashed,
+                skipped_entries: total.skipped_entries + item.skipped_entries,
+                cancelled: total.cancelled || item.cancelled,
+              }),
+              { files_hashed: 0, bytes_hashed: 0, skipped_entries: 0, cancelled: false },
+            );
+          }
+          setScanSummary(summary);
           setScanResultCount(scanResultsRef.current.length);
           setScanResults(scanResultsRef.current.slice(0, VISIBLE_RESULT_LIMIT));
           setScanProgress({
@@ -343,15 +375,85 @@ export default function LocalUsbScanner({ onRegistered }) {
       reader?.releaseLock();
       scanControllerRef.current = null;
       setActiveScanDevice(null);
+      setAutomaticScan(false);
+      if (isAutomatic) autoScanRunningRef.current = false;
     }
   };
 
-  const cancelHashScan = () => scanControllerRef.current?.abort();
+  hashScanHandlerRef.current = handleHashScan;
+
+  useEffect(() => {
+    if (!connected || !autoScanEnabled) {
+      if (!connected) autoScanAttemptedRef.current.clear();
+      setAutoScanQueue([]);
+      return;
+    }
+
+    const mountedIds = new Set(
+      devices.filter((device) => device.mount_points?.length).map((device) => device.device_id),
+    );
+    for (const attemptedId of autoScanAttemptedRef.current) {
+      if (!mountedIds.has(attemptedId)) autoScanAttemptedRef.current.delete(attemptedId);
+    }
+
+    setAutoScanQueue((current) => {
+      const currentQueue = current.filter((deviceId) => mountedIds.has(deviceId));
+      const queuedIds = new Set(currentQueue);
+      const newlyDetectedIds = devices
+        .filter((device) => device.mount_points?.length)
+        .map((device) => device.device_id)
+        .filter((deviceId) => !autoScanAttemptedRef.current.has(deviceId) && !queuedIds.has(deviceId));
+
+      newlyDetectedIds.forEach((deviceId) => autoScanAttemptedRef.current.add(deviceId));
+      return [...currentQueue, ...newlyDetectedIds];
+    });
+  }, [autoScanEnabled, connected, devices]);
+
+  useEffect(() => {
+    if (!autoScanEnabled || !connected || !pairedToken || activeScanDevice || autoScanRunningRef.current) return;
+    if (!autoScanQueue.length) return;
+
+    const [nextDeviceId, ...remainingQueue] = autoScanQueue;
+    const device = devices.find((item) => item.device_id === nextDeviceId);
+    setAutoScanQueue(remainingQueue);
+    if (!device) return;
+
+    autoScanRunningRef.current = true;
+    hashScanHandlerRef.current?.(device, true);
+  }, [activeScanDevice, autoScanEnabled, autoScanQueue, connected, devices, pairedToken]);
+
+  const handleAutoScanToggle = (event) => {
+    const enabled = event.target.checked;
+    setAutoScanEnabled(enabled);
+    if (enabled) {
+      scanResultsRef.current = [];
+      autoScanSummariesRef.current = [];
+      autoScanWarningCountRef.current = 0;
+      setScanResults([]);
+      setScanResultCount(0);
+      setScanSummary(null);
+      setScanWarningCount(0);
+      setScanError('');
+    }
+    if (!enabled) {
+      setAutoScanQueue([]);
+      autoScanAttemptedRef.current.clear();
+      if (automaticScan && activeScanDevice) {
+        autoScanAttemptedRef.current.add(activeScanDevice.device_id);
+      }
+    }
+  };
+
+  const cancelHashScan = () => {
+    if (automaticScan) setAutoScanQueue([]);
+    scanControllerRef.current?.abort();
+  };
 
   const downloadManifest = () => {
     const rows = [
-      ['relative_path', 'size_bytes', 'last_modified', 'sha256'],
+      ['device', 'relative_path', 'size_bytes', 'last_modified', 'sha256'],
       ...scanResultsRef.current.map((result) => [
+        result.device_label,
         result.path,
         result.size_bytes,
         result.last_modified ? new Date(result.last_modified * 1000).toISOString() : '',
@@ -375,7 +477,7 @@ export default function LocalUsbScanner({ onRegistered }) {
         </p>
         <h3 style={{ color: 'var(--asvrf-ink)', margin: '5px 0 8px' }}>Detect and scan a connected USB drive</h3>
         <p style={{ color: 'var(--asvrf-muted)', fontSize: '0.9rem', lineHeight: 1.5, margin: 0 }}>
-          Install and run the local scanner on this PC, then connect it here. USB detection refreshes every 5 seconds. Register a device to make its limited inventory metadata available to Case Workflow and Forensic Fingerprinting. File hashing starts only when you choose a drive and click Scan; it reads files without modifying them.
+          Install and run the local scanner on this PC, then connect it here. USB detection refreshes every 5 seconds. Register a device to make its limited inventory metadata available to Case Workflow and Forensic Fingerprinting. Scanning always opens files read-only; the drive&apos;s write-protection status does not change this.
         </p>
       </div>
 
@@ -440,6 +542,22 @@ export default function LocalUsbScanner({ onRegistered }) {
         </div>
       )}
 
+      <label style={{ display: 'flex', alignItems: 'flex-start', gap: 9, color: 'var(--asvrf-ink)', fontSize: '0.88rem' }}>
+        <input
+          type="checkbox"
+          checked={autoScanEnabled}
+          disabled={Boolean(activeScanDevice && !automaticScan)}
+          onChange={handleAutoScanToggle}
+          style={{ marginTop: 3, accentColor: '#0284c7' }}
+        />
+        <span>
+          <strong>Automatically scan newly detected USB drives (opt-in)</strong>
+          <span style={{ display: 'block', color: 'var(--asvrf-muted)', marginTop: 3 }}>
+            Off by default. When enabled on this page, hashes every file on mounted USB drives, including drives already connected. Large drives may take a long time. Reads are local and read-only; you can cancel.
+          </span>
+        </span>
+      </label>
+
       {error && <div role="alert" style={errorStyle}>{error}</div>}
       {registrationError && <div role="alert" style={errorStyle}>{registrationError}</div>}
       {registrationNotice && <div role="status" style={noticeStyle}>{registrationNotice}</div>}
@@ -462,6 +580,9 @@ export default function LocalUsbScanner({ onRegistered }) {
                   </div>
                   <div style={{ color: 'var(--asvrf-muted)', fontSize: '0.82rem', marginTop: 3 }}>
                     Mounted at: {device.mount_points?.length ? device.mount_points.join(', ') : 'Not mounted'}
+                  </div>
+                  <div style={{ color: 'var(--asvrf-muted)', fontSize: '0.82rem', marginTop: 3 }}>
+                    Drive write-protected (OS-reported): {device.read_only ? 'Yes' : 'No'} · Scanner writes: Never
                   </div>
                 </div>
                 <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 8, flexWrap: 'wrap' }}>
@@ -494,7 +615,7 @@ export default function LocalUsbScanner({ onRegistered }) {
 
       {activeScanDevice && (
         <div aria-live="polite" style={{ color: 'var(--asvrf-muted)', fontSize: '0.85rem' }}>
-          Scanning {activeScanDevice.model || activeScanDevice.name}: {scanProgress?.files_hashed || 0} files · {formatBytes(scanProgress?.bytes_hashed || 0)} read
+          {automaticScan ? 'Automatically scanning' : 'Scanning'} {activeScanDevice.model || activeScanDevice.name}: {scanProgress?.files_hashed || 0} files · {formatBytes(scanProgress?.bytes_hashed || 0)} read
           {scanProgress?.current_file ? ` · ${scanProgress.current_file}` : ''}
           <button type="button" onClick={cancelHashScan} style={{ ...smallButtonStyle, marginLeft: 10 }}>Cancel scan</button>
         </div>
@@ -502,9 +623,12 @@ export default function LocalUsbScanner({ onRegistered }) {
 
       {scanError && <div role="alert" style={errorStyle}>{scanError}</div>}
 
-      {scanSummary && (
+      {scanSummary && !activeScanDevice && (
         <div role="status" style={noticeStyle}>
-          Scan finished: {scanSummary.files_hashed} file(s), {formatBytes(scanSummary.bytes_hashed)} hashed, {scanSummary.skipped_entries} unreadable or skipped item(s).
+          {autoScanSummariesRef.current.length > 0
+            ? `Automatic scan totals (${autoScanSummariesRef.current.length} drive(s)): `
+            : 'Scan finished: '}
+          {scanSummary.files_hashed} file(s), {formatBytes(scanSummary.bytes_hashed)} hashed, {scanSummary.skipped_entries} unreadable or skipped item(s).
           {scanSummary.cancelled ? ' Scan was canceled.' : ''}
           {' '}Hashes and file paths stay in this browser; nothing was uploaded.
           {scanWarningCount > 0 ? ` ${scanWarningCount} file-change warning(s) occurred.` : ''}
@@ -527,7 +651,7 @@ export default function LocalUsbScanner({ onRegistered }) {
             <table style={{ width: '100%', borderCollapse: 'collapse', color: 'var(--asvrf-ink)', fontSize: '0.82rem' }}>
               <thead>
                 <tr style={{ textAlign: 'left', background: 'var(--asvrf-surface)', position: 'sticky', top: 0 }}>
-                  <th style={{ padding: 10 }}>Relative path (local only)</th>
+                  <th style={{ padding: 10 }}>Drive / relative path (local only)</th>
                   <th style={{ padding: 10 }}>Size</th>
                   <th style={{ padding: 10 }}>SHA-256 (local only)</th>
                 </tr>
@@ -535,7 +659,9 @@ export default function LocalUsbScanner({ onRegistered }) {
               <tbody>
                 {scanResults.map((result, index) => (
                   <tr key={`${result.path}-${index}`} style={{ borderTop: '1px solid var(--asvrf-line)' }}>
-                    <td style={{ padding: 10, overflowWrap: 'anywhere' }}>{result.path}</td>
+                    <td style={{ padding: 10, overflowWrap: 'anywhere' }}>
+                      {result.device_label ? `${result.device_label}: ` : ''}{result.path}
+                    </td>
                     <td style={{ padding: 10, whiteSpace: 'nowrap' }}>{formatBytes(result.size_bytes)}</td>
                     <td style={{ padding: 10, fontFamily: 'monospace', overflowWrap: 'anywhere' }}>{result.sha256}</td>
                   </tr>
