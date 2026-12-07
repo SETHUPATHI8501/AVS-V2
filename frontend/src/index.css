@@ -2105,10 +2105,30 @@ td {
   font-weight: 700;
 }
 
-.workflow-click-transparent:active {
-  color: var(--asvrf-ink);
+.workflow-click-transparent {
   background: transparent;
   border-color: var(--asvrf-line);
+}
+
+.workflow-click-transparent.button-primary {
+  color: var(--asvrf-cyan);
+}
+
+.workflow-click-transparent.button-secondary {
+  color: var(--asvrf-ink);
+}
+
+.workflow-click-transparent:hover:not(:disabled) {
+  background: rgba(56, 189, 248, 0.08);
+  border-color: var(--asvrf-cyan);
+}
+
+.workflow-click-transparent:focus-visible {
+  outline: 2px solid var(--asvrf-cyan);
+  outline-offset: 2px;
+}
+
+.workflow-click-transparent:active {
   transform: none;
 }
 

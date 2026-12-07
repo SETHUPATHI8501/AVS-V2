@@ -1034,7 +1034,7 @@ export default function CaseWorkflow({ role, actor }) {
               )}
               <button
                 type="button"
-                className="button button-secondary workflow-action-button"
+                className="button button-secondary workflow-action-button workflow-click-transparent"
                 onClick={handleRunFullDemo}
                 disabled={
                   loading ||
