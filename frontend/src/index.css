@@ -2105,9 +2105,9 @@ td {
   font-weight: 700;
 }
 
-.workflow-click-transparent {
-  background: transparent;
-  border-color: var(--asvrf-line);
+.button.workflow-click-transparent {
+  background-color: transparent;
+  border-color: var(--asvrf-cyan);
 }
 
 .workflow-click-transparent.button-primary {
