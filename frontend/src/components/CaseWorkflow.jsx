@@ -267,7 +267,10 @@ export default function CaseWorkflow({ role, actor }) {
       const scannedDevices = Array.isArray(result.devices) ? result.devices : [];
       const scannedIds = new Set(scannedDevices.map((item) => item.device_id));
       setDevices((current) => [
-        ...current.filter((item) => item.discovery_source === 'mock' && !scannedIds.has(item.device_id)),
+        ...current.filter(
+          (item) => ['mock', 'client_local_agent'].includes(item.discovery_source)
+            && !scannedIds.has(item.device_id),
+        ),
         ...scannedDevices,
       ]);
       setNotice(result.message || `Detected ${result.count || 0} connected storage device(s).`);
@@ -785,6 +788,7 @@ export default function CaseWorkflow({ role, actor }) {
       form.execution_mode !== 'physical' ||
       (
         physicalStatus.enabled &&
+        device?.discovery_source !== 'client_local_agent' &&
         Boolean(device?.serial_number) &&
         String(device.serial_number).toLowerCase() !== 'unknown' &&
         form.confirmed_device_serial.trim() === String(device?.serial_number || '') &&
@@ -944,7 +948,7 @@ export default function CaseWorkflow({ role, actor }) {
                   { value: '', label: 'Select a scanned device' },
                   ...devices.map((item) => ({
                     value: item.device_id,
-                    label: `${item.device_id} · ${item.model || item.name} · ${item.capacity || 'Capacity unknown'} · ${item.discovery_source === 'mock' ? 'Mock' : item.discovery_source === 'windows_powershell' ? 'Live Windows' : item.discovery_source === 'lsblk' ? 'Live Linux' : 'Unknown source'}`,
+                    label: `${item.device_id} · ${item.model || item.name} · ${item.capacity || 'Capacity unknown'} · ${item.discovery_source === 'mock' ? 'Mock' : item.discovery_source === 'windows_powershell' ? 'Live Windows' : item.discovery_source === 'lsblk' ? 'Live Linux' : item.discovery_source === 'client_local_agent' ? 'Client-reported USB' : 'Unknown source'}`,
                   })),
                 ]}
               />
@@ -1127,8 +1131,10 @@ export default function CaseWorkflow({ role, actor }) {
                   { value: 'simulated_adapter', label: 'Simulated adapter (no disk writes)' },
                   {
                     value: 'physical',
-                    label: physicalStatus.enabled ? 'Physical erasure (irreversible)' : 'Physical erasure (host agent unavailable)',
-                    disabled: !physicalStatus.enabled,
+                    label: device?.discovery_source === 'client_local_agent'
+                      ? 'Physical erasure (client-reported device unsupported)'
+                      : physicalStatus.enabled ? 'Physical erasure (irreversible)' : 'Physical erasure (host agent unavailable)',
+                    disabled: !physicalStatus.enabled || device?.discovery_source === 'client_local_agent',
                   },
                 ]}
               />

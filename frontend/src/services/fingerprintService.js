@@ -15,7 +15,7 @@ function sortKeys(value) {
 }
 
 async function createLocalMetadataProfile(device) {
-  if (!device || !['windows_powershell', 'lsblk'].includes(device.discovery_source)) {
+  if (!device || !['windows_powershell', 'lsblk', 'client_local_agent'].includes(device.discovery_source)) {
     throw new Error('A live scanned device is required to create a local metadata profile.');
   }
   if (!device.scanned_at) {
@@ -63,10 +63,10 @@ async function createLocalMetadataProfile(device) {
     profile_origin: 'browser',
     attributes,
     limitations: [
-      'This digest was generated locally in the browser from the live scan; it is not server-signed.',
+      `This digest was generated locally in the browser from ${device.discovery_source === 'client_local_agent' ? 'client-reported' : 'live-scanned'} inventory; it is not server-signed.`,
       'The digest covers normalized inventory metadata only; it is not a hash of storage-media contents.',
       'Operating-system metadata can be incomplete or altered and does not prove device authenticity.',
-      `Values reflect the last live scan at ${device.scanned_at}.`,
+      `Values reflect the last ${device.discovery_source === 'client_local_agent' ? 'client-local registration' : 'live scan'} at ${device.scanned_at}.`,
     ],
   };
 }

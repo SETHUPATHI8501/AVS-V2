@@ -1,5 +1,6 @@
 import os
 import sys
+from uuid import uuid4
 import pytest
 
 # Ensure backend root is on sys.path
@@ -153,6 +154,66 @@ def test_get_all_devices_endpoint(client):
     devices = res.json()
     assert isinstance(devices, list)
     assert len(devices) >= 4
+
+
+def test_local_usb_registration_makes_device_available_to_workflow(client):
+    registration_payload = {
+        "client_instance_id": str(uuid4()),
+        "local_device_id": "DEV-1234ABCD",
+        "model": "Test USB Drive",
+        "manufacturer": "Test Vendor",
+        "device_type": "USB flash drive",
+        "capacity": "32.0 GB",
+        "interface": "USB",
+        "filesystem": "exFAT",
+        "read_only": False,
+    }
+    registration = client.post(
+        "/api/devices/register-local",
+        json=registration_payload,
+    )
+
+    assert registration.status_code == 200
+    device = registration.json()
+    assert device["device_id"].startswith("LOCAL-")
+    assert device["discovery_source"] == "client_local_agent"
+    assert device["status"] == "client_reported"
+    assert device["serial_number"] == "Unknown"
+    assert "Client-local" in device["mount_point"]
+    assert device["name"] == "Client-reported USB storage device"
+    assert '"supports_overwrite": false' in device["capabilities_json"]
+    assert '"write_blocked": false' in device["capabilities_json"]
+
+    updated = client.post("/api/devices/register-local", json=registration_payload)
+    assert updated.status_code == 200
+    assert updated.json()["device_id"] == device["device_id"]
+
+    listed = client.get("/api/devices")
+    assert any(item["device_id"] == device["device_id"] for item in listed.json())
+
+    created_case = client.post(
+        "/api/cases",
+        json={
+            "title": "Registered local USB workflow case",
+            "device_id": device["device_id"],
+        },
+    )
+    assert created_case.status_code == 200
+    assert created_case.json()["device_id"] == device["device_id"]
+
+
+def test_local_registration_rejects_non_usb_device(client):
+    response = client.post(
+        "/api/devices/register-local",
+        json={
+            "client_instance_id": str(uuid4()),
+            "local_device_id": "DEV-1234ABCD",
+            "interface": "SATA",
+            "device_type": "HDD",
+        },
+    )
+
+    assert response.status_code == 422
 
 
 def test_physical_sanitization_status_is_disabled_without_runtime_opt_in(client, monkeypatch):

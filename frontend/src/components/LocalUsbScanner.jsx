@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import deviceService from '../services/deviceService';
 
 const LOCAL_SCANNER_ORIGIN = 'http://127.0.0.1:8765';
 const POLL_INTERVAL_MS = 5000;
@@ -51,7 +52,7 @@ async function responseError(response) {
   return new Error(body.detail || `The local scanner returned HTTP ${response.status}.`);
 }
 
-export default function LocalUsbScanner() {
+export default function LocalUsbScanner({ onRegistered }) {
   const [pairingToken, setPairingToken] = useState('');
   const [pairedToken, setPairedToken] = useState('');
   const [connected, setConnected] = useState(false);
@@ -67,6 +68,10 @@ export default function LocalUsbScanner() {
   const [scanResults, setScanResults] = useState([]);
   const [scanResultCount, setScanResultCount] = useState(0);
   const [scanError, setScanError] = useState('');
+  const [registeredDevices, setRegisteredDevices] = useState({});
+  const [registeringDeviceId, setRegisteringDeviceId] = useState('');
+  const [registrationError, setRegistrationError] = useState('');
+  const [registrationNotice, setRegistrationNotice] = useState('');
   const scanControllerRef = useRef(null);
   const scanResultsRef = useRef([]);
   const pollInFlightRef = useRef(false);
@@ -201,6 +206,49 @@ export default function LocalUsbScanner() {
     }
   };
 
+  const registerDevice = async (device) => {
+    if (registeringDeviceId) return;
+    setRegisteringDeviceId(device.device_id);
+    setRegistrationError('');
+    setRegistrationNotice('');
+    try {
+      const storageKey = 'asvrf.localScanner.clientInstanceId';
+      let clientInstanceId = window.localStorage.getItem(storageKey);
+      if (!clientInstanceId) {
+        clientInstanceId = window.crypto.randomUUID();
+        window.localStorage.setItem(storageKey, clientInstanceId);
+      }
+
+      const registered = await deviceService.registerLocalDevice({
+        client_instance_id: clientInstanceId,
+        local_device_id: device.device_id,
+        model: device.model || 'Unknown',
+        manufacturer: device.manufacturer || 'Unknown',
+        device_type: device.device_type || 'unknown',
+        capacity: device.capacity || 'Unknown',
+        interface: device.interface || 'USB',
+        filesystem: device.filesystem || 'unknown',
+        read_only: Boolean(device.read_only),
+      });
+      setRegisteredDevices((current) => ({
+        ...current,
+        [device.device_id]: registered.device_id,
+      }));
+      setRegistrationNotice(
+        `${device.model || device.name} is available in Case Workflow and Forensic Fingerprinting as ${registered.device_id}. Only device metadata was shared; no serial number, local mount path, file names, contents, or hashes were sent.`,
+      );
+      if (onRegistered) await onRegistered();
+    } catch (registerError) {
+      setRegistrationError(
+        registerError?.response?.data?.detail
+          || registerError?.message
+          || 'Could not register this USB device for other product phases.',
+      );
+    } finally {
+      setRegisteringDeviceId('');
+    }
+  };
+
   const handleHashScan = async (device) => {
     if (!pairedToken || activeScanDevice) return;
 
@@ -327,7 +375,7 @@ export default function LocalUsbScanner() {
         </p>
         <h3 style={{ color: 'var(--asvrf-ink)', margin: '5px 0 8px' }}>Detect and scan a connected USB drive</h3>
         <p style={{ color: 'var(--asvrf-muted)', fontSize: '0.9rem', lineHeight: 1.5, margin: 0 }}>
-          Install and run the local scanner on this PC, then connect it here. USB detection refreshes every 5 seconds. File hashing starts only when you choose a drive and click Scan; it reads files without modifying them.
+          Install and run the local scanner on this PC, then connect it here. USB detection refreshes every 5 seconds. Register a device to make its limited inventory metadata available to Case Workflow and Forensic Fingerprinting. File hashing starts only when you choose a drive and click Scan; it reads files without modifying them.
         </p>
       </div>
 
@@ -393,6 +441,8 @@ export default function LocalUsbScanner() {
       )}
 
       {error && <div role="alert" style={errorStyle}>{error}</div>}
+      {registrationError && <div role="alert" style={errorStyle}>{registrationError}</div>}
+      {registrationNotice && <div role="status" style={noticeStyle}>{registrationNotice}</div>}
 
       {connected && (
         <div style={{ display: 'grid', gap: 10 }}>
@@ -414,14 +464,28 @@ export default function LocalUsbScanner() {
                     Mounted at: {device.mount_points?.length ? device.mount_points.join(', ') : 'Not mounted'}
                   </div>
                 </div>
-                <button
-                  type="button"
-                  onClick={() => handleHashScan(device)}
-                  disabled={!device.mount_points?.length || Boolean(activeScanDevice)}
-                  style={{ ...smallButtonStyle, opacity: !device.mount_points?.length || activeScanDevice ? 0.6 : 1 }}
-                >
-                  {isHashing ? 'Scanning files…' : 'Scan USB files'}
-                </button>
+                <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 8, flexWrap: 'wrap' }}>
+                  <button
+                    type="button"
+                    onClick={() => registerDevice(device)}
+                    disabled={Boolean(registeringDeviceId)}
+                    style={{ ...smallButtonStyle, opacity: registeringDeviceId ? 0.6 : 1 }}
+                  >
+                    {registeringDeviceId === device.device_id
+                      ? 'Registering…'
+                      : registeredDevices[device.device_id]
+                        ? 'Update workflow record'
+                        : 'Register for other phases'}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => handleHashScan(device)}
+                    disabled={!device.mount_points?.length || Boolean(activeScanDevice)}
+                    style={{ ...smallButtonStyle, opacity: !device.mount_points?.length || activeScanDevice ? 0.6 : 1 }}
+                  >
+                    {isHashing ? 'Scanning files…' : 'Scan USB files'}
+                  </button>
+                </div>
               </article>
             );
           })}

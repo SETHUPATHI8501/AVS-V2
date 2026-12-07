@@ -10,6 +10,11 @@ export async function scanDevices(options = {}) {
   return response.data;
 }
 
+export async function registerLocalDevice(payload) {
+  const response = await api.post('/devices/register-local', payload);
+  return response.data;
+}
+
 export async function getDeviceDetails(deviceId) {
   const response = await api.get(`/devices/${deviceId}`);
   return response.data;
@@ -23,6 +28,7 @@ export async function getPhysicalSanitizationStatus() {
 const deviceService = {
   fetchDevices,
   scanDevices,
+  registerLocalDevice,
   getDeviceDetails,
   getPhysicalSanitizationStatus,
 };

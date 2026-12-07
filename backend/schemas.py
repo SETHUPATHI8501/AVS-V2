@@ -1,5 +1,6 @@
 from datetime import datetime
 from typing import Any, Literal
+from uuid import UUID
 
 from pydantic import BaseModel, ConfigDict, Field
 
@@ -80,6 +81,18 @@ class StorageDeviceScanResponse(BaseModel):
     platform_name: str
     message: str
     devices: list[StorageDeviceRead]
+
+
+class LocalStorageDeviceRegistration(BaseModel):
+    client_instance_id: UUID
+    local_device_id: str = Field(pattern=r"^DEV-[A-F0-9]{8}$")
+    model: str = Field(default="Unknown", max_length=255)
+    manufacturer: str = Field(default="Unknown", max_length=255)
+    device_type: str = Field(default="unknown", max_length=50)
+    capacity: str = Field(default="Unknown", max_length=100)
+    interface: str = Field(default="unknown", max_length=50)
+    filesystem: str = Field(default="unknown", max_length=50)
+    read_only: bool = False
 
 
 class DeviceFingerprintPredictRequest(BaseModel):

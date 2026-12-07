@@ -1,5 +1,6 @@
 import os
 import sys
+from uuid import uuid4
 import pytest
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -177,6 +178,33 @@ def test_live_metadata_profile_rejects_mock_device(client):
 
     assert response.status_code == 409
     assert "live operating-system scan" in response.json()["detail"]
+
+
+def test_client_local_device_can_create_metadata_profile_without_serial(client):
+    registered = client.post(
+        "/api/devices/register-local",
+        json={
+            "client_instance_id": str(uuid4()),
+            "local_device_id": "DEV-ABCDEF12",
+            "model": "Test USB",
+            "manufacturer": "Test Vendor",
+            "device_type": "USB flash drive",
+            "capacity": "16 GB",
+            "interface": "USB",
+            "filesystem": "exFAT",
+        },
+    )
+    assert registered.status_code == 200
+
+    profile_response = client.post(
+        "/api/fingerprinting/metadata-profile",
+        json={"device_id": registered.json()["device_id"]},
+    )
+
+    assert profile_response.status_code == 200
+    profile = profile_response.json()
+    assert profile["attributes"]["serial_number"] == "Unknown"
+    assert any("not independently verified" in item for item in profile["limitations"])
 
 
 def test_history_and_device_endpoints(client):

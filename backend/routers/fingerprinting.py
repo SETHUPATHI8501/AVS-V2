@@ -35,7 +35,7 @@ def create_metadata_profile(
             status_code=status.HTTP_404_NOT_FOUND,
             detail=f"Storage device '{device_id}' was not found. Scan live devices first.",
         )
-    if device.discovery_source not in {"windows_powershell", "lsblk"}:
+    if device.discovery_source not in {"windows_powershell", "lsblk", "client_local_agent"}:
         raise HTTPException(
             status_code=status.HTTP_409_CONFLICT,
             detail="Metadata profiles require a device from a live operating-system scan; mock records are not accepted.",
@@ -58,7 +58,11 @@ def create_metadata_profile(
         "mount_point": device.mount_point,
         "read_only": device.read_only,
         "health_info": device.health_info,
-        "serial_number": device.serial_number,
+        "serial_number": (
+            device.serial_number
+            if device.discovery_source != "client_local_agent"
+            else "Unknown"
+        ),
         "discovery_source": device.discovery_source,
         "captured_at": device.scanned_at.isoformat(),
     }
@@ -69,6 +73,20 @@ def create_metadata_profile(
         separators=(",", ":"),
     ).encode("utf-8")
 
+    limitations = [
+        "The digest covers normalized inventory metadata only; it is not a hash of storage-media contents.",
+        "Operating-system metadata can be incomplete or altered and does not prove device authenticity.",
+        (
+            f"Values reflect the last client-local registration at {device.scanned_at.isoformat()}."
+            if device.discovery_source == "client_local_agent"
+            else f"Values reflect the last live scan at {device.scanned_at.isoformat()}."
+        ),
+    ]
+    if device.discovery_source == "client_local_agent":
+        limitations.append(
+            "This device record was reported by the user's local scanner and was not independently verified by the hosted API."
+        )
+
     return {
         "profile_type": "live_device_metadata",
         "device_id": device.device_id,
@@ -77,11 +95,7 @@ def create_metadata_profile(
         "captured_at": device.scanned_at,
         "generated_at": datetime.now(timezone.utc),
         "attributes": attributes,
-        "limitations": [
-            "The digest covers normalized inventory metadata only; it is not a hash of storage-media contents.",
-            "Operating-system metadata can be incomplete or altered and does not prove device authenticity.",
-            f"Values reflect the last live scan at {device.scanned_at.isoformat()}.",
-        ],
+        "limitations": limitations,
     }
 
 

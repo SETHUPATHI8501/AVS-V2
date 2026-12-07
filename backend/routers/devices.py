@@ -1,3 +1,5 @@
+import hashlib
+import json
 import os
 import platform
 from typing import List
@@ -11,8 +13,10 @@ from schemas import (
     StorageDeviceRead,
     StorageDeviceScanRequest,
     StorageDeviceScanResponse,
+    LocalStorageDeviceRegistration,
 )
 from services.device_scanner import (
+    compute_metadata_completeness,
     get_mock_devices,
     scan_system_devices,
 )
@@ -119,6 +123,85 @@ def scan_devices(
         message=scan_msg,
         devices=[StorageDeviceRead.model_validate(dev) for dev in saved_devices],
     )
+
+
+@router.post("/register-local", response_model=StorageDeviceRead)
+def register_local_device(
+    payload: LocalStorageDeviceRegistration,
+    db: Session = Depends(get_db),
+    _: AuthUser = Depends(require_roles("admin", "operator")),
+):
+    """Stores a client-reported USB inventory record without trusting it for physical operations."""
+    if (
+        payload.interface.strip().casefold() != "usb"
+        and "usb" not in payload.device_type.casefold()
+    ):
+        raise HTTPException(
+            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+            detail="Only USB storage devices can be registered from a local scanner.",
+        )
+
+    client_instance_hash = hashlib.sha256(
+        str(payload.client_instance_id).encode("ascii")
+    ).hexdigest()
+    device_id = "LOCAL-" + hashlib.sha256(
+        f"{payload.client_instance_id}:{payload.local_device_id}".encode("ascii")
+    ).hexdigest()[:32].upper()
+    existing = (
+        db.query(StorageDevice)
+        .filter(StorageDevice.device_id == device_id)
+        .first()
+    )
+    if existing and existing.discovery_source != "client_local_agent":
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT,
+            detail="The generated local device identifier conflicts with a host-scanned device record.",
+        )
+
+    device_values = {
+        "device_id": device_id,
+        "name": "Client-reported USB storage device",
+        "model": payload.model.strip() or "Unknown",
+        "manufacturer": payload.manufacturer.strip() or "Unknown",
+        "device_type": payload.device_type.strip() or "unknown",
+        "capacity": payload.capacity.strip() or "Unknown",
+        "interface": "USB",
+        "filesystem": payload.filesystem.strip() or "unknown",
+        "mount_point": "Client-local; not accessible to the hosted API",
+        "read_only": payload.read_only,
+        "health_info": "Client-reported; not independently verified by the hosted API",
+        "raw_metadata": json.dumps({
+            "source": "client_local_agent",
+            "client_instance_id_sha256": client_instance_hash,
+        }),
+        "status": "client_reported",
+        "serial_number": "Unknown",
+        "discovery_source": "client_local_agent",
+        "capabilities_json": json.dumps({
+            "supports_nvme_sanitize": False,
+            "supports_crypto_erase": False,
+            "supports_ata_secure_erase": False,
+            "supports_overwrite": False,
+            "write_blocked": payload.read_only,
+            "removable": True,
+            "smart_failed": False,
+            "wear_leveling_present": True,
+            "client_reported": True,
+        }),
+    }
+    device_values["metadata_completeness"] = compute_metadata_completeness(device_values)
+
+    if existing:
+        for key, value in device_values.items():
+            setattr(existing, key, value)
+        device = existing
+    else:
+        device = StorageDevice(**device_values)
+        db.add(device)
+
+    db.commit()
+    db.refresh(device)
+    return device
 
 
 @router.get("/{device_id}", response_model=StorageDeviceRead)

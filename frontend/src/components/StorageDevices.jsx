@@ -45,7 +45,15 @@ export default function StorageDevices() {
 
     try {
       const response = await deviceService.scanDevices({ use_mock: useMock });
-      setDevices(response.devices || []);
+      const scannedDevices = response.devices || [];
+      const scannedIds = new Set(scannedDevices.map((device) => device.device_id));
+      setDevices((current) => [
+        ...current.filter(
+          (device) => device.discovery_source === 'client_local_agent'
+            && !scannedIds.has(device.device_id),
+        ),
+        ...scannedDevices,
+      ]);
 
       if (!response.platform_supported) {
         setNotification({
@@ -202,7 +210,7 @@ export default function StorageDevices() {
         <MetricCard label="Read-Only Targets" value={initialLoading ? '...' : readOnlyCount} subtext="Protected Write-Block" color="#c084fc" />
       </div>
 
-      <LocalUsbScanner />
+      <LocalUsbScanner onRegistered={loadDevices} />
 
       {/* Device Table Component */}
       <DeviceTable devices={devices} onSelectDevice={setSelectedDevice} />

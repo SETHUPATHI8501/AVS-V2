@@ -130,6 +130,34 @@ def execute_sanitization_job(
 
     now = datetime.now(timezone.utc)
     if execution_mode == "physical":
+        if device_dict.get("discovery_source") == "client_local_agent":
+            reason = (
+                "BLOCKED: A client-reported local USB record is not a host-verified target and cannot be used for physical sanitization."
+            )
+            return (
+                {
+                    "job_id": job_id,
+                    "approved_method": method,
+                    "operator": operator,
+                    "approver": approver.strip(),
+                    "approval_timestamp": now,
+                    "approval_notes": approval_notes or "",
+                    "target_confirmed": True,
+                    "confirmed_device_id": confirmed_device_id,
+                    "confirmed_device_node": confirmed_device_node,
+                    "execution_mode": execution_mode,
+                    "command_preview": "BLOCKED_CLIENT_REPORTED_TARGET",
+                    "tool_name": "asvrf-sanitizer-adapter",
+                    "tool_version": "1.0.0",
+                    "execution_status": "blocked",
+                    "error_code": "CLIENT_DEVICE_NOT_HOST_VERIFIED",
+                    "execution_log": reason,
+                    "completed_at": now,
+                },
+                False,
+                reason,
+            )
+
         if os.getenv("ASVRF_ALLOW_PHYSICAL_SANITIZATION", "").casefold() != "true":
             reason = "BLOCKED: Physical sanitization is disabled by the runtime configuration."
             return (

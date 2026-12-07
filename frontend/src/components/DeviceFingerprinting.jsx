@@ -23,18 +23,22 @@ export default function DeviceFingerprinting() {
     setLoadingAction('scan');
     setError('');
     try {
-      const scan = await deviceService.scanDevices({ use_mock: false });
-      if (!scan?.platform_supported) {
-        setDevices([]);
-        setSelectedDeviceId('');
-        setActiveResult(null);
-        setError(scan?.message || 'Live device scanning is not supported on this platform.');
-        return;
-      }
-
-      const liveDevices = (scan?.devices || []).filter(
-        (device) => ['windows_powershell', 'lsblk'].includes(device.discovery_source)
+      const [scanResult, recordsResult] = await Promise.allSettled([
+        deviceService.scanDevices({ use_mock: false }),
+        deviceService.fetchDevices(),
+      ]);
+      const hostDevices = scanResult.status === 'fulfilled'
+        ? (scanResult.value?.devices || []).filter(
+          (device) => ['windows_powershell', 'lsblk'].includes(device.discovery_source)
+        )
+        : [];
+      const registeredClientDevices = recordsResult.status === 'fulfilled'
+        ? recordsResult.value.filter((device) => device.discovery_source === 'client_local_agent')
+        : [];
+      const devicesById = new Map(
+        [...registeredClientDevices, ...hostDevices].map((device) => [device.device_id, device])
       );
+      const liveDevices = [...devicesById.values()];
       setDevices(liveDevices);
       setSelectedDeviceId((current) => (
         liveDevices.some((device) => device.device_id === current)
@@ -42,13 +46,18 @@ export default function DeviceFingerprinting() {
           : liveDevices[0]?.device_id || ''
       ));
       setActiveResult(null);
+      if (recordsResult.status === 'rejected' && scanResult.status === 'rejected') {
+        throw recordsResult.reason;
+      }
       if (!liveDevices.length) {
-        setError(scan?.message || 'No devices were returned by the live inventory scan.');
+        setError(
+          scanResult.status === 'rejected'
+            ? scanResult.reason?.response?.data?.detail || scanResult.reason?.message || 'Live device scan failed.'
+            : scanResult.value?.message || 'No devices available. Register a USB drive in Device Management first.',
+        );
       }
     } catch (err) {
-      setDevices([]);
-      setSelectedDeviceId('');
-      setError(err?.response?.data?.detail || err?.message || 'Failed to scan live storage devices.');
+      setError(err?.response?.data?.detail || err?.message || 'Failed to load registered storage devices.');
     } finally {
       setInitialLoading(false);
       setLoadingAction('');
@@ -97,13 +106,13 @@ export default function DeviceFingerprinting() {
           Observed Device Metadata Profile
         </h2>
         <p style={{ color: 'var(--asvrf-muted)', fontSize: '0.95rem', margin: 0, maxWidth: 800 }}>
-          Creates a reproducible SHA-256 digest of normalized attributes from a live operating-system inventory scan. This is not a content hash, device-authenticity proof, or validated machine-learning conclusion.
+          Creates a reproducible SHA-256 digest of normalized inventory metadata. Register a local USB drive from Device Management to include it here. Client-reported records are not independently verified by the hosted API; this is not a content hash, device-authenticity proof, or validated machine-learning conclusion.
         </p>
       </div>
 
       <div style={{ background: 'var(--asvrf-panel)', padding: 20, borderRadius: 16, border: '1px solid var(--asvrf-line)' }}>
         <div style={{ fontSize: '0.8rem', color: 'var(--asvrf-muted)', textTransform: 'uppercase', letterSpacing: '0.12em', fontWeight: 600, marginBottom: 12 }}>
-          Select a device from a fresh live scan
+          Select a device from a live scan or registered local USB inventory
         </div>
 
         <div style={{ display: 'flex', gap: 14, alignItems: 'center', flexWrap: 'wrap' }}>
@@ -134,7 +143,7 @@ export default function DeviceFingerprinting() {
                 </option>
               ))
             ) : (
-              <option value="">No live devices available. Run a live scan.</option>
+              <option value="">No devices available. Register a USB drive in Device Management.</option>
             )}
           </select>
 
@@ -144,7 +153,7 @@ export default function DeviceFingerprinting() {
             disabled={Boolean(loadingAction)}
             style={{ ...buttonStyle, background: 'var(--asvrf-input)', color: 'var(--asvrf-ink)', border: '1px solid var(--asvrf-line)' }}
           >
-            {loadingAction === 'scan' ? 'Scanning...' : 'Refresh live scan'}
+            {loadingAction === 'scan' ? 'Refreshing...' : 'Refresh devices'}
           </button>
           <button
             type="button"
@@ -155,6 +164,12 @@ export default function DeviceFingerprinting() {
             {loadingAction === 'profile' ? 'Creating profile...' : 'Create metadata fingerprint'}
           </button>
         </div>
+
+        {devices.some((device) => device.discovery_source === 'client_local_agent') && (
+          <p className="workflow-help">
+            Client-reported USB inventory can be profiled and used in case documentation, but it is not independently verified and cannot authorize physical erasure.
+          </p>
+        )}
 
         {selectedDevice && (
           <div style={{ marginTop: 14, fontSize: '0.85rem', color: 'var(--asvrf-muted)', display: 'flex', gap: 16, flexWrap: 'wrap' }}>
@@ -179,7 +194,7 @@ export default function DeviceFingerprinting() {
           <div>
             <h3 style={{ margin: 0, color: 'var(--asvrf-ink)' }}>Live metadata fingerprint</h3>
             <p style={{ margin: '6px 0 0', color: 'var(--asvrf-muted)' }}>
-              Browser-generated from live inventory · captured {activeResult.captured_at}
+              Browser-generated from selected inventory metadata · captured {activeResult.captured_at}
             </p>
           </div>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))', gap: 10 }}>

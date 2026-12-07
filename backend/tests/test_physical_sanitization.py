@@ -133,6 +133,45 @@ def test_physical_mode_is_disabled_by_default(monkeypatch):
     assert "disabled by the runtime configuration" in reason
 
 
+def test_client_reported_usb_cannot_be_used_for_physical_sanitization(monkeypatch):
+    monkeypatch.setenv("ASVRF_ALLOW_PHYSICAL_SANITIZATION", "true")
+
+    def fail_if_called(**_):
+        raise AssertionError("a client-reported target must never reach the host agent")
+
+    monkeypatch.setattr("services.sanitization_service.erase_host_device", fail_if_called)
+
+    job, allowed, reason = execute_sanitization_job(
+        device_dict={
+            "device_id": "LOCAL-TEST",
+            "name": "USB test device",
+            "device_type": "USB flash drive",
+            "serial_number": "Unknown",
+            "discovery_source": "client_local_agent",
+            "read_only": False,
+        },
+        policy_decision={
+            "recommended_method": "NIST-800-88r2: Destroy",
+            "capability_compatible": True,
+        },
+        operator="operator",
+        approver="approver",
+        approved=True,
+        approval_notes="Test only",
+        confirmed_device_id="LOCAL-TEST",
+        confirmed_device_node="USB test device",
+        confirmed_device_serial="",
+        erase_confirmation="ERASE LOCAL-TEST",
+        acknowledge_data_loss=True,
+        execution_mode="physical",
+    )
+
+    assert allowed is False
+    assert job["execution_status"] == "blocked"
+    assert job["error_code"] == "CLIENT_DEVICE_NOT_HOST_VERIFIED"
+    assert "not a host-verified target" in reason
+
+
 @pytest.mark.parametrize("bus_type", ["SATA", "USB"])
 def test_supported_hdd_command_is_mocked_and_recorded_unverified(monkeypatch, bus_type):
     raw_metadata = {
