@@ -2284,6 +2284,22 @@ td {
   transform: none;
 }
 
+.settings-layout .button {
+  color: var(--asvrf-ink);
+  background-color: transparent;
+  border-color: var(--asvrf-cyan);
+}
+
+.settings-layout .button:hover:not(:disabled) {
+  background-color: rgba(56, 189, 248, 0.08);
+  border-color: var(--asvrf-cyan);
+}
+
+.settings-layout .button:focus-visible {
+  outline: 2px solid var(--asvrf-cyan);
+  outline-offset: 2px;
+}
+
 @media (max-width: 760px) {
   .auth-form-grid,
   .user-create-form {
